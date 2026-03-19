@@ -14,6 +14,7 @@
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 		<!--Projct reporting para que se genere el juego de carácteres en el proyecto-->
 		<project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+		<!--Agregando variable de entorno para tomcat-->
 	</properties>
 	<!--Paso Uno. Instalamos jakarta al iniciar Proyecto-->
 	<dependencies>
@@ -24,6 +25,15 @@
 			<artifactId>jakarta.jakartaee-api</artifactId>
 			<version>11.0.0</version>
 			<scope>provided</scope>
+		</dependency>
+		<!--Instalación de driver sql server-->
+		<!-- Source:
+		https://mvnrepository.com/artifact/com.microsoft.sqlserver/mssql-jdbc -->
+		<dependency>
+			<groupId>com.microsoft.sqlserver</groupId>
+			<artifactId>mssql-jdbc</artifactId>
+			<version>13.4.0.jre11</version>
+			<scope>compile</scope>
 		</dependency>
 
 		<!--
