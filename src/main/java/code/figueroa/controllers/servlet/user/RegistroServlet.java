@@ -64,7 +64,6 @@ public class RegistroServlet extends HttpServlet {
 		    default -> rol;
 		  };
 		  if(errores.isEmpty()) {
-			  System.out.print("Sin errores");
 			UserServices userServicesImpl = new  UserServicesImpl();
 			  List<Rol> listRol = userServicesImpl.listRol();
 			  Rol accessRol = listRol.get(rol);  
@@ -77,13 +76,11 @@ public class RegistroServlet extends HttpServlet {
 		         response.sendRedirect(request.getContextPath() + "/Usuario/DatosUsuario");
 		  }
 		  else {
-			  System.out.print("Con errores");
 			  request.setAttribute("erroresR", errores);
 			request.getRequestDispatcher("/WEB-INF/views/usuarios/Registro.jsp").forward(request, response);
 		  //return;
 		  }
 		  
-		  System.out.print("corrio ");
 	}
 
 }
