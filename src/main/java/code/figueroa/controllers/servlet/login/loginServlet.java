@@ -21,7 +21,7 @@ import code.figueroa.services.user.UserServicesImpl;
 /**
  * Servlet implementation class loginServlet
  */
-@WebServlet({ "/app/login", "/loginServlet.html", "/panel" })
+@WebServlet({ "/login", "/loginServlet.html", "/panel" })
 public class loginServlet extends HttpServlet {
 	private static final long serialVersionUID = 1L;
 
@@ -53,12 +53,13 @@ public class loginServlet extends HttpServlet {
 				session.setAttribute("usuario", usuario);// Guarda atributo en la session de usuario.
 
 				response.sendRedirect(request.getContextPath() + "/DashboardServlet");// Se realiza una nueva petición.
+			
 			}
 		} else {
 
 			request.setAttribute("errores", errores);// Guarda el atributo solo durante la peticion actual
-			request.getRequestDispatcher("/login.jsp").forward(request, response);// solicitud intermamente dentro del
-																					
+		     request.getRequestDispatcher("login.jsp").forward(request, response);// solicitud intermamente dentro del
+																	
 			
 		}
 
