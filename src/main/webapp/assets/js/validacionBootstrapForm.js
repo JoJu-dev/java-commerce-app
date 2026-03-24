@@ -1,30 +1,31 @@
 
+const form = document.getElementById('formRegistro');
+//Limpiar el formulario Cuando Carga
+window.addEventListener("load", function() {
+	form.classList.remove("was-validated");
+});
+
+form.addEventListener('submit', function(event) {
+	var password = document.getElementById("password")
+	var confirmPassword = document.getElementById("confirmPassword")
+	var esValido = form.checkValidity();
 
 
-	
-	(() => {
-	  'use strict'
-	  const forms = document.querySelectorAll('#formRegistro')
+	if (password.value != confirmPassword.value) {
+		confirmPassword.classList.add("is-invalid")
+		esValido = false;
+	} else {
+		confirmPassword.classList.remove("is-invalid");
+		confirmPassword.classList.add("is-valid");
+	}
 
-	  Array.from(forms).forEach(form => {
-	    form.addEventListener('submit', event => {
 
-	      const password = document.getElementById("password")
-	      const confirmPassword = document.getElementById("confirmPassword")
 
-	      if(password.value !== confirmPassword.value){
-	        confirmPassword.classList.add("is-invalid")
-	        event.preventDefault()
-	        event.stopPropagation()
-	      }
+	if (!esValido) {
+		event.preventDefault();
+		event.stopPropagation();
 
-	      if (!form.checkValidity()) {
-	        event.preventDefault()
-	        event.stopPropagation()
-	      }
+	}
 
-	      form.classList.add('was-validated')
-
-	    }, false)
-	  })
-	})()
+	form.classList.add('was-validated');
+}, false);
