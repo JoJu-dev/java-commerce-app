@@ -21,7 +21,7 @@ public class LoginServicesImpl implements LoginServices {
 	  Usuario usuarioEncontrado = user.get();
 	  Usuario userCredentials = new Usuario(usuarioEncontrado.getNombre(), usuarioEncontrado.getApellido(),usuarioEncontrado.getFechaNacimiento(),
 			  usuarioEncontrado.getNickName(), usuarioEncontrado.getCorreo(), usuarioEncontrado.getPassword(), usuarioEncontrado.getRol());
-	  return userCredentials.acceso(correo,pass);
+	  return userCredentials.acceso(correo.trim(),pass.trim());
 	  }
 	  
 	  return false;
