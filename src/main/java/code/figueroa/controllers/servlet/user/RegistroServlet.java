@@ -45,17 +45,17 @@ public class RegistroServlet extends HttpServlet {
 		  var nickName = request.getParameter("nickName");
 		  var email = request.getParameter("email");
 		  var password = request.getParameter("password");
-		  var rol =Integer.parseInt(request.getParameter("rol"));
+		  var rol = (!(request.getParameter("rol")!= null) || !request.getParameter("rol").trim().isEmpty() ) ? Integer.parseInt(request.getParameter("rol")) : 0;
 		  
 		  Map<String, String> errores = new HashMap<>();
 		  
-		  if(name == null && name.isBlank()) errores.put("name","Agrege nombre");
-		  if(lastName == null && lastName.isBlank())errores.put("lastName","Ingrese Apellido");
-		  if(dateOfBirth == null && dateOfBirth.isBlank())errores.put("dateOfBirth", "Seleccione fecha de Nacimiento");
-		  if(nickName == null && nickName.isBlank()) errores.put("nickName","Agrege un nickName (alias)");
-		  if(email == null && email.isBlank()) errores.put("email","Ingrese email");
-		  if(password == null && password.isBlank()) errores.put("password","Agrege password");
-		  if( rol > 2 && rol<=0) errores.put("rol", "Agrege un rol correctamente");
+		  if(name == null || name.isBlank()) errores.put("name","Agrege nombre");
+		  if(lastName == null || lastName.isBlank())errores.put("lastName","Agrege Apellido");
+		  if(dateOfBirth == null || dateOfBirth.isBlank())errores.put("dateOfBirth", "Seleccione fecha de Nacimiento");
+		  if(nickName == null || nickName.isBlank()) errores.put("nickName","Agrege un nickName (alias)");
+		  if(email == null || email.isBlank()) errores.put("email","Agrege email");
+		  if(password == null || password.isBlank()) errores.put("password","Agrege password");
+		  if( rol > 2 && rol<=0 || rol == 0  ) errores.put("rol", "Seleccione un rol correctamente");
 		  
 		  rol =  switch (rol) {
 			case 1 -> rol = 0;
@@ -64,6 +64,7 @@ public class RegistroServlet extends HttpServlet {
 		    default -> rol;
 		  };
 		  if(errores.isEmpty()) {
+			  System.out.print("Sin errores");
 			UserServices userServicesImpl = new  UserServicesImpl();
 			  List<Rol> listRol = userServicesImpl.listRol();
 			  Rol accessRol = listRol.get(rol);  
@@ -72,9 +73,17 @@ public class RegistroServlet extends HttpServlet {
 			  Usuario userAdd = new Usuario(name,lastName,fechaNacimiento,nickName,email,password,accessRol);
 			  
 			  userServicesImpl.addUsuario(userAdd);
+		  
+		         response.sendRedirect(request.getContextPath() + "/Usuario/DatosUsuario");
 		  }
-		  response.sendRedirect(request.getContextPath() + "/Usuario/DatosUsuario");
- 
+		  else {
+			  System.out.print("Con errores");
+			  request.setAttribute("erroresR", errores);
+			request.getRequestDispatcher("/WEB-INF/views/usuarios/Registro.jsp").forward(request, response);
+		  //return;
+		  }
+		  
+		  System.out.print("corrio ");
 	}
 
 }
