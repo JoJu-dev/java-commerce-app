@@ -1,12 +1,5 @@
 package code.figueroa.controllers.servlet.login;
 
-import jakarta.servlet.ServletException;
-import jakarta.servlet.annotation.WebServlet;
-import jakarta.servlet.http.HttpServlet;
-import jakarta.servlet.http.HttpServletRequest;
-import jakarta.servlet.http.HttpServletResponse;
-import jakarta.servlet.http.HttpSession;
-
 import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
@@ -17,6 +10,12 @@ import code.figueroa.services.login.LoginServices;
 import code.figueroa.services.login.LoginServicesImpl;
 import code.figueroa.services.user.UserServices;
 import code.figueroa.services.user.UserServicesImpl;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
 
 /**
  * Servlet implementation class loginServlet
@@ -26,6 +25,7 @@ public class loginServlet extends HttpServlet {
 	private static final long serialVersionUID = 1L;
 
 
+	@Override
 	protected void doPost(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
 
@@ -37,8 +37,9 @@ public class loginServlet extends HttpServlet {
 		LoginServices credenciales = new LoginServicesImpl();
 		boolean login = credenciales.inicioSession(user, password);
 
-		if (!login)
+		if (!login) {
 			errores.put("isTrue", "Crededenciales incorrectas, vuelva a intentarlo");
+		}
 
 		if (errores.isEmpty()) {
 
@@ -53,14 +54,14 @@ public class loginServlet extends HttpServlet {
 				session.setAttribute("usuario", usuario);// Guarda atributo en la session de usuario.
 
 				response.sendRedirect(request.getContextPath() + "/DashboardServlet");// Se realiza una nueva petición.
-			
+
 			}
 		} else {
 
 			request.setAttribute("errores", errores);// Guarda el atributo solo durante la peticion actual
 		     request.getRequestDispatcher("login.jsp").forward(request, response);// solicitud intermamente dentro del
-																	
-			
+
+
 		}
 
 	}
