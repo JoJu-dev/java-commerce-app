@@ -1,7 +1,5 @@
 package code.figueroa.services.user;
 
-
-
 import java.util.List;
 import java.util.Optional;
 
@@ -10,16 +8,15 @@ import code.figueroa.models.usuario.Usuario;
 
 public interface UserServices {
 
-	
 	List<Usuario> listar();
-	
+
 	Optional<Usuario> buscarPorCorreo(String correo);
-	
+
 	void addUsuario(Usuario usuario);
-	
+
 	void DeleteUser(String correo);
-	
-	List<Rol>listRol();
-	
-    Optional<Rol> buscarRol(int idRol);
+
+	List<Rol> listRol();
+
+	Optional<Rol> buscarRol(int idRol);
 }
