@@ -5,15 +5,14 @@ public class Rol {
 	private int idRol;
 	private String nombre;
 	private String descripcion;
-	
-	
+
+
 	public Rol(int idRol, String nombre, String descripcion) {
-		super();
+		//super();
 		this.idRol = idRol;
 		this.nombre = nombre;
 		this.descripcion = descripcion;
 	}
-
 
 	public int IdRol() {
 		return idRol;
@@ -33,8 +32,8 @@ public class Rol {
 		return obj instanceof Rol rol && rol.idRol == this.IdRol()
 				&& rol.nombre.equals(this.nombre) && rol.descripcion.equals(this.descripcion);
 		}
-	
-	
-	
-	
+
+
+
+
 }
