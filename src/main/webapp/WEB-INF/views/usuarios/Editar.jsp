@@ -3,6 +3,7 @@
 <%@page import="code.figueroa.models.usuario.*"%>
 <%@page import="code.figueroa.services.user.*"%>
 <%@page import="java.util.List"%>
+<%@page import="java.util.Map"%>
 
 
 
@@ -10,6 +11,8 @@
 UserServices userImpl = new UserServicesImpl();
 Usuario getUser = (Usuario) request.getAttribute("Usuario");
 %>
+<%Map<String,String> getUserError = (Map<String,String>) request.getAttribute("ErroresUp"); %>
+
 <!DOCTYPE html>
 <html lang="es">
 
@@ -21,7 +24,7 @@ Usuario getUser = (Usuario) request.getAttribute("Usuario");
 <link
 	href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
 	rel="stylesheet">
-<link rel="stylesheet" href="assets/css/login.css">
+<link rel="stylesheet" href="<%=request.getContextPath()%>/assets/css/login.css">
 
 </head>
 <body>
@@ -48,7 +51,13 @@ Usuario getUser = (Usuario) request.getAttribute("Usuario");
 								<label for="name" class="form-label">Nombre</label> <input
 									type="text" class="form-control" id="name" name="name"
 									value="<%=getUser.getNombre()%>" required>
-								<div class="invalid-feedback"></div>
+								<div class="invalid-feedback">No puede esta vacio</div>
+								
+								<%
+              						if(getUserError != null && getUserError.containsKey("name")){
+                  						out.println("<small id='alertError' class='alert alert-danger py-1 px-2 mt-1 mb-0'>"+getUserError.get("name")+"</small>");
+              						}
+            				  %>
 							</div>
 
 							<!-- Apellido -->
@@ -57,6 +66,12 @@ Usuario getUser = (Usuario) request.getAttribute("Usuario");
 									type="text" class="form-control" id="lastName" name="lastName"
 									value="<%=getUser.getApellido()%>" required>
 								<div class="invalid-feedback"></div>
+								<% 
+								 if(getUserError != null && getUserError.containsKey("lastName")){
+									out.println("<small id='alertError' class='alert alert-danger py-1 px-2 mt-1 mb-0'>"+getUserError.get("lastName")+"</small>");
+								 }
+
+								%>
 							</div>
 
 							<!-- Fecha de nacimiento -->
@@ -65,8 +80,12 @@ Usuario getUser = (Usuario) request.getAttribute("Usuario");
 									Nacimiento</label> <input type="date" class="form-control"
 									id="dateOfBirth" name="dateOfBirth"
 									value="<%=getUser.getFechaNacimiento()%>" required>
-								<div class="invalid-feedback">Selecciona tu fecha de
-									nacimiento.</div>
+								<div class="invalid-feedback">Selecciona tu fecha denacimiento.</div>
+								<% if(getUserError != null && getUserError.containsKey("dateOfBirth")){
+							
+									out.println("<small id='alertError' class='alert alert-danger py-1 px-2 mt-1 mb-0'>"+getUserError.get("dateOfBirth")+"</small>");
+								
+								} %>
 							</div>
 
 							<!-- Nickname -->
@@ -75,14 +94,20 @@ Usuario getUser = (Usuario) request.getAttribute("Usuario");
 									type="text" class="form-control" id="nickName" name="nickName"
 									value="<%=getUser.getNickName()%>" required>
 								<div class="invalid-feedback">Ingresa un nickname.</div>
+								<% if(getUserError != null && getUserError.containsKey("nickName")) {
+									out.println("<small id ='alertError' class='alert alert-danger py-1 px-2 mt-1 mb-0'>"+getUserError.get("nickName")+"</small>");
+								}%>
 							</div>
 
 							<!-- Correo -->
 							<div class="mb-3">
 								<label for="email" class="form-label">Correo Electrónico</label>
 								<input type="email" class="form-control" id="email" name="email"
-									value="<%=getUser.getCorreo()%>" required>
+									value="<%=getUser.getCorreo()%>" readonly>
 								<div class="invalid-feedback">Ingresa un correo válido.</div>
+								<% if(getUserError != null && getUserError.containsKey("email")) {
+									out.println("<small id ='alertError' class='alert alert-danger py-1 px-2 mt-1 mb-0'>"+getUserError.get("email")+"</small>");
+								}%>
 							</div>
 
 							<!-- Contraseña -->
@@ -93,13 +118,16 @@ Usuario getUser = (Usuario) request.getAttribute("Usuario");
 									value="<%=getUser.getPassword()%>">
 								<div class="invalid-feedback">La contraseña debe tener al
 									menos 6 caracteres.</div>
+									<% if(getUserError != null && getUserError.containsKey("password")) {
+									out.println("<small id ='alertError' class='alert alert-danger py-1 px-2 mt-1 mb-0'>"+getUserError.get("password")+"</small>");
+								}%>
 							</div>
 
 							<!-- Confirmar Contraseña -->
 							<div class="mb-3">
 								<label for="confirmPassword" class="form-label">Confirmar
 									Contraseña</label> <input type="password" class="form-control"
-									id="confirmPassword" required>
+									id="confirmPassword"  value="<%=getUser.getPassword()%>" required autocomplete="new-password">
 								<div class="invalid-feedback" id="confirmPasswordFeedback">
 									Las contraseñas no coinciden.</div>
 							</div>
@@ -109,7 +137,7 @@ Usuario getUser = (Usuario) request.getAttribute("Usuario");
 								<label for="rol" class="form-label">Rol</label> <select
 									name="rol" class="form-select" id="rol" required>
 									<option value="<%=getUser.getRol().IdRol()%>"
-										style="color: blue;" no-select><%=getUser.getRol().Nombre()%>
+										style="color: blue;"><%=getUser.getRol().Nombre()%>
 										(Rol Actual)
 									</option>
 									<option value="1">Administrador</option>
@@ -117,6 +145,9 @@ Usuario getUser = (Usuario) request.getAttribute("Usuario");
 									<option value="3">Usuario</option>
 								</select>
 								<div class="invalid-feedback">Selecciona un rol.</div>
+								<% if(getUserError != null && getUserError.containsKey("rol")) {
+									out.println("<small id ='alertError' class='alert alert-danger py-1 px-2 mt-1 mb-0'>"+getUserError.get("rol")+"</small>");
+								}%>
 							</div>
 
 							<!-- Botón -->
@@ -136,7 +167,7 @@ Usuario getUser = (Usuario) request.getAttribute("Usuario");
 	<!-- Bootstrap JS -->
 	<script
 		src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-	<script src='assets/js/validacionBootstrapForm.js'></script>
+      <script src="<%=request.getContextPath()%>/assets/js/validacionBootstrapFormActualizar.js"></script>
 
 </body>
 </html>
