@@ -148,7 +148,7 @@
   </div>
 
 </div>
-<script src="<%= request.getContextPath()%>/assets/js/validacionBootstrapForm.js"></script> 
+<script src="<%= request.getContextPath()%>/assets/js/validacionBootstrapFormRegistro.js"></script> 
 	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
