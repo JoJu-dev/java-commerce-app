@@ -26,12 +26,6 @@ public class FilterSession extends HttpFilter implements Filter {//El paquete qu
     }
 
 	@Override
-	public void destroy() {
-
-	}
-
-
-	@Override
 	public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain) throws IOException, ServletException {
 		System.out.println("Filtro Ejecutado");
 		LoginServices getSessionLogin = new LoginServicesImpl();
