@@ -11,18 +11,17 @@ public class NumeroUsuariosListener implements HttpSessionListener {
 
 	@Override
 	public void sessionCreated(HttpSessionEvent se) {
-	
-		this.numeroUsuariosOnline++;
+
+		NumeroUsuariosListener.numeroUsuariosOnline++;
 	}
 
 	@Override
 	public void sessionDestroyed(HttpSessionEvent se) {
-		this.numeroUsuariosOnline--;
-		System.out.println("session destruida");
+		NumeroUsuariosListener.numeroUsuariosOnline--;
 	}
-	
+
 	public static int obtenerNumeroUsuarios() {
 		return numeroUsuariosOnline;
 	}
-	
+
 }
