@@ -75,11 +75,12 @@ public class Usuario extends Persona {
 
 	@Override
 	public boolean equals(Object obj) {
-		return obj instanceof Usuario user && user.getNombre().equals(this.getNombre()) 
-				&& user.getApellido().equals(this.getApellido()) && user.getFechaNacimiento().equals(this.getFechaNacimiento())
-				&& user.getNickName().equals(this.getNickName()) && user.correo.equals(this.correo) && user.password.equals(this.password)
-				&& user.getRol().equals(this.getRol());
-		
+		return obj instanceof Usuario user && user.getNombre().equals(this.getNombre())
+				&& user.getApellido().equals(this.getApellido())
+				&& user.getFechaNacimiento().equals(this.getFechaNacimiento())
+				&& user.getNickName().equals(this.getNickName()) && user.correo.equals(this.correo)
+				&& user.password.equals(this.password) && user.getRol().equals(this.getRol());
+
 	}
 
 }
