@@ -42,7 +42,7 @@ Map<String,String> errores = (Map<String,String>) request.getAttribute("errores"
 								out.println("<small id='alertError' class='alert alert-danger py-1 px-2 mt-1 mb-0'>"+errores.get("isTrue")+"</small>");
 								}
 							%>
-						<form action="app/login" method="post" id="formLogin" novalidate>
+						<form action="login" method="post" id="formLogin" novalidate>
 
 							<div class="mb-3">
 								<label for="email" class="form-label">Usuario</label> 
