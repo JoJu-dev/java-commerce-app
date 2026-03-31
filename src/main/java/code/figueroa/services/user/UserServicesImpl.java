@@ -22,13 +22,13 @@ public class UserServicesImpl implements UserServices {
 	private Rol rolUser = listRols.get(2);
 
 	private static List<Usuario> UserList = new ArrayList<>();
-	{
+	{ // Cambio Agregando id
 		if (UserList.isEmpty()) {
-			UserList.add(new Usuario("Pepito", "Alcantara", LocalDate.of(1998, 4, 30), "Pepi", "pepi@gmail.com",
+			UserList.add(new Usuario(1, "Pepito", "Alcantara", LocalDate.of(1998, 4, 30), "Pepi", "pepi@gmail.com",
 					"pepi123", rolAdmin));
-			UserList.add(new Usuario("Luis", "Manzanares", LocalDate.of(1986, 2, 3), "Wicho", "luis@gmail.com",
+			UserList.add(new Usuario(2, "Luis", "Manzanares", LocalDate.of(1986, 2, 3), "Wicho", "luis@gmail.com",
 					"luis123", rolCliente));
-			UserList.add(new Usuario("Parito", "Cantara", LocalDate.of(1998, 4, 30), "Paparito", "parito@gmail.com",
+			UserList.add(new Usuario(3, "Parito", "Cantara", LocalDate.of(1998, 4, 30), "Paparito", "parito@gmail.com",
 					"parito123", rolUser));
 
 		}
@@ -44,6 +44,12 @@ public class UserServicesImpl implements UserServices {
 	public Optional<Usuario> buscarPorCorreo(String correo) {
 
 		return listar().stream().filter(co -> co.getCorreo().equals(correo)).findAny();
+	}
+
+	@Override
+	public Optional<Usuario> BusquedaPorId(Integer id) {
+	
+		return listar().stream().filter(idU -> idU.getId() == id).findAny();
 	}
 
 	@Override
