@@ -54,6 +54,10 @@ public class UserServicesImpl implements UserServices {
 
 	@Override
 	public void addUsuario(Usuario usuario) {
+		Integer id  = this.listar().size() + 1;
+		
+		usuario.updateId(id);
+		
 		UserServicesImpl.UserList.add(usuario);
 	}
 
