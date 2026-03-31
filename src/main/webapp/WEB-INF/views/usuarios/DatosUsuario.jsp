@@ -60,8 +60,8 @@ List<Usuario> listaUsuario = usuarioList.listar();
 										<td class="text-center">
 											<div class="d-flex justify-content-center gap-2">
 												<form action="<%=request.getContextPath() %>/Usuario/Actualizar" method="GET" class="m-0">
-													<input type="hidden" name="email"
-														value="<%=u.getCorreo()%>">
+													<input type="hidden" name="id"
+														value="<%=u.getId()%>">
 													<button type="submit" class="btn btn-primary btn-sm"
 														name="accion" value="editar">Editar</button>
 												</form>
