@@ -58,8 +58,8 @@ public class UserServicesImpl implements UserServices {
 	}
 
 	@Override
-	public void DeleteUser(String correo) {
-		Optional<Usuario> getUser = buscarPorCorreo(correo);
+	public void DeleteUser(Integer id) { //Agregando ID
+		Optional<Usuario> getUser = BusquedaPorId(id);
 		if (getUser.isPresent()) {
 			Usuario user = getUser.get();
 			UserServicesImpl.UserList.remove(user);
