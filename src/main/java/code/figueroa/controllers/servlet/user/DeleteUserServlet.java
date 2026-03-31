@@ -28,9 +28,10 @@ public class DeleteUserServlet extends HttpServlet {
 	@Override
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 
-		var email = request.getParameter("email");
-			request.setAttribute("UserEmail", email);
-	        userImpl.DeleteUser(email);
+			var id = Integer.parseInt(request.getParameter("id"));
+	       
+			//request.setAttribute("UserEmail", id);
+	        userImpl.DeleteUser(id);
 	        response.sendRedirect(request.getContextPath()+ "/Usuario/DatosUsuario");
 	}
 
