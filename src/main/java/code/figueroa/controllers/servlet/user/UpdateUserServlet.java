@@ -30,9 +30,9 @@ public class UpdateUserServlet extends HttpServlet {
 	protected void doGet(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
 
-		var email = request.getParameter("email");
-
-		Optional<Usuario> getUser = userImpl.buscarPorCorreo(email);
+		var id = Integer.parseInt(request.getParameter("id"));
+		    
+		Optional<Usuario> getUser = userImpl.BusquedaPorId(id);
 		if (getUser.isPresent()) {
 			request.setAttribute("Usuario", getUser.get());
 		}
@@ -46,16 +46,18 @@ public class UpdateUserServlet extends HttpServlet {
 	protected void doPost(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
 		var accion = request.getParameter("accion");
-		var email = request.getParameter("email");
+		  
+		var  id = Integer.parseInt(request.getParameter("id"));
 
-		Optional<Usuario> getUser = userImpl.buscarPorCorreo(email);
-
+		Optional<Usuario> getUser = userImpl.BusquedaPorId(id);
+       	
 		Usuario user = getUser.get();
-
+       
 		var name = request.getParameter("name");
 		var lastName = request.getParameter("lastName");
 		var dateOfBirth = request.getParameter("dateOfBirth");
 		var nickName = request.getParameter("nickName");
+		var email = request.getParameter("email");
 		var password = request.getParameter("password");
 		var rol = (!(request.getParameter("rol") != null) || !request.getParameter("rol").trim().isEmpty())
 				? Integer.parseInt(request.getParameter("rol"))
@@ -112,6 +114,13 @@ public class UpdateUserServlet extends HttpServlet {
 			} else {
 				user.updateNickName(nickName);
 			}
+			if(user.getCorreo().equals(email)) {
+				
+				user.updateCorreo(user.getCorreo());
+			}else {
+				user.updateCorreo(email);
+			}
+			
 			if (user.getPassword().equals(password)) {
 				user.updatePassword(user.getPassword());
 			} else {
