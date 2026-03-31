@@ -52,7 +52,7 @@ List<Usuario> listaUsuario = usuarioList.listar();
 								<tbody>
 									<% for (Usuario u : listaUsuario) { %>
 									<tr>
-										<td><%= u.getNickName() %></td>
+									 	<td><%= u.getNickName() %></td>
 										<td><%= u.getNombre() + " " + u.getApellido() %></td>
 										<td><%= u.getCorreo() %></td>
 										<td><span class="badge bg-secondary"> <%= u.getRol().Nombre() %>
@@ -66,8 +66,8 @@ List<Usuario> listaUsuario = usuarioList.listar();
 														name="accion" value="editar">Editar</button>
 												</form>
 												<form action="<%=request.getContextPath() %>/Usuario/Delete" method="POST" class="m-0">
-													<input type="hidden" name="email"
-														value="<%=u.getCorreo()%>">
+													<input type="hidden" name="id"
+														value="<%=u.getId()%>">
 													<button type="submit" class="btn btn-danger btn-sm"
 														name="accion" value="eliminar">Eliminar</button>
 												</form>
