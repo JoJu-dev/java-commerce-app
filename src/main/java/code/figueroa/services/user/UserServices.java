@@ -16,7 +16,7 @@ public interface UserServices {
 	
 	void addUsuario(Usuario usuario);
 
-	void DeleteUser(String correo);
+	void DeleteUser(Integer id);
 
 	List<Rol> listRol();
 
