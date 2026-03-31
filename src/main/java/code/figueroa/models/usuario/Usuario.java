@@ -4,7 +4,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 public class Usuario extends Persona {
-
+	private Integer id;
 	private String nickName;
 	private LocalDateTime horaRegistroUsiario;
 	private String correo;
@@ -12,6 +12,16 @@ public class Usuario extends Persona {
 	private Rol rol;
 
 	public Usuario() {
+	}
+
+	public Usuario(Integer id, String nombre, String apellido, LocalDate fechaNacimiento, String nickName,
+			String correo, String password, Rol rol) {
+		super(nombre, apellido, fechaNacimiento);
+		this.nickName = nickName;
+		this.correo = correo;
+		this.password = password;
+		this.horaRegistroUsiario = LocalDateTime.now();
+		this.rol = rol;
 	}
 
 	public Usuario(String nombre, String apellido, LocalDate fechaNacimiento, String nickName, String correo,
@@ -27,6 +37,10 @@ public class Usuario extends Persona {
 	public Usuario(String correo, String password) {
 		this.correo = correo;
 		this.password = password;
+	}
+
+	public Integer getId() {
+		return id;
 	}
 
 	public String getNickName() {
@@ -47,6 +61,10 @@ public class Usuario extends Persona {
 
 	public Rol getRol() {
 		return rol;
+	}
+
+	public void updateId(Integer id) {
+		this.id = id;
 	}
 
 	public void updateNickName(String nickName) {
@@ -75,7 +93,7 @@ public class Usuario extends Persona {
 
 	@Override
 	public boolean equals(Object obj) {
-		return obj instanceof Usuario user && user.getNombre().equals(this.getNombre())
+		return obj instanceof Usuario user && user.getId() == this.getId() && user.getNombre().equals(this.getNombre())
 				&& user.getApellido().equals(this.getApellido())
 				&& user.getFechaNacimiento().equals(this.getFechaNacimiento())
 				&& user.getNickName().equals(this.getNickName()) && user.correo.equals(this.correo)
