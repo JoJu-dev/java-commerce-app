@@ -17,6 +17,7 @@ public class Usuario extends Persona {
 	public Usuario(Integer id, String nombre, String apellido, LocalDate fechaNacimiento, String nickName,
 			String correo, String password, Rol rol) {
 		super(nombre, apellido, fechaNacimiento);
+		this.id = id;
 		this.nickName = nickName;
 		this.correo = correo;
 		this.password = password;
