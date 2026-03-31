@@ -96,7 +96,7 @@ public class UsuarioTest {
 		if (user.isPresent()) {
 			Usuario getUser = user.get();
 
-			userServicesImpl.DeleteUser("email@gmail.com");
+			userServicesImpl.DeleteUser(getUser.getId());
 			assertNotEquals("email@gmail.com", getUser.getCorreo(), "Usuario no existe");
 			assertNull(getUser, "Usuario no existe");
 		}
