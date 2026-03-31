@@ -45,7 +45,11 @@ Usuario getUser = (Usuario) request.getAttribute("Usuario");
 
 						<form method="POST" id="Actualizar" name="accion"
 							action="Actualizar" novalidate>
-
+							<div class="mb-3">
+								<input
+									type="hidden" class="form-control" id="id" name="id"
+									value="<%=getUser.getId()%>">
+							</div>
 							<!-- Nombre -->
 							<div class="mb-3">
 								<label for="name" class="form-label">Nombre</label> <input
@@ -103,7 +107,7 @@ Usuario getUser = (Usuario) request.getAttribute("Usuario");
 							<div class="mb-3">
 								<label for="email" class="form-label">Correo Electrónico</label>
 								<input type="email" class="form-control" id="email" name="email"
-									value="<%=getUser.getCorreo()%>" readonly>
+									value="<%=getUser.getCorreo()%>" >
 								<div class="invalid-feedback">Ingresa un correo válido.</div>
 								<% if(getUserError != null && getUserError.containsKey("email")) {
 									out.println("<small id ='alertError' class='alert alert-danger py-1 px-2 mt-1 mb-0'>"+getUserError.get("email")+"</small>");
