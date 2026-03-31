@@ -22,7 +22,7 @@ public class UserServicesImpl implements UserServices {
 	private Rol rolUser = listRols.get(2);
 
 	private static List<Usuario> UserList = new ArrayList<>();
-	{ // Cambio Agregando id
+	{ 
 		if (UserList.isEmpty()) {
 			UserList.add(new Usuario(1, "Pepito", "Alcantara", LocalDate.of(1998, 4, 30), "Pepi", "pepi@gmail.com",
 					"pepi123", rolAdmin));
@@ -58,7 +58,7 @@ public class UserServicesImpl implements UserServices {
 	}
 
 	@Override
-	public void DeleteUser(Integer id) { //Agregando ID
+	public void DeleteUser(Integer id) {
 		Optional<Usuario> getUser = BusquedaPorId(id);
 		if (getUser.isPresent()) {
 			Usuario user = getUser.get();
