@@ -31,7 +31,6 @@ public class UpdateUserServlet extends HttpServlet {
 			throws ServletException, IOException {
 
 		var id = Integer.parseInt(request.getParameter("id"));
-		 System.out.println("GET Obteniendo Parametros de request por id : " + request.getParameter("id"));
 		    
 		Optional<Usuario> getUser = userImpl.BusquedaPorId(id);
 		if (getUser.isPresent()) {
@@ -47,15 +46,13 @@ public class UpdateUserServlet extends HttpServlet {
 	protected void doPost(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
 		var accion = request.getParameter("accion");
-		  System.out.println("Obteniendo Parametros de request por id : " + request.getParameter("id"));
-	    	
+		  
 		var  id = Integer.parseInt(request.getParameter("id"));
 
 		Optional<Usuario> getUser = userImpl.BusquedaPorId(id);
        	
 		Usuario user = getUser.get();
-        System.out.println("Usuario editar : " + user);
-    	
+       
 		var name = request.getParameter("name");
 		var lastName = request.getParameter("lastName");
 		var dateOfBirth = request.getParameter("dateOfBirth");
