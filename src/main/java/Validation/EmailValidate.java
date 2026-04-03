@@ -18,7 +18,7 @@ public class EmailValidate {
 		return false;
 	}
 
-	public static boolean dominioIsValid(String email) {
+	private static boolean dominioIsValid(String email) {
 
 		for (var i = 0; i <= dominiosGmail.length - 1; i++) {
 
