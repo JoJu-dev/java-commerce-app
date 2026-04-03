@@ -1,8 +1,32 @@
 package Validation;
 
+import org.apache.commons.validator.routines.EmailValidator;
+
 public class EmailValidate {
-	  
-	
-	
+
+	private static String dominiosGmail[] = { "@gmail.com", "@hotmail.com", "@outlook.com", ".com.gt", ".gt" };
+
+	EmailValidator emailValidate = EmailValidator.getInstance();
+
+	public boolean EmailIsValidate(String email) {
+
+		if (emailValidate.isValid(email) && dominioIsValid(email)) {
+
+			return true;
+		}
+
+		return false;
+	}
+
+	public static boolean dominioIsValid(String email) {
+
+		for (var i = 0; i <= dominiosGmail.length - 1; i++) {
+
+			if (email.endsWith(dominiosGmail[i])) {
+				return true;
+			}
+		}
+		return false;
+	}
 
 }
