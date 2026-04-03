@@ -44,6 +44,15 @@
 			<scope>test</scope>
 		</dependency>
 
+		<!-- Source:
+		https://mvnrepository.com/artifact/org.junit.jupiter/junit-jupiter-params -->
+		<dependency>
+			<groupId>org.junit.jupiter</groupId>
+			<artifactId>junit-jupiter-params</artifactId>
+			<version>5.13.4</version>
+			<scope>test</scope>
+		</dependency>
+
 
 		<!--Apache Commons Validate -->
 		<!-- Source:
