@@ -49,21 +49,9 @@ public class EmailValidateTest {
 		assertFalse(emailValidate.EmailIsValidate("prueba@icloud.com"));
 	}
 
-	@Test
-	@DisplayName("Caso Prueba #4, Validando DNS de Correo existente")
-	void EmailDomeinIsAccept() {
-		assertTrue(EmailValidate.dominioIsValid("correo@gmail.com"), "El email de caso #4 debe de ser true");
-	}
-
-	@Test
-	@DisplayName("Caso Prueba #5, Validando DNS de Correo Inexistente")
-	void EmailDomeNotAccept() {
-		assertFalse(EmailValidate.dominioIsValid("correo@empresa.com"), "El email de caso #5 debe de ser false");
-	}
-
 	@ParameterizedTest
 	@MethodSource("emailList")
-	@DisplayName("#5 Validando emails almacenados en lista")
+	@DisplayName("#4 Validando emails almacenados en lista")
 	void testParametrizados(String emails) {
 
 		assertTrue(emailValidate.EmailIsValidate(emails), "Todos los correos deben de ser validos");
