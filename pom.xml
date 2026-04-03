@@ -45,6 +45,15 @@
 		</dependency>
 
 
+		<!--Apache Commons Validate -->
+		<!-- Source:
+		https://mvnrepository.com/artifact/commons-validator/commons-validator -->
+		<dependency>
+			<groupId>commons-validator</groupId>
+			<artifactId>commons-validator</artifactId>
+			<version>1.10.1</version>
+			<scope>compile</scope>
+		</dependency>
 	</dependencies>
 
 	<!-- Paso Dos: Agrgamos plugins -->
