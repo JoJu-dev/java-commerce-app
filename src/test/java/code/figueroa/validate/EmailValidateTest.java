@@ -66,7 +66,7 @@ public class EmailValidateTest {
 	@DisplayName("#5 Validando emails almacenados en lista")
 	void testParametrizados(String emails) {
 
-		assertTrue(EmailValidate.dominioIsValid(emails), "Todos los correos deben de ser validos");
+		assertTrue(emailValidate.EmailIsValidate(emails), "Todos los correos deben de ser validos");
 
 	}
 
