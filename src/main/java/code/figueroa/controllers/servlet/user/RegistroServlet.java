@@ -50,7 +50,7 @@ public class RegistroServlet extends HttpServlet {
 		var rol = (!(request.getParameter("rol") != null) || !request.getParameter("rol").trim().isEmpty())
 				? Integer.parseInt(request.getParameter("rol"))
 				: 0;
-		System.out.println("password" + confirmPassword);
+	
 		Map<String, String> errores = new HashMap<>();
 		if (name == null || name.isBlank()) {
 			errores.put("name", "Agrege nombre");
