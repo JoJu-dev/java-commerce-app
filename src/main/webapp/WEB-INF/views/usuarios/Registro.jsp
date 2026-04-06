@@ -33,7 +33,11 @@
         <div class="card-body p-4">
 
           <form method="POST" id="formRegistro" name="accion" action="Registro" novalidate>
-
+ 			<%
+              	if(erroresR != null && erroresR.containsKey("generales")){
+                  out.println("<small id='alertError' class='alert alert-danger py-1 px-2 mt-1 mb-0'>"+erroresR.get("generales")+"</small>");
+              	}
+              %>
             <!-- Nombre -->
             <div class="mb-3">
               <label for="name" class="form-label">Nombre</label>
@@ -105,10 +109,13 @@
             <!-- Confirm Password -->
             <div class="mb-3">
               <label for="confirmPassword" class="form-label">Confirmar Contraseña</label>
-              <input type="password" class="form-control" id="confirmPassword" required autocomplete="new-password">
+              <input type="password" class="form-control" id="confirmPassword"  name ="confirmPassword" required autocomplete="new-password">
               <div class="invalid-feedback" id="confirmPasswordFeedback">
                 Las contraseñas no coinciden.
               </div>
+               <%if(erroresR != null && erroresR.containsKey("confirmPassword")){
+            	  out.println("<small class='alert alert-danger py-1 px-2 mt-2 mb-0'>"+erroresR.get("confirmPassword")+"</small>");
+              } %>
             </div>
 
             <!-- Rol -->
@@ -148,7 +155,8 @@
   </div>
 
 </div>
-<script src="<%= request.getContextPath()%>/assets/js/validacionBootstrapFormRegistro.js"></script> 
+ <script src="<%= request.getContextPath()%>/assets/js/validacionBootstrapFormRegistro.js"></script> 
+
 	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
