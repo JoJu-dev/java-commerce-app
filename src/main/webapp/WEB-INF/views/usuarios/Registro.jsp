@@ -94,7 +94,7 @@
             </div>
 
             <!-- Password -->
-            <div class="mb-3">
+            <div id="pass-div" class="mb-3">
               <label for="password" class="form-label">Contraseña</label>
               <input type="password" class="form-control" id="password" name="password" minlength="6" value="${param.password}" required autocomplete="new-password">
               <div class="invalid-feedback">
