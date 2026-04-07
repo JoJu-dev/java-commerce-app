@@ -11,6 +11,7 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
 
 import Validation.EmailValidate;
+import code.figueroa.models.usuario.Usuario;
 import code.figueroa.services.user.UserServicesImpl;
 
 public class EmailValidateTest {
@@ -51,11 +52,36 @@ public class EmailValidateTest {
 
 	@ParameterizedTest
 	@MethodSource("emailList")
-	@DisplayName("#4 Validando emails almacenados en lista")
+	@DisplayName("#5 Validando emails almacenados en lista")
 	void testParametrizados(String emails) {
 
 		assertTrue(emailValidate.EmailIsValidate(emails), "Todos los correos deben de ser validos");
 
 	}
+	
+	
+	@Test
+	@DisplayName("Caso #6 validando existencia de correo electronico")
+	void validandoExistenciaEmail() {
+		Usuario user = userImpl.listar().get(1);
+		assertTrue(emailValidate.isExistEmail(user.getCorreo()),"Email existe , debería retorna true");
+		
+	}
+	
+	
+	/*
+	 * @Test
+	@DisplayName("Caso de Prueba #5, Validando Formato de email Incorrecto")
+	void EmailExeption() {
+		IllegalArgumentException ex = assertThrows(
+		        IllegalArgumentException.class,
+		        () -> emailValidate.EmailIsValidate("prueba@icloud.com")
+		    );
+
+		assertEquals("Dominio de email no permitido",ex.getMessage());
+		
+
+	}
+	 * */
 
 }
