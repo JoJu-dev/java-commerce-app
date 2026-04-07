@@ -1,6 +1,12 @@
 package Validation;
 
+import java.util.Optional;
+
 import org.apache.commons.validator.routines.EmailValidator;
+
+import code.figueroa.models.usuario.Usuario;
+import code.figueroa.services.user.UserServices;
+import code.figueroa.services.user.UserServicesImpl;
 
 public class EmailValidate {
 
@@ -26,6 +32,19 @@ public class EmailValidate {
 				return true;
 			}
 		}
+		return false;
+	}
+	
+	public boolean isExistEmail(String email) {
+		
+		UserServices userImpl = new UserServicesImpl();
+		
+		Optional<Usuario> getEmail = userImpl.buscarPorCorreo(email);
+		
+		if(getEmail.isPresent()) {
+			return true;
+		}
+		
 		return false;
 	}
 
