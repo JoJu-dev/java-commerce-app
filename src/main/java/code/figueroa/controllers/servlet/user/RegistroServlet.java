@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.Map;
 
 import Validation.EmailValidate;
+import Validation.PassValidate;
 import code.figueroa.models.usuario.Rol;
 import code.figueroa.models.usuario.Usuario;
 import code.figueroa.services.user.UserServices;
@@ -39,6 +40,7 @@ public class RegistroServlet extends HttpServlet {
 			throws ServletException, IOException {
 
 		EmailValidate eValidate = new EmailValidate();
+		PassValidate pValidate = new PassValidate();
 		
 		var name = request.getParameter("name");
 		var lastName = request.getParameter("lastName");
@@ -74,11 +76,15 @@ public class RegistroServlet extends HttpServlet {
 		}
 		if (password == null || password.isBlank()) {
 			errores.put("password", "Agrege password");
+		}else if(!pValidate.PSSWIsValid(password)){
+			errores.put("password", "La contraseña no es válida. Debe tener al menos 8 caracteres, incluir una letra mayúscula, una minúscula, un número.");
 		}
 		if((confirmPassword == null || confirmPassword.isEmpty())) {
 			errores.put("confirmPassword", "Agregue Password");
 		}else if (!confirmPassword.equals(password)) {
 			errores.put("confirmPassword", "password no coincide");
+		}else if(!pValidate.PSSWIsValid(password)){
+			errores.put("password", "La contraseña no es válida. Debe tener al menos 8 caracteres, incluir una letra mayúscula, una minúscula, un número.");
 		}
 		if (rol > 2 && rol <= 0 || rol == 0) {
 			errores.put("rol", "Seleccione un rol correctamente");
