@@ -22,24 +22,33 @@ form.addEventListener('submit', function(event) {
 
 
 
-		if (!esValido) {
-			event.preventDefault();
-			event.stopPropagation();
+	if (!esValido) {
+		event.preventDefault();
+		event.stopPropagation();
 
-		}
+	}
 
-		form.classList.add('was-validated');
-	}, false);
-    
-	
-	document.getElementById("email").addEventListener("input", function () {
-		     const div = document.getElementById("email-div");
-			 var grupoE = div.parentElement;
-			 var error = grupoE.querySelector("small");
-			 if(error){
-				error.remove()
-			 }
-		 });
+	form.classList.add('was-validated');
+}, false);
+
+
+document.getElementById("email").addEventListener("input", function() {
+	const div = document.getElementById("email-div");
+	var grupoE = div.parentElement;
+	var error = grupoE.querySelector("small");
+	if (error) {
+		error.remove()
+	}
+});
+
+document.getElementById("password").addEventListener("input", function() {
+	const div = document.getElementById("pass-div");
+	var grupoE = div.parentElement;
+	var error = grupoE.querySelector("small");
+	if (error) {
+		error.remove()
+	}
+});
 
 
 
