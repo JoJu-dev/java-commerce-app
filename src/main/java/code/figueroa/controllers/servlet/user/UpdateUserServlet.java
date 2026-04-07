@@ -59,6 +59,7 @@ public class UpdateUserServlet extends HttpServlet {
 		var nickName = request.getParameter("nickName");
 		var email = request.getParameter("email");
 		var password = request.getParameter("password");
+		var confirmPassword = request.getParameter("confirmPassword");
 		var rol = (!(request.getParameter("rol") != null) || !request.getParameter("rol").trim().isEmpty())
 				? Integer.parseInt(request.getParameter("rol"))
 				: 0;
@@ -86,6 +87,11 @@ public class UpdateUserServlet extends HttpServlet {
 		if (password == null || password.isBlank()) {
 			errores.put("password", "Agrege password");
 		}
+		if(confirmPassword == null || confirmPassword.isEmpty()) {
+			errores.put("confirmPassword", "Agregue Password");
+		}else if (!confirmPassword.equals(password)) {
+			errores.put("confirmPassword", "password no coincide");
+		}
 		if (rol >3 || rol <= 0) {
 			errores.put("rol", "Agrege un rol correctamente");
 		}
@@ -104,11 +110,7 @@ public class UpdateUserServlet extends HttpServlet {
 				user.updateApellido(lastName);
 			}
 			LocalDate fechaNacimiento = LocalDate.parse(dateOfBirth);
-			if (user.getFechaNacimiento().equals(fechaNacimiento)) {
-				user.updatefechaNacimeitno(user.getFechaNacimiento());
-			} else {
-				user.updatefechaNacimeitno(fechaNacimiento);
-			}
+	
 			if (user.getNickName().equals(nickName)) {
 				user.updateNickName(user.getNickName());
 			} else {
