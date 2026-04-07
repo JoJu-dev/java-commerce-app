@@ -30,7 +30,16 @@ form.addEventListener('submit', function(event) {
 
 		form.classList.add('was-validated');
 	}, false);
-
+    
+	
+	document.getElementById("email").addEventListener("input", function () {
+		     const div = document.getElementById("email-div");
+			 var grupoE = div.parentElement;
+			 var error = grupoE.querySelector("small");
+			 if(error){
+				error.remove()
+			 }
+		 });
 
 
 
