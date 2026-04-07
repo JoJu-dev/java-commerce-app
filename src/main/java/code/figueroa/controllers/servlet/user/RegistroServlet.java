@@ -64,8 +64,10 @@ public class RegistroServlet extends HttpServlet {
 		if (nickName == null || nickName.isBlank()) {
 			errores.put("nickName", "Agrege un nickName (alias)");
 		}
-		if (email == null || email.isBlank() || !eValidate.EmailIsValidate(email)) {
+		if (email == null || email.isBlank()) {
 			errores.put("email", "Agrege email");
+		}else if(!eValidate.EmailIsValidate(email) || eValidate.isExistEmail(email)) {
+			errores.put("email", "Email ya existe");
 		}
 		if (password == null || password.isBlank()) {
 			errores.put("password", "Agrege password");
