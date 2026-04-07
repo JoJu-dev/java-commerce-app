@@ -31,7 +31,7 @@ public class UpdateUserServlet extends HttpServlet {
 			throws ServletException, IOException {
 
 		var id = Integer.parseInt(request.getParameter("id"));
-		    
+
 		Optional<Usuario> getUser = userImpl.BusquedaPorId(id);
 		if (getUser.isPresent()) {
 			request.setAttribute("Usuario", getUser.get());
@@ -46,19 +46,20 @@ public class UpdateUserServlet extends HttpServlet {
 	protected void doPost(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
 		var accion = request.getParameter("accion");
-		  
-		var  id = Integer.parseInt(request.getParameter("id"));
+
+		var id = Integer.parseInt(request.getParameter("id"));
 
 		Optional<Usuario> getUser = userImpl.BusquedaPorId(id);
-       	
+
 		Usuario user = getUser.get();
-       
+
 		var name = request.getParameter("name");
 		var lastName = request.getParameter("lastName");
 		var dateOfBirth = request.getParameter("dateOfBirth");
 		var nickName = request.getParameter("nickName");
 		var email = request.getParameter("email");
 		var password = request.getParameter("password");
+		var confirmPassword = request.getParameter("confirmPassword");
 		var rol = (!(request.getParameter("rol") != null) || !request.getParameter("rol").trim().isEmpty())
 				? Integer.parseInt(request.getParameter("rol"))
 				: 0;
@@ -86,7 +87,12 @@ public class UpdateUserServlet extends HttpServlet {
 		if (password == null || password.isBlank()) {
 			errores.put("password", "Agrege password");
 		}
-		if (rol >3 || rol <= 0) {
+		if (confirmPassword == null || confirmPassword.isEmpty()) {
+			errores.put("confirmPassword", "Agregue Password");
+		} else if (!confirmPassword.equals(password)) {
+			errores.put("confirmPassword", "password no coincide");
+		}
+		if (rol > 3 || rol <= 0) {
 			errores.put("rol", "Agrege un rol correctamente");
 		}
 
@@ -114,13 +120,13 @@ public class UpdateUserServlet extends HttpServlet {
 			} else {
 				user.updateNickName(nickName);
 			}
-			if(user.getCorreo().equals(email)) {
-				
+			if (user.getCorreo().equals(email)) {
+
 				user.updateCorreo(user.getCorreo());
-			}else {
+			} else {
 				user.updateCorreo(email);
 			}
-			
+
 			if (user.getPassword().equals(password)) {
 				user.updatePassword(user.getPassword());
 			} else {
