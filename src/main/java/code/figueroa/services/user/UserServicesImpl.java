@@ -1,5 +1,5 @@
 package code.figueroa.services.user;
-
+import code.figueroa.validation.stringutils.StringUtils;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List; 
@@ -20,7 +20,7 @@ public class UserServicesImpl implements UserServices {
 	private Rol rolCliente = listRols.get(1);
 	private Rol rolUser = listRols.get(2);
 
-	private static List<Usuario> UserList = new ArrayList<>();
+	public static List<Usuario> UserList = new ArrayList<>();
 	{
 		if (UserList.isEmpty()) {
 			UserList.add(new Usuario(1, "Pepito", "Alcantara", LocalDate.of(1998, 4, 30), "Pepi", "pepi@gmail.com",
@@ -54,9 +54,9 @@ public class UserServicesImpl implements UserServices {
 	@Override
 	public void addUsuario(Usuario usuario) {
         
-		usuario.updateNombre(usuario.getNombre().toLowerCase().trim());
-		usuario.updateApellido(usuario.getApellido().toLowerCase().trim());
-		usuario.updateNickName(usuario.getNickName().toLowerCase().trim());
+		usuario.updateNombre(StringUtils.letraInicialMayuscula(usuario.getNombre()).trim());
+		usuario.updateApellido(StringUtils.letraInicialMayuscula(usuario.getApellido()).trim());
+		usuario.updateNickName(StringUtils.letraInicialMayuscula(usuario.getNickName().trim()));
 		usuario.updateCorreo(usuario.getCorreo().toLowerCase().trim());
 		
 		Integer id = this.listar().size() + 1;
