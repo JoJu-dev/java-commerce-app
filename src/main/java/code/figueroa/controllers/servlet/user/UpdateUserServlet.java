@@ -90,7 +90,7 @@ public class UpdateUserServlet extends HttpServlet {
 		} else if (!eValidate.EmailIsValidate(email)) {
 			errores.put("email", "Email no es válido en este sistema");
 
-		} else if (eValidate.isExistEmail(email)) {
+		} else if (eValidate.isExistEmail(email) && (id != getUser.get().getId()) ) {
 			errores.put("email", "Email ya existe");
 		}
 		if (password == null || password.isBlank()) {
