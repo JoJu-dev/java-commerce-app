@@ -10,9 +10,9 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
 
-import Validation.EmailValidate;
 import code.figueroa.models.usuario.Usuario;
 import code.figueroa.services.user.UserServicesImpl;
+import code.figueroa.validation.EmailValidate;
 
 public class EmailValidateTest {
 	private static EmailValidate emailValidate = new EmailValidate();

@@ -7,12 +7,12 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
-import Validation.EmailValidate;
-import Validation.PassValidate;
 import code.figueroa.models.usuario.Rol;
 import code.figueroa.models.usuario.Usuario;
 import code.figueroa.services.user.UserServices;
 import code.figueroa.services.user.UserServicesImpl;
+import code.figueroa.validation.EmailValidate;
+import code.figueroa.validation.PassValidate;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
