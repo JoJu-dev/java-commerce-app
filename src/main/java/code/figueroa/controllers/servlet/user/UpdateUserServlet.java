@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
+import Validation.EmailValidate;
 import Validation.PassValidate;
 import code.figueroa.models.usuario.Rol;
 import code.figueroa.models.usuario.Usuario;
@@ -46,7 +47,7 @@ public class UpdateUserServlet extends HttpServlet {
 	@Override
 	protected void doPost(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
-
+		EmailValidate eValidate = new EmailValidate();
 		PassValidate pValidate = new PassValidate();
 		var accion = request.getParameter("accion");
 
@@ -86,18 +87,25 @@ public class UpdateUserServlet extends HttpServlet {
 		}
 		if (email == null || email.isBlank()) {
 			errores.put("email", "Ingrese email");
+		} else if (!eValidate.EmailIsValidate(email)) {
+			errores.put("email", "Email no es válido en este sistema");
+
+		} else if (eValidate.isExistEmail(email)) {
+			errores.put("email", "Email ya existe");
 		}
 		if (password == null || password.isBlank()) {
 			errores.put("password", "Agrege password");
-		}else if(!pValidate.PSSWIsValid(password)){
-			errores.put("password", "La contraseña no es válida. Debe tener al menos 8 caracteres, incluir una letra mayúscula, una minúscula, un número.");
+		} else if (!pValidate.PSSWIsValid(password)) {
+			errores.put("password",
+					"La contraseña no es válida. Debe tener al menos 8 caracteres, incluir una letra mayúscula, una minúscula, un número.");
 		}
 		if (confirmPassword == null || confirmPassword.isEmpty()) {
 			errores.put("confirmPassword", "Agregue Password");
 		} else if (!confirmPassword.equals(password)) {
 			errores.put("confirmPassword", "password no coincide");
-		}else if(!pValidate.PSSWIsValid(confirmPassword)){
-			errores.put("password", "La contraseña no es válida. Debe tener al menos 8 caracteres, incluir una letra mayúscula, una minúscula, un número.");
+		} else if (!pValidate.PSSWIsValid(confirmPassword)) {
+			errores.put("password",
+					"La contraseña no es válida. Debe tener al menos 8 caracteres, incluir una letra mayúscula, una minúscula, un número.");
 		}
 		if (rol > 3 || rol <= 0) {
 			errores.put("rol", "Agrege un rol correctamente");
