@@ -84,7 +84,7 @@ public class RegistroServlet extends HttpServlet {
 		}else if (!confirmPassword.equals(password)) {
 			errores.put("confirmPassword", "password no coincide");
 		}else if(!pValidate.PSSWIsValid(confirmPassword)){
-			errores.put("password", "La contraseña no es válida. Debe tener al menos 8 caracteres, incluir una letra mayúscula, una minúscula, un número.");
+			errores.put("confirmPassword", "La contraseña no es válida. Debe tener al menos 8 caracteres, incluir una letra mayúscula, una minúscula, un número.");
 		}
 		if (rol > 2 && rol <= 0 || rol == 0) {
 			errores.put("rol", "Seleccione un rol correctamente");
