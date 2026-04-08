@@ -2,9 +2,8 @@ package code.figueroa.services.user;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
-import java.util.List; // CORRECTO
+import java.util.List; 
 import java.util.Optional;
-
 import code.figueroa.models.usuario.Rol;
 import code.figueroa.models.usuario.Usuario;
 
@@ -22,7 +21,7 @@ public class UserServicesImpl implements UserServices {
 	private Rol rolUser = listRols.get(2);
 
 	private static List<Usuario> UserList = new ArrayList<>();
-	{ 
+	{
 		if (UserList.isEmpty()) {
 			UserList.add(new Usuario(1, "Pepito", "Alcantara", LocalDate.of(1998, 4, 30), "Pepi", "pepi@gmail.com",
 					"pepi123", rolAdmin));
@@ -48,16 +47,22 @@ public class UserServicesImpl implements UserServices {
 
 	@Override
 	public Optional<Usuario> BusquedaPorId(Integer id) {
-	
+
 		return listar().stream().filter(idU -> idU.getId() == id).findAny();
 	}
 
 	@Override
 	public void addUsuario(Usuario usuario) {
-		Integer id  = this.listar().size() + 1;
+        
+		usuario.updateNombre(usuario.getNombre().toLowerCase().trim());
+		usuario.updateApellido(usuario.getApellido().toLowerCase().trim());
+		usuario.updateNickName(usuario.getNickName().toLowerCase().trim());
+		usuario.updateCorreo(usuario.getCorreo().toLowerCase().trim());
 		
+		Integer id = this.listar().size() + 1;
+
 		usuario.updateId(id);
-		
+
 		UserServicesImpl.UserList.add(usuario);
 	}
 
