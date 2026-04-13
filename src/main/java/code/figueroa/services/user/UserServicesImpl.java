@@ -1,8 +1,9 @@
 package code.figueroa.services.user;
+
 import code.figueroa.validation.stringutils.StringUtils;
 import java.time.LocalDate;
 import java.util.ArrayList;
-import java.util.List; 
+import java.util.List;
 import java.util.Optional;
 import code.figueroa.models.usuario.Rol;
 import code.figueroa.models.usuario.Usuario;
@@ -36,7 +37,7 @@ public class UserServicesImpl implements UserServices {
 	@Override
 	public List<Usuario> listar() {
 
-		return UserServicesImpl.UserList;
+		return UserServicesImpl.UserList.stream().filter(u -> u.getActivo() == true).toList();
 	}
 
 	@Override
@@ -53,12 +54,12 @@ public class UserServicesImpl implements UserServices {
 
 	@Override
 	public void addUsuario(Usuario usuario) {
-        
+
 		usuario.updateNombre(StringUtils.letraInicialMayuscula(usuario.getNombre()).trim());
 		usuario.updateApellido(StringUtils.letraInicialMayuscula(usuario.getApellido()).trim());
 		usuario.updateNickName(StringUtils.letraInicialMayuscula(usuario.getNickName().trim()));
 		usuario.updateCorreo(usuario.getCorreo().toLowerCase().trim());
-		
+
 		Integer id = this.listar().size() + 1;
 
 		usuario.updateId(id);
@@ -71,7 +72,8 @@ public class UserServicesImpl implements UserServices {
 		Optional<Usuario> getUser = BusquedaPorId(id);
 		if (getUser.isPresent()) {
 			Usuario user = getUser.get();
-			UserServicesImpl.UserList.remove(user);
+			// UserServicesImpl.UserList.remove(user);
+			user.updateActivo(false);
 		}
 
 	}
