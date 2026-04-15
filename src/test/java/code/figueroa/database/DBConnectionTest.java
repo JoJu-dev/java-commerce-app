@@ -13,9 +13,9 @@ public class DBConnectionTest {
 	@Test
 	@DisplayName("Verificación de conexion a base de datos")
 	void pruebaConexion() {
-		// System.out.println("DB_URL" + System.getenv("DBURL").trim()); //Probando si
+	System.out.println("DB_URL" + System.getenv("BDECO").trim()); //Probando si
 		// reconoce la variable de entorno
-		System.out.println(java.sql.DriverManager.getDrivers().hasMoreElements()); // true driver cargado, false, no hay
+		//System.out.println(java.sql.DriverManager.getDrivers().hasMoreElements()); // true driver cargado, false, no hay
 																					// driver
 
 		try (Connection conn = DBConnection.getInstance()) {
@@ -23,6 +23,8 @@ public class DBConnectionTest {
 			assertNotNull(conn, "No deberia ser null");
 
 		} catch (SQLException e) {
+			
+			e.getMessage();
 			e.printStackTrace();
 
 		}
