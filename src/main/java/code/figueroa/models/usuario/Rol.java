@@ -7,6 +7,7 @@ public class Rol {
 	private String descripcion;
 
 
+	public Rol() {}
 	public Rol(int idRol, String nombre, String descripcion) {
 		//super();
 		this.idRol = idRol;
@@ -23,9 +24,20 @@ public class Rol {
 	}
 
 
-	public String Descripcion() {
+	public String updateDescripcion() {
 		return descripcion;
 	}
+	
+	
+	public void updateNombre_rol(String rol) {
+		
+		 this.nombre = rol;
+	}
+	
+	public void updateDescripcion(String descripcion) {
+		this.descripcion = descripcion;
+	}
+	
 
 	@Override
 	public boolean equals(Object obj) {

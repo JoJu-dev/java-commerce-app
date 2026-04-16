@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.Optional;
 import code.figueroa.models.usuario.Rol;
 import code.figueroa.models.usuario.Usuario;
+import code.figueroa.repository.user.UserRepositoryImpl;
 
 public class UserServicesImpl implements UserServices {
 
@@ -34,10 +35,12 @@ public class UserServicesImpl implements UserServices {
 		}
 	}
 
+	private static UserRepositoryImpl userRepositoryImpl = new UserRepositoryImpl();
 	@Override
 	public List<Usuario> listar() {
 
-		return UserServicesImpl.UserList.stream().filter(u -> u.getActivo() == true).toList();
+	//	return UserServicesImpl.UserList.stream().filter(u -> u.getActivo() == true).toList();
+		return userRepositoryImpl.findAll().stream().filter(u -> u.getActivo() == true).toList();
 	}
 
 	@Override
