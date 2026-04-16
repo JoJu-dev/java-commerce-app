@@ -20,7 +20,7 @@ public class UserRepositoryImpl implements UsuarioRepository{
 	private static String listarUsuariosSQL = "\r\n"
 			+ "SELECT u.id_user, u.nombre AS nombre_usuario, u.apellido, u.fechaNacimiento, u.nickname, u.fechaRegistro,"
 			+ " u.correo, u.pass_word, u.activo, r.id_rol, r.nombre AS nombre_rol ,r.descripcion AS descripcion_rol \r\n"
-			+ "FROM usuario u JOIN rol r ON u.id_rol = r.id_rol";
+			+ "FROM usuario u JOIN rol r ON u.id_rol = r.id_rol  WHERE u.activo = 1";
 	
      //Creamos la instancia para la conexion
 	private Connection getConnection() throws SQLException {

@@ -40,7 +40,7 @@ public class UserServicesImpl implements UserServices {
 	public List<Usuario> listar() {
 
 	//	return UserServicesImpl.UserList.stream().filter(u -> u.getActivo() == true).toList();
-		return userRepositoryImpl.findAll().stream().filter(u -> u.getActivo() == true).toList();
+		return userRepositoryImpl.findAll();
 	}
 
 	@Override
