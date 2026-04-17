@@ -36,10 +36,10 @@ public class UserServicesImpl implements UserServices {
 	}
 
 	private static UserRepositoryImpl userRepositoryImpl = new UserRepositoryImpl();
+
 	@Override
 	public List<Usuario> listar() {
 
-	//	return UserServicesImpl.UserList.stream().filter(u -> u.getActivo() == true).toList();
 		return userRepositoryImpl.findAll();
 	}
 
@@ -50,9 +50,10 @@ public class UserServicesImpl implements UserServices {
 	}
 
 	@Override
-	public Optional<Usuario> BusquedaPorId(Integer id) {
+	public Usuario BusquedaPorId(Integer id) {
 
-		return listar().stream().filter(idU -> idU.getId() == id).findAny();
+		return userRepositoryImpl.findId(id);
+
 	}
 
 	@Override
@@ -72,13 +73,9 @@ public class UserServicesImpl implements UserServices {
 
 	@Override
 	public void DeleteUser(Integer id) {
-		Optional<Usuario> getUser = BusquedaPorId(id);
-		if (getUser.isPresent()) {
-			Usuario user = getUser.get();
-			// UserServicesImpl.UserList.remove(user);
-			user.updateActivo(false);
-		}
+		Usuario user = BusquedaPorId(id);
 
+		user.updateActivo(false);
 	}
 
 	@Override

@@ -12,7 +12,7 @@ public interface UserServices {
 
 	Optional<Usuario> buscarPorCorreo(String correo);
 
-	Optional<Usuario>BusquedaPorId(Integer id);
+	Usuario BusquedaPorId(Integer id);
 	
 	void addUsuario(Usuario usuario);
 
