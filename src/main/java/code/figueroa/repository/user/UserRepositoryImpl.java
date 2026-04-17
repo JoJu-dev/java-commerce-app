@@ -1,9 +1,11 @@
 package code.figueroa.repository.user;
 
 import java.sql.Connection;
+import java.sql.Date;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Statement;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -24,6 +26,10 @@ public class UserRepositoryImpl implements UsuarioRepository {
 	private static String BuscarUsuarioPorId = "SELECT u.id_user, u.nombre AS nombre_usuario, u.apellido, u.fechaNacimiento, u.nickname, u.fechaRegistro,"
 			+ " u.correo, u.pass_word, u.activo, r.id_rol, r.nombre AS nombre_rol ,r.descripcion AS descripcion_rol \r\n"
 			+ "FROM usuario u JOIN rol r ON u.id_rol = r.id_rol  WHERE u.activo = 1 and u.id_user = ?";
+	
+	
+	private static String InsertarUsuario = "INSERT INTO usuario (nombre,apellido,fechaNacimiento,nickname,fechaRegistro,correo,pass_word, activo, id_rol)\r\n"
+			+ "VALUES  ( ?,?,?,?,?,?,?,?,?);";
 
 	// Creamos la instancia para la conexion
 	private Connection getConnection() throws SQLException {
@@ -76,7 +82,27 @@ public class UserRepositoryImpl implements UsuarioRepository {
 	}
 
 	@Override
-	public void save(Usuario t) {
+	public void save(Usuario u) {
+	          
+		try (PreparedStatement stmt = getConnection().prepareStatement(InsertarUsuario, Statement.RETURN_GENERATED_KEYS)) {
+			
+			stmt.setString(1,u.getNombre());
+			stmt.setString(2, u.getApellido());
+			Date getFechaNacimientoSQLDate = Date.valueOf(u.getFechaNacimiento()); // Convertir tipo localDate  -> tipo dete
+			stmt.setDate(3, getFechaNacimientoSQLDate);
+			stmt.setString(4,u.getNickName());
+			stmt.setObject(5, u.getHoraRegistroUsiario()); //uso de setObject empezo a partir de java 8 recomendado
+			stmt.setString(6,u.getCorreo());
+			stmt.setString(7,u.getPassword());
+			stmt.setBoolean(8, u.getActivo());
+			Rol rol = new Rol();
+			stmt.setInt(9, u.getRol().IdRol());
+			System.out.println("Usuario gurdado antes de ExecuteUpdate" + u);
+			stmt.executeUpdate();
+			
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
 
 	}
 
