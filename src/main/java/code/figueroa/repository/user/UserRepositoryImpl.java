@@ -1,6 +1,5 @@
 package code.figueroa.repository.user;
 
-
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -15,74 +14,76 @@ import code.figueroa.models.usuario.Rol;
 import code.figueroa.models.usuario.Usuario;
 import code.figueroa.repository.AbstractRepository;
 
-public class UserRepositoryImpl implements UsuarioRepository{
-	
+public class UserRepositoryImpl implements UsuarioRepository {
+
 	private static String listarUsuariosSQL = "\r\n"
 			+ "SELECT u.id_user, u.nombre AS nombre_usuario, u.apellido, u.fechaNacimiento, u.nickname, u.fechaRegistro,"
 			+ " u.correo, u.pass_word, u.activo, r.id_rol, r.nombre AS nombre_rol ,r.descripcion AS descripcion_rol \r\n"
 			+ "FROM usuario u JOIN rol r ON u.id_rol = r.id_rol  WHERE u.activo = 1";
-	
-     //Creamos la instancia para la conexion
+
+	private static String BuscarUsuarioPorId = "SELECT u.id_user, u.nombre AS nombre_usuario, u.apellido, u.fechaNacimiento, u.nickname, u.fechaRegistro,"
+			+ " u.correo, u.pass_word, u.activo, r.id_rol, r.nombre AS nombre_rol ,r.descripcion AS descripcion_rol \r\n"
+			+ "FROM usuario u JOIN rol r ON u.id_rol = r.id_rol  WHERE u.activo = 1 and u.id_user = ?";
+
+	// Creamos la instancia para la conexion
 	private Connection getConnection() throws SQLException {
-		
+
 		return DBConnection.getInstance();
 	}
 
 	@Override
 	public List<Usuario> findAll() {
-		
+
 		List<Usuario> userList = new ArrayList<Usuario>();
-		Rol rol = new Rol();
-		Usuario user = new Usuario();
-		
-		try (
-				PreparedStatement stmt = getConnection().prepareStatement(listarUsuariosSQL);
-				ResultSet rs = stmt.executeQuery();
-				){
-				
-			while(rs.next()) {
-				
-				user.updateId(rs.getInt("id_user"));
-				user.updateNombre(rs.getString("nombre_usuario"));
-				user.updateApellido(rs.getString("apellido"));
-				LocalDate fechaNacimiento = rs.getDate("fechaNacimiento").toLocalDate();
-				user.updatefechaNacimeitno(fechaNacimiento);
-				user.updateNickName(rs.getString("nickname"));
-				LocalDateTime fechaRegistro = rs.getTimestamp("fechaRegistro").toLocalDateTime();
-				user.updatetHoraRegistroUsiario(fechaRegistro);
-				user.updateCorreo(rs.getString("correo"));
-				user.updatePassword(rs.getString("pass_word"));
-				user.updateActivo(rs.getBoolean("activo"));
-				rol.updateNombre_rol(rs.getString("nombre_rol"));
-				rol.updateDescripcion(rs.getString("descripcion_rol"));
-				user.updateRol(rol);
-				userList.add(user);
+
+		try (PreparedStatement stmt = getConnection().prepareStatement(listarUsuariosSQL);
+				ResultSet rs = stmt.executeQuery();) {
+
+			while (rs.next()) {
+
+				Usuario usuario = createUserObject(rs);
+				userList.add(usuario);
 			}
-			
-			
-		} catch (Exception e) {
+
+		} catch (SQLException e) {
 			e.printStackTrace();
 		}
-		
+
 		return userList;
 	}
 
 	@Override
 	public Usuario findId(Integer id) {
-		// TODO Auto-generated method stub
-		return null;
+		Usuario user = new Usuario();
+
+		try (PreparedStatement stmt = getConnection().prepareStatement(BuscarUsuarioPorId)) {
+			stmt.setInt(1, id);
+			try (ResultSet rs = stmt.executeQuery()) {
+
+				if (rs.next()) {
+
+					user = createUserObject(rs);
+
+				}
+			} catch (SQLException e) {
+				e.printStackTrace();
+			}
+
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+		return user;
 	}
 
 	@Override
 	public void save(Usuario t) {
-		// TODO Auto-generated method stub
-		
+
 	}
 
 	@Override
 	public void update(Usuario t) {
 		// TODO Auto-generated method stub
-		
+
 	}
 
 	@Override
@@ -96,8 +97,25 @@ public class UserRepositoryImpl implements UsuarioRepository{
 		// TODO Auto-generated method stub
 		return null;
 	}
-	
 
-	 
-	
+	private static Usuario createUserObject(ResultSet rs) throws SQLException {
+		Usuario user = new Usuario();
+		user.updateId(rs.getInt("id_user"));
+		user.updateNombre(rs.getString("nombre_usuario"));
+		user.updateApellido(rs.getString("apellido"));
+		LocalDate fechaNacimiento = rs.getDate("fechaNacimiento").toLocalDate();
+		user.updatefechaNacimeitno(fechaNacimiento);
+		user.updateNickName(rs.getString("nickname"));
+		LocalDateTime fechaRegistro = rs.getTimestamp("fechaRegistro").toLocalDateTime();
+		user.updatetHoraRegistroUsiario(fechaRegistro);
+		user.updateCorreo(rs.getString("correo"));
+		user.updatePassword(rs.getString("pass_word"));
+		user.updateActivo(rs.getBoolean("activo"));
+		Rol rol = new Rol();
+		rol.updateIdRol(rs.getInt("id_rol"));
+		rol.updateNombre_rol(rs.getString("nombre_rol"));
+		rol.updateDescripcion(rs.getString("descripcion_rol"));
+		user.updateRol(rol);
+		return user;
+	}
 }
