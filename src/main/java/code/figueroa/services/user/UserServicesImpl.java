@@ -64,11 +64,12 @@ public class UserServicesImpl implements UserServices {
 		usuario.updateNickName(StringUtils.letraInicialMayuscula(usuario.getNickName().trim()));
 		usuario.updateCorreo(usuario.getCorreo().toLowerCase().trim());
 
-		Integer id = this.listar().size() + 1;
+		//nteger id = this.listar().size() + 1;
 
-		usuario.updateId(id);
-
-		UserServicesImpl.UserList.add(usuario);
+		//usuario.updateId(id);
+        
+		userRepositoryImpl.save(usuario);
+		
 	}
 
 	@Override
