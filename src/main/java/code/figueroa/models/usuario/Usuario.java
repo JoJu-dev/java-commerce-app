@@ -117,4 +117,12 @@ public class Usuario extends Persona {
 
 	}
 
+	@Override
+	public String toString() {
+		return "Usuario [id=" + id + ", nickName=" + nickName + ", horaRegistroUsiario=" + horaRegistroUsiario
+				+ ", correo=" + correo + ", password=" + password + ", activo=" + activo + ", rol=" + rol + "]";
+	}
+	
+	
+
 }

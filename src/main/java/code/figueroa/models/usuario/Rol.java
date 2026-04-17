@@ -23,11 +23,14 @@ public class Rol {
 		return nombre;
 	}
 
-
-	public String updateDescripcion() {
+	public String Descripcion() {
 		return descripcion;
 	}
 	
+	
+	public void updateIdRol(int id) {
+		this.idRol = id;
+	}
 	
 	public void updateNombre_rol(String rol) {
 		
@@ -44,6 +47,10 @@ public class Rol {
 		return obj instanceof Rol rol && rol.idRol == this.IdRol()
 				&& rol.nombre.equals(this.nombre) && rol.descripcion.equals(this.descripcion);
 		}
+	@Override
+	public String toString() {
+		return "Rol [idRol=" + idRol + ", nombre=" + nombre + ", descripcion=" + descripcion + "]";
+	}
 
 
 
