@@ -44,7 +44,7 @@ public class UsuarioRepositoryImplTestIntegration {
 	
 	@Test
 	@DisplayName("Testeando el método Listar Usuario")
-	void TestSelect(){
+	void TestFindAll(){
 		userRepoImpl = new UserRepositoryImpl(connection);
 	   List<Usuario> testUserList =userRepoImpl.findAll();
 		
@@ -60,6 +60,8 @@ public class UsuarioRepositoryImplTestIntegration {
 		assertNotNull(userTest, "Usuario debe de existir");
 		 
 	}
+	
+	
 	
 	
 	
