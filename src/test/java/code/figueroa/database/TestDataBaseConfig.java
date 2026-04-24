@@ -12,13 +12,9 @@ public class TestDataBaseConfig {
 	private static String USER=System.getenv("TESTUSER");
 	private static Connection conn;
 	
+	
 	public static Connection getConnectionTest() throws SQLException {
-		
-		System.out.println("connexion " + URL);
-			if( conn == null) {
-			    conn = DriverManager.getConnection(URL,USER,PSW);
-			}
-		
+			    conn = DriverManager.getConnection(URL,USER,PSW);		
 		return conn;
 	}
 	
