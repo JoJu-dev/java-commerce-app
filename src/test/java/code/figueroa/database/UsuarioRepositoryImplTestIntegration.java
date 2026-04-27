@@ -19,6 +19,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+
 import code.figueroa.models.usuario.Rol;
 import code.figueroa.models.usuario.Usuario;
 import code.figueroa.repository.user.UserRepositoryImpl;
@@ -102,6 +103,17 @@ public class UsuarioRepositoryImplTestIntegration {
 	    assertEquals("JuanitoUpdate", updateUser.getNickName(),"NickName Debe de ser JuanitoUpdate");
 		
 	}
+	
+	@Test
+	@DisplayName("Test para buscar usuario por Email con el método findByEmail de UserRepositoryImpl")
+	void testFindByEmail() {
+		userRepoImpl = new UserRepositoryImpl(connection);
+	
+		Usuario userEmail = userRepoImpl.findByEmail("pepi@gmail.com");
+		assertNotNull(userEmail, "Usuario debe de encontrarse, si existe en base de datos");
+		assertEquals("Pepito",userEmail.getNombre(),"El nombre de usuario si es Pepito");
+	}
+	
 	
 	
 	
