@@ -1,5 +1,6 @@
 package code.figueroa.database;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -80,7 +81,27 @@ public class UsuarioRepositoryImplTestIntegration {
 		
 	}
 	
-	
+	@Test
+	@DisplayName("Test de el método update usuario")
+	void testUpdate() {
+		Rol rol = new Rol();
+		userRepoImpl = new UserRepositoryImpl(connection);
+        rol.updateIdRol(1);
+		
+		Usuario user = new Usuario("Juanito", "Matiz",LocalDate.now(), "Juan", "Juan@gmail.com","Juan123456",rol);
+		userRepoImpl.save(user);
+		
+	    Usuario findId = userRepoImpl.findId(user.getId());
+		
+	    //editar nombre de usuario usuario 
+	    user.updateNickName("JuanitoUpdate");
+	    userRepoImpl.update(user);
+	    
+	    Usuario updateUser = userRepoImpl.findId(user.getId());
+	    
+	    assertEquals("JuanitoUpdate", updateUser.getNickName(),"NickName Debe de ser JuanitoUpdate");
+		
+	}
 	
 	
 	
