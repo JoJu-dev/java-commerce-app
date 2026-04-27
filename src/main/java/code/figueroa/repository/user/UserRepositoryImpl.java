@@ -26,24 +26,28 @@ public class UserRepositoryImpl implements UsuarioRepository {
 	private static String BuscarUsuarioPorId = "SELECT u.id_user, u.nombre AS nombre_usuario, u.apellido, u.fechaNacimiento, u.nickname, u.fechaRegistro,"
 			+ " u.correo, u.pass_word, u.activo, r.id_rol, r.nombre AS nombre_rol ,r.descripcion AS descripcion_rol \r\n"
 			+ "FROM usuario u JOIN rol r ON u.id_rol = r.id_rol  WHERE u.activo = 1 and u.id_user = ?";
-	
-	
+
 	private static String InsertarUsuario = "INSERT INTO usuario (nombre,apellido,fechaNacimiento,nickname,fechaRegistro,correo,pass_word, activo, id_rol)\r\n"
 			+ "VALUES  ( ?,?,?,?,?,?,?,?,?);";
-	
+
 	private static String UpdateUsuario = "UPDATE usuario SET nombre = ? , apellido = ?, fechaNacimiento = ?,  nickName= ?, correo = ?, pass_word= ?, id_rol =? where id_user = ? ";
 
+	private static String BuscarUsuarioPorEmail = "SELECT u.id_user, u.nombre AS nombre_usuario, u.apellido, u.fechaNacimiento, u.nickname, u.fechaRegistro,"
+			+ " u.correo, u.pass_word, u.activo, r.id_rol, r.nombre AS nombre_rol ,r.descripcion AS descripcion_rol \r\n"
+			+ "FROM usuario u JOIN rol r ON u.id_rol = r.id_rol  WHERE u.activo = 1 and u.correo = ?";
+
 	private static Connection connection;
-	
+
 	public UserRepositoryImpl(Connection conn) {
 		this.connection = conn;
 	}
-	
-	// Creamos la instancia para la conexion
-	/*private Connection getConnection() throws SQLException {
 
-		return DBConnection.getInstance();
-	}*/
+	// Creamos la instancia para la conexion
+	/*
+	 * private Connection getConnection() throws SQLException {
+	 * 
+	 * return DBConnection.getInstance(); }
+	 */
 
 	@Override
 	public List<Usuario> findAll() {
@@ -91,25 +95,26 @@ public class UserRepositoryImpl implements UsuarioRepository {
 
 	@Override
 	public void save(Usuario u) {
-	          
+
 		try (PreparedStatement stmt = connection.prepareStatement(InsertarUsuario, Statement.RETURN_GENERATED_KEYS)) {
-			stmt.setString(1,u.getNombre());
+			stmt.setString(1, u.getNombre());
 			stmt.setString(2, u.getApellido());
-			Date getFechaNacimientoSQLDate = Date.valueOf(u.getFechaNacimiento()); // Convertir tipo localDate  -> tipo dete
+			Date getFechaNacimientoSQLDate = Date.valueOf(u.getFechaNacimiento()); // Convertir tipo localDate -> tipo
+																					// dete
 			stmt.setDate(3, getFechaNacimientoSQLDate);
-			stmt.setString(4,u.getNickName());
-			stmt.setObject(5, u.getHoraRegistroUsiario()); //uso de setObject empezo a partir de java 8 recomendado
-			stmt.setString(6,u.getCorreo());
-			stmt.setString(7,u.getPassword());
+			stmt.setString(4, u.getNickName());
+			stmt.setObject(5, u.getHoraRegistroUsiario()); // uso de setObject empezo a partir de java 8 recomendado
+			stmt.setString(6, u.getCorreo());
+			stmt.setString(7, u.getPassword());
 			stmt.setBoolean(8, u.getActivo());
 			stmt.setInt(9, u.getRol().IdRol());
 			stmt.executeUpdate();
-			
+
 			ResultSet rs = stmt.getGeneratedKeys();
-			if(rs.next()) {
+			if (rs.next()) {
 				u.updateId(rs.getInt(1));
 			}
-			
+
 		} catch (SQLException e) {
 			e.printStackTrace();
 		}
@@ -118,30 +123,28 @@ public class UserRepositoryImpl implements UsuarioRepository {
 
 	@Override
 	public void update(Usuario u) {
-			
-			try (
-				PreparedStatement stmt = connection.prepareStatement(UpdateUsuario);	
-				){
-				
-				stmt.setString(1,u.getNombre());
-				stmt.setString(2, u.getApellido());
-				Date getFechaNacimientoSQLDate = Date.valueOf(u.getFechaNacimiento()); // Convertir tipo localDate  -> tipo dete
-				stmt.setDate(3, getFechaNacimientoSQLDate);
-				stmt.setString(4,u.getNickName());
-				//stmt.setObject(5, u.getHoraRegistroUsiario()); //uso de setObject empezo a partir de java 8 recomendado
-				stmt.setString(5,u.getCorreo());
-				stmt.setString(6,u.getPassword());
-				//stmt.setBoolean(8, u.getActivo());
-				stmt.setInt(7 , u.getRol().IdRol());
-			    stmt.setInt(8, u.getId());
-				stmt.executeUpdate();
-				
-							
-				
-			} catch (SQLException e) {
-				e.printStackTrace();
-			}
-			
+
+		try (PreparedStatement stmt = connection.prepareStatement(UpdateUsuario);) {
+
+			stmt.setString(1, u.getNombre());
+			stmt.setString(2, u.getApellido());
+			Date getFechaNacimientoSQLDate = Date.valueOf(u.getFechaNacimiento()); // Convertir tipo localDate -> tipo
+																					// dete
+			stmt.setDate(3, getFechaNacimientoSQLDate);
+			stmt.setString(4, u.getNickName());
+			// stmt.setObject(5, u.getHoraRegistroUsiario()); //uso de setObject empezo a
+			// partir de java 8 recomendado
+			stmt.setString(5, u.getCorreo());
+			stmt.setString(6, u.getPassword());
+			// stmt.setBoolean(8, u.getActivo());
+			stmt.setInt(7, u.getRol().IdRol());
+			stmt.setInt(8, u.getId());
+			stmt.executeUpdate();
+
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+
 	}
 
 	@Override
@@ -152,8 +155,29 @@ public class UserRepositoryImpl implements UsuarioRepository {
 
 	@Override
 	public Usuario findByEmail(String email) {
-		// TODO Auto-generated method stub
-		return null;
+		Usuario user = null;
+		
+		try (PreparedStatement stmt = connection.prepareStatement(BuscarUsuarioPorEmail);) {
+			stmt.setString(1, email);
+
+			try (ResultSet rs = stmt.executeQuery();) {
+
+				if(rs.next()) {
+				    user = createUserObject(rs);	
+				}
+				
+				
+			} catch (SQLException e) {
+				e.printStackTrace();
+			}
+
+		} catch (SQLException e) {
+
+			e.printStackTrace();
+
+		}
+
+		return user;
 	}
 
 	private static Usuario createUserObject(ResultSet rs) throws SQLException {
