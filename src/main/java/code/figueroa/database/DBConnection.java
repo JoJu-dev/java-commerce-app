@@ -4,22 +4,37 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
 
-public class DBConnection {
-// Usando patron singlenton v1
+import org.apache.commons.dbcp2.BasicDataSource;
 
-	private static Connection connection;
+public class DBConnection {
+// Usando patron singlenton v3 Pool
+
+	//private static Connection connection;
+	private static BasicDataSource pool;
 	private static String url = System.getenv("BDECO");
 	private static String user = System.getenv("DBUSER");
 	private static String psw = System.getenv("DBPSW");
 
-	public static Connection getInstance() throws SQLException {
-        System.out.println("Probando desde Conexion BD" + url);
-		if (connection == null) {
-			
-			connection = DriverManager.getConnection(url.trim(), user, psw);
+	public static BasicDataSource getInstance() throws SQLException {
+        
+		if (pool == null) {
+		
+			pool =  new BasicDataSource();
+			pool.setUrl(url);
+			pool.setUsername(user);
+			pool.setPassword(psw);
+			pool.setInitialSize(3);
+			pool.setMinIdle(3);
+			pool.setMaxIdle(8);
+			pool.setMaxTotal(8);
 		}
 
-		return connection;
+		return pool;
+	}
+	
+	
+	public static Connection getConnection() throws SQLException {
+		return getInstance().getConnection();
 	}
 
 }
