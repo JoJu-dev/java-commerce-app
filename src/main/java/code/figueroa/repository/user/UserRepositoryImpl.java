@@ -35,6 +35,9 @@ public class UserRepositoryImpl implements UsuarioRepository {
 	private static String BuscarUsuarioPorEmail = "SELECT u.id_user, u.nombre AS nombre_usuario, u.apellido, u.fechaNacimiento, u.nickname, u.fechaRegistro,"
 			+ " u.correo, u.pass_word, u.activo, r.id_rol, r.nombre AS nombre_rol ,r.descripcion AS descripcion_rol \r\n"
 			+ "FROM usuario u JOIN rol r ON u.id_rol = r.id_rol  WHERE u.activo = 1 and u.correo = ?";
+	
+	private static String softDelete = "UPDATE usuario SET activo = 0  WHERE id_user = ?";
+	
 
 	private static Connection connection;
 
@@ -149,7 +152,15 @@ public class UserRepositoryImpl implements UsuarioRepository {
 
 	@Override
 	public Usuario softDeleteById(Integer id) {
-		// TODO Auto-generated method stub
+		 try (
+			PreparedStatement stmt = connection.prepareStatement(softDelete)	
+			){
+			stmt.setInt(1, id);
+			stmt.executeUpdate();
+			
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
 		return null;
 	}
 
@@ -166,7 +177,6 @@ public class UserRepositoryImpl implements UsuarioRepository {
 				    user = createUserObject(rs);	
 				}
 				
-				
 			} catch (SQLException e) {
 				e.printStackTrace();
 			}
@@ -174,9 +184,8 @@ public class UserRepositoryImpl implements UsuarioRepository {
 		} catch (SQLException e) {
 
 			e.printStackTrace();
-
 		}
-
+		
 		return user;
 	}
 
