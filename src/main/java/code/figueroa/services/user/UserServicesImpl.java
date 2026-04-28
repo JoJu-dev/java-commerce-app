@@ -1,10 +1,15 @@
 package code.figueroa.services.user;
 
 import code.figueroa.validation.stringutils.StringUtils;
+
+import java.sql.Connection;
+import java.sql.SQLException;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+
+import code.figueroa.database.DBConnection;
 import code.figueroa.models.usuario.Rol;
 import code.figueroa.models.usuario.Usuario;
 import code.figueroa.repository.user.UserRepositoryImpl;
@@ -34,25 +39,49 @@ public class UserServicesImpl implements UserServices {
 
 		}
 	}
-
-	private static UserRepositoryImpl userRepositoryImpl = new UserRepositoryImpl();
+	
+	
+   // private static Connection connection = DBConnection.getInstance();
+	//private static UserRepositoryImpl userRepositoryImpl = new UserRepositoryImpl(connection);
 
 	@Override
 	public List<Usuario> listar() {
+             
+		List<Usuario> listUser = new ArrayList<Usuario>();
+		try(
+				Connection conn = DBConnection.getInstance()
+				) {
+			
+			UserRepositoryImpl userRepositoryImpl = new UserRepositoryImpl(conn);
+			listUser =  userRepositoryImpl.findAll();
 
-		return userRepositoryImpl.findAll();
+			
+		} catch (SQLException e) {
+			 e.printStackTrace();
+		}
+	
+		return listUser;
 	}
 
 	@Override
 	public Optional<Usuario> buscarPorCorreo(String correo) {
-
-		return listar().stream().filter(co -> co.getCorreo().equals(correo)).findAny();
+			Usuario user= null;
+		try ( Connection connection = DBConnection.getInstance()){
+			
+			UserRepositoryImpl userRepositoryImpl = new UserRepositoryImpl(connection);
+			user = userRepositoryImpl.findByEmail(correo);
+			
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+		 System.out.println("Imprime en user Repo : " + user);
+		return  Optional.ofNullable(user); //listar().stream().filter(co -> co.getCorreo().equals(correo)).findAny();
 	}
 
 	@Override
 	public Usuario BusquedaPorId(Integer id) {
 
-		return userRepositoryImpl.findId(id);
+		return null;//userRepositoryImpl.findId(id);
 
 	}
 
@@ -68,15 +97,22 @@ public class UserServicesImpl implements UserServices {
 
 		//usuario.updateId(id);
         
-		userRepositoryImpl.save(usuario);
+		//userRepositoryImpl.save(usuario);
 		
 	}
 
 	@Override
 	public void DeleteUser(Integer id) {
-		Usuario user = BusquedaPorId(id);
+		//Usuario user = BusquedaPorId(id);
 
-		user.updateActivo(false);
+		try (Connection conn  = DBConnection.getInstance()) {
+			
+			UserRepositoryImpl userRepo = new UserRepositoryImpl(conn);
+			userRepo.softDeleteById(id);
+			
+		} catch (SQLException e) {
+			  e.printStackTrace();
+		}
 	}
 
 	@Override
