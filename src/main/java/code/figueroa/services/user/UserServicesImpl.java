@@ -102,12 +102,15 @@ public class UserServicesImpl implements UserServices {
 		usuario.updateNickName(StringUtils.letraInicialMayuscula(usuario.getNickName().trim()));
 		usuario.updateCorreo(usuario.getCorreo().toLowerCase().trim());
 
-		//nteger id = this.listar().size() + 1;
-
-		//usuario.updateId(id);
-        
-		//userRepositoryImpl.save(usuario);
-		
+		try (Connection conn = DBConnection.getInstance()){
+			
+			UserRepositoryImpl userRepo = new UserRepositoryImpl(conn);
+			
+			userRepo.save(usuario);
+			
+		} catch (SQLException e) {
+			  e.printStackTrace();
+		}
 	}
 
 	@Override
