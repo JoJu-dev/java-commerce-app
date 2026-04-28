@@ -80,8 +80,17 @@ public class UserServicesImpl implements UserServices {
 
 	@Override
 	public Usuario BusquedaPorId(Integer id) {
-
-		return null;//userRepositoryImpl.findId(id);
+		Usuario user = new Usuario();
+		try (Connection conn = DBConnection.getInstance()){
+			
+			UserRepositoryImpl userRepo = new UserRepositoryImpl(conn);
+			user = userRepo.findId(id);
+			
+		} catch (SQLException e) {
+		   e.printStackTrace();
+		}
+		
+		return user;//userRepositoryImpl.findId(id);
 
 	}
 
