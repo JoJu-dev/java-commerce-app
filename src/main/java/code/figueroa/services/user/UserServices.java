@@ -17,6 +17,8 @@ public interface UserServices {
 	void addUsuario(Usuario usuario);
 
 	void DeleteUser(Integer id);
+	
+	void UpdeteUser(Usuario u);
 
 	List<Rol> listRol();
 

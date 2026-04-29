@@ -49,7 +49,7 @@ public class UserServicesImpl implements UserServices {
              
 		List<Usuario> listUser = new ArrayList<Usuario>();
 		try(
-				Connection conn = DBConnection.getInstance()
+				Connection conn = DBConnection.getConnection()
 				) {
 			
 			UserRepositoryImpl userRepositoryImpl = new UserRepositoryImpl(conn);
@@ -66,7 +66,7 @@ public class UserServicesImpl implements UserServices {
 	@Override
 	public Optional<Usuario> buscarPorCorreo(String correo) {
 			Usuario user= null;
-		try ( Connection connection = DBConnection.getInstance()){
+		try ( Connection connection = DBConnection.getConnection()){
 			
 			UserRepositoryImpl userRepositoryImpl = new UserRepositoryImpl(connection);
 			user = userRepositoryImpl.findByEmail(correo);
@@ -81,7 +81,7 @@ public class UserServicesImpl implements UserServices {
 	@Override
 	public Usuario BusquedaPorId(Integer id) {
 		Usuario user = new Usuario();
-		try (Connection conn = DBConnection.getInstance()){
+		try (Connection conn = DBConnection.getConnection()){
 			
 			UserRepositoryImpl userRepo = new UserRepositoryImpl(conn);
 			user = userRepo.findId(id);
@@ -102,7 +102,7 @@ public class UserServicesImpl implements UserServices {
 		usuario.updateNickName(StringUtils.letraInicialMayuscula(usuario.getNickName().trim()));
 		usuario.updateCorreo(usuario.getCorreo().toLowerCase().trim());
 
-		try (Connection conn = DBConnection.getInstance()){
+		try (Connection conn = DBConnection.getConnection()){
 			
 			UserRepositoryImpl userRepo = new UserRepositoryImpl(conn);
 			
@@ -117,7 +117,7 @@ public class UserServicesImpl implements UserServices {
 	public void DeleteUser(Integer id) {
 		//Usuario user = BusquedaPorId(id);
 
-		try (Connection conn  = DBConnection.getInstance()) {
+		try (Connection conn  = DBConnection.getConnection()) {
 			
 			UserRepositoryImpl userRepo = new UserRepositoryImpl(conn);
 			userRepo.softDeleteById(id);
@@ -127,6 +127,21 @@ public class UserServicesImpl implements UserServices {
 		}
 	}
 
+	
+	@Override
+	public void UpdeteUser(Usuario u) {
+		try(Connection conn = DBConnection.getConnection()){
+			
+			UserRepositoryImpl userRepo = new UserRepositoryImpl(conn);
+			
+			userRepo.update(u);
+			
+		} catch (SQLException e) {
+			  e.printStackTrace();
+		}
+		
+	}
+	
 	@Override
 	public List<Rol> listRol() {
 		return this.listRols;
@@ -136,5 +151,7 @@ public class UserServicesImpl implements UserServices {
 	public Optional<Rol> buscarRol(int idRol) {
 		return listRols.stream().filter(rol -> rol.IdRol() == idRol).findAny();
 	}
+
+	
 
 }
