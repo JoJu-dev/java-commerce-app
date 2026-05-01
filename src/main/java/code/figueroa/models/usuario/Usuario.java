@@ -9,6 +9,7 @@ public class Usuario extends Persona {
 	private LocalDateTime horaRegistroUsiario;
 	private String correo;
 	private String password;
+	private boolean activo; // 1:(true) Activo, 0 (false)inactivo
 	private Rol rol;
 
 	public Usuario() {
@@ -22,7 +23,9 @@ public class Usuario extends Persona {
 		this.correo = correo;
 		this.password = password;
 		this.horaRegistroUsiario = LocalDateTime.now();
+		this.activo = true;
 		this.rol = rol;
+	
 	}
 
 	public Usuario(String nombre, String apellido, LocalDate fechaNacimiento, String nickName, String correo,
@@ -32,7 +35,9 @@ public class Usuario extends Persona {
 		this.correo = correo;
 		this.password = password;
 		this.horaRegistroUsiario = LocalDateTime.now();
+		this.activo = true;
 		this.rol = rol;
+		
 	}
 
 	public Usuario(String correo, String password) {
@@ -60,6 +65,11 @@ public class Usuario extends Persona {
 		return password;
 	}
 
+	
+	public boolean getActivo() {
+		return activo;
+	}
+	
 	public Rol getRol() {
 		return rol;
 	}
@@ -84,6 +94,11 @@ public class Usuario extends Persona {
 		this.password = password;
 	}
 
+	
+	public void updateActivo(boolean activo) {
+		this.activo = activo;
+	}
+	
 	public void updateRol(Rol rol) {
 		this.rol = rol;
 	}
@@ -101,5 +116,13 @@ public class Usuario extends Persona {
 				&& user.password.equals(this.password) && user.getRol().equals(this.getRol());
 
 	}
+
+	@Override
+	public String toString() {
+		return "Usuario [id=" + id + ", nickName=" + nickName + ", horaRegistroUsiario=" + horaRegistroUsiario
+				+ ", correo=" + correo + ", password=" + password + ", activo=" + activo + ", rol=" + rol + "]";
+	}
+	
+	
 
 }
