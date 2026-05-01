@@ -1,6 +1,7 @@
 package code.figueroa.services.user;
 
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 import code.figueroa.models.usuario.Rol;
@@ -20,6 +21,9 @@ public interface UserServices {
 	
 	void UpdeteUser(Usuario u);
 
+	Map<String, String> userValidation(Usuario u);
+	
+	
 	List<Rol> listRol();
 
 	Optional<Rol> buscarRol(int idRol);
