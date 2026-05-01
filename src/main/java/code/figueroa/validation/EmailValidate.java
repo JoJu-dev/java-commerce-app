@@ -14,6 +14,19 @@ public class EmailValidate {
 
 	EmailValidator emailValidate = EmailValidator.getInstance();
 
+	
+	public String validationEmail(String email) {
+		
+		if (emailValidate.isValid(email) && dominioIsValid(email)) {
+
+			return null;
+		}
+
+		
+		return "Correo no válido intente con un correo diferente";
+	}
+	
+	
 	public boolean EmailIsValidate(String email) {
 
 		if (emailValidate.isValid(email) && dominioIsValid(email)) {
@@ -34,6 +47,20 @@ public class EmailValidate {
 		}
 		return false;
 	}
+	
+	public String existEmail(String email) {
+		UserServices userImpl = new UserServicesImpl();
+		
+		Optional<Usuario> getEmail = userImpl.buscarPorCorreo(email);
+		
+		if(getEmail.isPresent()) {
+			
+			return "Intente con un email diferente";
+		}
+		
+		return null;
+	}
+	
 	
 	public boolean isExistEmail(String email) {
 		
