@@ -9,6 +9,15 @@ public class PassValidate {
 	private static List<String> blackListPassword = Arrays.asList("123456", "password", "123456789", "12345678",
 			"12345", "qwerty", "abc123", "password1", "admin", "123123");
 
+	public String validatePsw(String pass) {
+
+		if (PSSWIsValid(pass)) {
+			return null;
+		}
+
+		return "La contraseña no es válida. Debe tener al menos 8 caracteres, incluir una letra mayúscula, una minúscula, un número.";
+	}
+
 	public static boolean PSSWIsValid(String p) {
 
 		return !blackListPssw(p) && contieneCaracteres(p) && contieneDigito(p) && tamanoAceptado(p)
