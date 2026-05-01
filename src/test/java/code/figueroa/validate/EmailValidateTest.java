@@ -1,10 +1,11 @@
 package code.figueroa.validate;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import java.util.Arrays;
-
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -27,7 +28,6 @@ public class EmailValidateTest {
 			emails[u] = userImpl.listar().get(u).getCorreo();
 
 		}
-		//System.out.println(Arrays.toString(emails));
 		return emails;
 	}
 
@@ -69,8 +69,8 @@ public class EmailValidateTest {
 	}
 	
 	
-	/*
-	 * @Test
+	@Disabled
+	@Test
 	@DisplayName("Caso de Prueba #5, Validando Formato de email Incorrecto")
 	void EmailExeption() {
 		IllegalArgumentException ex = assertThrows(
@@ -82,6 +82,6 @@ public class EmailValidateTest {
 		
 
 	}
-	 * */
+
 
 }
