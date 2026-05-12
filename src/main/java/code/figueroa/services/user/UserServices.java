@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
+import code.figueroa.dto.request.UsuarioDTO;
 import code.figueroa.models.usuario.Rol;
 import code.figueroa.models.usuario.Usuario;
 
@@ -19,9 +20,9 @@ public interface UserServices {
 
 	void DeleteUser(Integer id);
 	
-	void UpdeteUser(Usuario u);
+	void UpdeteUser(UsuarioDTO dto);
 
-	Map<String, String> userValidation(Usuario u);
+	Map<String, String> userValidation(Integer id, UsuarioDTO dto);
 	
 	
 	List<Rol> listRol();
