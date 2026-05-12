@@ -14,6 +14,7 @@ import java.util.Map;
 import java.util.Optional;
 
 import code.figueroa.database.DBConnection;
+import code.figueroa.dto.request.UsuarioDTO;
 import code.figueroa.models.usuario.Rol;
 import code.figueroa.models.usuario.Usuario;
 import code.figueroa.repository.user.UserRepositoryImpl;
@@ -74,12 +75,10 @@ public class UserServicesImpl implements UserServices {
 			
 			UserRepositoryImpl userRepositoryImpl = new UserRepositoryImpl(connection);
 			user = userRepositoryImpl.findByEmail(correo);
-			 System.out.println("Imprime en user Repo findByEmeail : " + user);
 			
 		} catch (SQLException e) {
 			e.printStackTrace();
 		}
-		 System.out.println("Imprime en user Repo : " + user);
 		return  Optional.ofNullable(user); //listar().stream().filter(co -> co.getCorreo().equals(correo)).findAny();
 	}
 
@@ -134,12 +133,34 @@ public class UserServicesImpl implements UserServices {
 
 	
 	@Override
-	public void UpdeteUser(Usuario u) {
+	public void UpdeteUser(UsuarioDTO dto) {
+		
+		var rol = dto.getRol();
+		rol = switch (rol) {
+		case 1 -> rol = 0;
+		case 2 -> rol = 1;
+		case 3 -> rol = 2;
+		default -> rol;
+		};
+	
+		Usuario user = new Usuario();
+		user.updateId(dto.getId());
+		user.updateNombre(dto.getPersona().getNombre());
+		user.updateApellido(dto.getPersona().getApellido());
+		LocalDate fechaNacimiento =LocalDate.parse(dto.getPersona().getFechaNacimiento()); 
+		user.updatefechaNacimeitno(fechaNacimiento); 
+		user.updateNickName(dto.getNickname()); 
+		user.updateCorreo(dto.getCorreo());
+		user.updatePassword(dto.getPassword());
+		Rol rolObj = new Rol();
+		rolObj.updateIdRol(dto.getRol());
+		 user.updateRol(rolObj);
+		
 		try(Connection conn = DBConnection.getConnection()){
 			
 			UserRepositoryImpl userRepo = new UserRepositoryImpl(conn);
-			
-			userRepo.update(u);
+			System.out.println("Lectura desde el services en el try antes de update repository : " + user.getId());
+			userRepo.update(user);
 			
 		} catch (SQLException e) {
 			  e.printStackTrace();
@@ -158,7 +179,7 @@ public class UserServicesImpl implements UserServices {
 	}
 
 	@Override
-	public Map<String, String> userValidation(Usuario u) {
+	public Map<String, String> userValidation(Integer id,UsuarioDTO dto) {
 		
 		EmailValidate emailIsValid = new EmailValidate();
 		StringUtils stringUtil = new StringUtils();
@@ -166,38 +187,40 @@ public class UserServicesImpl implements UserServices {
 		
 		Map<String, String> errores = new HashMap<String, String>();
 		
-		String name = stringUtil.stringValid("name",u.getNombre());
+		String name = stringUtil.stringValid("name",dto.getPersona().getNombre());
 		if(name != null) {
 			errores.put("name", name);
 		}
 		
-		String lastName = stringUtil.stringValid("lastName",u.getApellido());
+		String lastName = stringUtil.stringValid("lastName",dto.getPersona().getApellido());
 		
 		if(lastName != null) {
 			errores.put("lastName", lastName);
 		}
+		String fechaNacimiento = stringUtil.stringValid("dateOfBirth",dto.getPersona().getFechaNacimiento());
 		
-		//Campo fecha no se agrega aún aqi hasta que se cree el DTO
+		if(fechaNacimiento != null) {
+			errores.put(fechaNacimiento,"Seleccione fecha de Nacimiento");
+		}
 		
-		
-		String nickName = stringUtil.stringValid("nickName", u.getNickName());
+		String nickName = stringUtil.stringValid("nickName", dto.getNickname());
 		
 		if(nickName != null) {
 			errores.put("nickName", nickName);
 		}
 		
 		
-		String email = stringUtil.stringValid("email",u.getCorreo());
+		String email = stringUtil.stringValid("email",dto.getCorreo());
 		if(email != null) {
 			errores.put("email",email);		
 		}
-		/*   Esta validación esta pendiente; para completarla se necesita recibir el id pues si el usuario quiere actualizar su correo este si puede hacerlo
-		else if(emailIsValid.existEmail(u.getCorreo()) != null) {
-			errores.put("email", email);
+		//Permite actualizar el correo solo si es de ese  usuario y ese correo no existe en la bd
+		else if(emailIsValid.existEmail(dto.getCorreo()) != null &&  dto.getId() != id ) {
+			errores.put("email", "Email ya existe");
 		}
-		*/
-		String password = stringUtil.stringValid("password", u.getPassword());
-		String passwordValid = validatePSSW.validatePsw(u.getPassword()); 
+		
+		String password = stringUtil.stringValid("password", dto.getPassword());
+		String passwordValid = validatePSSW.validatePsw(dto.getPassword()); 
 		if(password != null) {
 		
 			errores.put("password", password);
@@ -206,13 +229,17 @@ public class UserServicesImpl implements UserServices {
 			errores.put("password", passwordValid);
 		}
 		
-		//falta obtener el campo para vérificar el password este tendria que venir desde el DTO
-		//String rol = stringUtil.stringValid("rol","");
+		String confirmPassword = stringUtil.stringValid("confirmPassword", dto.getConfirmPassword());
+		String confirmPasswordValid = validatePSSW.validatePsw(dto.getConfirmPassword());
+		if(confirmPassword != null) {
+			errores.put("confirPassword",confirmPassword);
+		}else if (confirmPasswordValid != null) {
+			errores.put("confirmPassword", confirmPasswordValid);
+		}
 		
-	/*
-	 * Edite el archivo de validaciones, el updateServlet , userServicesImp stringUtils aun no realice ningun request
-	 * */
-		
+		if(dto.getRol() > 3 && dto.getRol() <=0) {
+			errores.put("rol", "Agrege un rol correctamente");
+		}
 		return errores;
 	}
 
