@@ -15,7 +15,7 @@ public class DBConnection {
 	private static String user = System.getenv("DBUSER");
 	private static String psw = System.getenv("DBPSW");
 
-	public static BasicDataSource getInstance() throws SQLException {
+	private static BasicDataSource getInstance() throws SQLException {
         
 		if (pool == null) {
 		
