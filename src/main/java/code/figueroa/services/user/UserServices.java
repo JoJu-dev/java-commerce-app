@@ -24,8 +24,4 @@ public interface UserServices {
 
 	Map<String, String> userValidation(UsuarioDTO dto);
 	
-	
-	/*List<Rol> listRol();
-
-	Optional<Rol> buscarRol(int idRol);*/
 }

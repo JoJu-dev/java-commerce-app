@@ -21,34 +21,6 @@ import code.figueroa.repository.user.UserRepositoryImpl;
 
 public class UserServicesImpl implements UserServices {
 
-/*	private List<Rol> listRols = new ArrayList<>();
-	{
-		listRols.add(new Rol(1, "Administrador", "Usuario Administrador"));
-		listRols.add(new Rol(2, "Cliente", "Usuario comprador"));
-		listRols.add(new Rol(3, "User", "Usuario vendedor"));
-
-	}
-	private Rol rolAdmin = listRols.get(0);
-	private Rol rolCliente = listRols.get(1);
-	private Rol rolUser = listRols.get(2);
-
-	public static List<Usuario> UserList = new ArrayList<>();
-	{
-		if (UserList.isEmpty()) {
-			UserList.add(new Usuario(1, "Pepito", "Alcantara", LocalDate.of(1998, 4, 30), "Pepi", "pepi@gmail.com",
-					"pepi123", rolAdmin));
-			UserList.add(new Usuario(2, "Luis", "Manzanares", LocalDate.of(1986, 2, 3), "Wicho", "luis@gmail.com",
-					"luis123", rolCliente));
-			UserList.add(new Usuario(3, "Parito", "Cantara", LocalDate.of(1998, 4, 30), "Paparito", "parito@gmail.com",
-					"parito123", rolUser));
-
-		}
-	}*/
-
-	// private static Connection connection = DBConnection.getInstance();
-	// private static UserRepositoryImpl userRepositoryImpl = new
-	// UserRepositoryImpl(connection);
-
 	@Override
 	public List<Usuario> listar() {
 
@@ -131,8 +103,7 @@ public class UserServicesImpl implements UserServices {
 
 	@Override
 	public void DeleteUser(Integer id) {
-		// Usuario user = BusquedaPorId(id);
-
+	
 		try (Connection conn = DBConnection.getConnection()) {
 
 			UserRepositoryImpl userRepo = new UserRepositoryImpl(conn);
@@ -178,16 +149,6 @@ public class UserServicesImpl implements UserServices {
 		}
 
 	}
-
-/*	@Override
-	public List<Rol> listRol() {
-		return this.listRols;
-	}
-
-	@Override
-	public Optional<Rol> buscarRol(int idRol) {
-		return listRols.stream().filter(rol -> rol.IdRol() == idRol).findAny();
-	}*/
 
 	@Override
 	public Map<String, String> userValidation(UsuarioDTO dto) {
