@@ -45,9 +45,8 @@ public class UpdateUserServlet extends HttpServlet {
 			throws ServletException, IOException {
 		
 		var id = Integer.parseInt(request.getParameter("id"));
-
+      
 		Usuario user = userImpl.BusquedaPorId(id);
-
 		var name = request.getParameter("name");
 		var lastName = request.getParameter("lastName");
 		var dateOfBirth = request.getParameter("dateOfBirth");
@@ -63,7 +62,7 @@ public class UpdateUserServlet extends HttpServlet {
 		UsuarioDTO userDTO = new UsuarioDTO(id, nickName, email, password, confirmPassword, rol,perDTO ); 
 		
 		UserServices userServices = new UserServicesImpl();
-		Map<String, String> errores = userServices.userValidation(id,userDTO);
+		Map<String, String> errores = userServices.userValidation(userDTO);
 		
 	if (errores.isEmpty()) {
 		
