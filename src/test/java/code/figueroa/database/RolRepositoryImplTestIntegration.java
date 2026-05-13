@@ -42,7 +42,7 @@ public class RolRepositoryImplTestIntegration {
 		List<Rol> rolList = rolRepoImpl.findAll();
        
 		assertTrue(rolList.size() > 0, "La lista de rol debe de ser mayor a 0");
-		assertEquals(1, rolList.get(0).IdRol(), "El resultado a evaluar deve coincidir ");
+		assertEquals(1, rolList.get(0).IdRol(), "El resultado a evaluar debe coincidir ");
 		
 	
 	}
