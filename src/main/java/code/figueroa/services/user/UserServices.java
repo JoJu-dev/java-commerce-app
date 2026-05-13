@@ -16,16 +16,16 @@ public interface UserServices {
 
 	Usuario BusquedaPorId(Integer id);
 	
-	void addUsuario(Usuario usuario);
+	void addUsuario(UsuarioDTO usuario);
 
 	void DeleteUser(Integer id);
 	
 	void UpdeteUser(UsuarioDTO dto);
 
-	Map<String, String> userValidation(Integer id, UsuarioDTO dto);
+	Map<String, String> userValidation(UsuarioDTO dto);
 	
 	
-	List<Rol> listRol();
+	/*List<Rol> listRol();
 
-	Optional<Rol> buscarRol(int idRol);
+	Optional<Rol> buscarRol(int idRol);*/
 }
