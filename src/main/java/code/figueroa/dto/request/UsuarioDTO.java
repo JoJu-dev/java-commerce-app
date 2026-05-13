@@ -25,6 +25,17 @@ public class UsuarioDTO {
 		this.persona = persona;
 	}
 
+	public UsuarioDTO(String nickname, String correo, String password, String confirmPassword,
+			Integer rol, PersonaDTO persona) {
+		super();
+		this.nickname = nickname;
+		this.correo = correo;
+		this.password = password;
+		this.confirmPassword = confirmPassword;
+		this.rol = rol;
+		this.persona = persona;
+	}
+
 
 	public Integer getId() {
 		return id;
