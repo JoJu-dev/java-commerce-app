@@ -32,7 +32,7 @@ public class RolRepositoryImpl implements RolRepository{
 			 ResultSet rs = stmt.executeQuery();
 		) {
 		 
-		 if(rs.next()) {
+		 while(rs.next()) {
 			 rol.updateIdRol(rs.getInt("id_rol"));
 			 rol.updateNombre_rol(rs.getString("nombre"));
 			 rol.updateDescripcion(rs.getString("descripcion"));
