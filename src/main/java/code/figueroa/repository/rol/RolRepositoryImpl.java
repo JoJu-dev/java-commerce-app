@@ -25,7 +25,7 @@ public class RolRepositoryImpl implements RolRepository{
 	public List<Rol> findAll() {
 	
 		List<Rol> rolList =  new ArrayList<Rol>();
-		Rol rol = new Rol();
+	
 		
 	 try(
 			 PreparedStatement stmt = conn.prepareStatement(findAllIdRolSQL);
@@ -33,6 +33,7 @@ public class RolRepositoryImpl implements RolRepository{
 		) {
 		 
 		 while(rs.next()) {
+			Rol rol = new Rol();
 			 rol.updateIdRol(rs.getInt("id_rol"));
 			 rol.updateNombre_rol(rs.getString("nombre"));
 			 rol.updateDescripcion(rs.getString("descripcion"));
