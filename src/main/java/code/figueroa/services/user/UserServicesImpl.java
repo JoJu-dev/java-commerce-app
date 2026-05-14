@@ -72,14 +72,6 @@ public class UserServicesImpl implements UserServices {
 	@Override
 	public void addUsuario(UsuarioDTO dto) {
 
-		var rol = dto.getRol();
-		rol = switch (rol) {
-		case 1 -> rol = 0;
-		case 2 -> rol = 1;
-		case 3 -> rol = 2;
-		default -> rol;
-		};
-
 		LocalDate fechaNacimiento = LocalDate.parse(dto.getPersona().getFechaNacimiento());
 		Rol rolObj = new Rol();
 		rolObj.updateIdRol(dto.getRol());
@@ -119,14 +111,6 @@ public class UserServicesImpl implements UserServices {
 	@Override
 	public void UpdeteUser(UsuarioDTO dto) {
 
-		var rol = dto.getRol();
-		rol = switch (rol) {
-		case 1 -> rol = 0;
-		case 2 -> rol = 1;
-		case 3 -> rol = 2;
-		default -> rol;
-		};
-
 		Usuario user = new Usuario();
 		user.updateId(dto.getId());
 		user.updateNombre(dto.getPersona().getNombre());
@@ -143,7 +127,6 @@ public class UserServicesImpl implements UserServices {
 		try (Connection conn = DBConnection.getConnection()) {
 
 			UserRepositoryImpl userRepo = new UserRepositoryImpl(conn);
-
 			userRepo.update(user);
 
 		} catch (SQLException e) {
@@ -216,7 +199,6 @@ public class UserServicesImpl implements UserServices {
 		}
 
 		RolServicesImpl rolServices = new RolServicesImpl();
-
 		if (!rolServices.isExistRol(dto.getRol())) {
 			errores.put("rol", "Agrege un rol correctamente");
 		}
