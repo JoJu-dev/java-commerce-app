@@ -18,6 +18,8 @@ import code.figueroa.dto.request.UsuarioDTO;
 import code.figueroa.models.usuario.Rol;
 import code.figueroa.models.usuario.Usuario;
 import code.figueroa.repository.user.UserRepositoryImpl;
+import code.figueroa.services.rol.RolServices;
+import code.figueroa.services.rol.RolServicesImpl;
 
 public class UserServicesImpl implements UserServices {
 
@@ -48,7 +50,7 @@ public class UserServicesImpl implements UserServices {
 		} catch (SQLException e) {
 			e.printStackTrace();
 		}
-		return Optional.ofNullable(user); 
+		return Optional.ofNullable(user);
 	}
 
 	@Override
@@ -103,7 +105,7 @@ public class UserServicesImpl implements UserServices {
 
 	@Override
 	public void DeleteUser(Integer id) {
-	
+
 		try (Connection conn = DBConnection.getConnection()) {
 
 			UserRepositoryImpl userRepo = new UserRepositoryImpl(conn);
@@ -141,7 +143,7 @@ public class UserServicesImpl implements UserServices {
 		try (Connection conn = DBConnection.getConnection()) {
 
 			UserRepositoryImpl userRepo = new UserRepositoryImpl(conn);
-			System.out.println("Lectura desde el services en el try antes de update repository : " + user.getId());
+
 			userRepo.update(user);
 
 		} catch (SQLException e) {
@@ -202,7 +204,6 @@ public class UserServicesImpl implements UserServices {
 
 			errores.put("password", password);
 		} else if (passwordValid != null) {
-			System.out.println("Imprimiendo Password: " + passwordValid);
 			errores.put("password", passwordValid);
 		}
 
@@ -214,7 +215,9 @@ public class UserServicesImpl implements UserServices {
 			errores.put("confirmPassword", confirmPasswordValid);
 		}
 
-		if (dto.getRol() > 3 && dto.getRol() <= 0) {
+		RolServicesImpl rolServices = new RolServicesImpl();
+
+		if (!rolServices.isExistRol(dto.getRol())) {
 			errores.put("rol", "Agrege un rol correctamente");
 		}
 		return errores;
