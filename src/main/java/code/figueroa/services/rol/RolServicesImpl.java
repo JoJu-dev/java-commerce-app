@@ -21,9 +21,8 @@ public class RolServicesImpl implements RolServices{
 		
 		List<Rol> rolList = new ArrayList<Rol>();
 		try(Connection conn = DBConnection.getConnection()){
-			
+
 			RolRepository rolRepo = new RolRepositoryImpl(conn);
-			
 			rolList = rolRepo.findAll();
 			
 			
@@ -37,4 +36,31 @@ public class RolServicesImpl implements RolServices{
 		return rolList;
 	}
 
+	
+	public List<Integer> listaIdRol(){
+		List<Integer> idRolList = new ArrayList<Integer>();
+
+	   for (Rol idRol : listRol()) {
+		
+		   idRolList.add(idRol.IdRol());
+	}
+		
+		return idRolList;
+	}
+	
+	
+	public boolean isExistRol(Integer id) {
+	
+		for (var i = 0; i < listRol().size() ; i++) {
+			
+			var rolid = listaIdRol().get(i);
+			if(id == listaIdRol().get(i)) {
+				return true;
+			}
+		}
+	
+		return false;
+	}
+	
+	
 }
