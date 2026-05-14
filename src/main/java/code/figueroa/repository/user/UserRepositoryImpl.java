@@ -141,6 +141,7 @@ public class UserRepositoryImpl implements UsuarioRepository {
 			stmt.setString(6, u.getPassword());
 			// stmt.setBoolean(8, u.getActivo());
 			stmt.setInt(7, u.getRol().IdRol());
+			System.out.println("Lectura en update repository el id: "+ u.getId());
 			stmt.setInt(8, u.getId());
 			stmt.executeUpdate();
 
