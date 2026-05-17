@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
+import code.figueroa.dto.request.UsuarioDTO;
 import code.figueroa.models.usuario.Rol;
 import code.figueroa.models.usuario.Usuario;
 
@@ -15,16 +16,12 @@ public interface UserServices {
 
 	Usuario BusquedaPorId(Integer id);
 	
-	void addUsuario(Usuario usuario);
+	void addUsuario(UsuarioDTO usuario);
 
 	void DeleteUser(Integer id);
 	
-	void UpdeteUser(Usuario u);
+	void UpdeteUser(UsuarioDTO dto);
 
-	Map<String, String> userValidation(Usuario u);
+	Map<String, String> userValidation(UsuarioDTO dto);
 	
-	
-	List<Rol> listRol();
-
-	Optional<Rol> buscarRol(int idRol);
 }
