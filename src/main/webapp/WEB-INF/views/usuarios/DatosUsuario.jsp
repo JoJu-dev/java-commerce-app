@@ -1,6 +1,6 @@
+<%@page import="code.figueroa.models.usuario.Usuario"%>
 <%@ page contentType="text/html" pageEncoding="UTF-8"%>
 <%@page import="java.util.List"%>
-<%@page import="code.figueroa.models.usuario.*"%>
 <%@page import="code.figueroa.services.user.*"%>
 <%
 UserServices usuarioList = new UserServicesImpl();
@@ -42,26 +42,28 @@ List<Usuario> listaUsuario = usuarioList.listar();
 
 								<thead class="table-dark">
 									<tr>
-										<th>Nickname</th>
+									   <th>Nickname</th>
 										<th>Nombre</th>
 										<th>Email</th>
 										<th>Rol</th>
+										<th>Fecha Registro</th>
 										<th class="text-center">Acciones</th>
 									</tr>
 								</thead>
 								<tbody>
 									<% for (Usuario u : listaUsuario) { %>
+								 
 									<tr>
-									 	<td><%= u.getNickName() %></td>
+									    <td><%= u.getNickName() %></td>
 										<td><%= u.getNombre() + " " + u.getApellido() %></td>
 										<td><%= u.getCorreo() %></td>
-										<td><span class="badge bg-secondary"> <%= u.getRol().Nombre() %>
-										</span></td>
+										<td><span class="badge bg-secondary"> <%= u.getRol().Nombre() %></span></td>
+										<td><%= u.getHoraRegistroUsiario() %></td>
 										<td class="text-center">
 											<div class="d-flex justify-content-center gap-2">
 												<form action="<%=request.getContextPath() %>/Usuario/Actualizar" method="GET" class="m-0">
 													<input type="hidden" name="id"
-														value="<%=u.getId()%>">
+														value="<%= u.getId() %>">
 													<button type="submit" class="btn btn-primary btn-sm"
 														name="accion" value="editar">Editar</button>
 												</form>
@@ -71,6 +73,7 @@ List<Usuario> listaUsuario = usuarioList.listar();
 													<button type="submit" class="btn btn-danger btn-sm"
 														name="accion" value="eliminar">Eliminar</button>
 												</form>
+												
 											</div>
 										</td>
 									</tr>
