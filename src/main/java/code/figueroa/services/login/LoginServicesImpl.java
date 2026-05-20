@@ -39,6 +39,7 @@ public class LoginServicesImpl implements LoginServices {
 
 		HttpSession session = req.getSession();
 		SessionDTO sessionName = null;
+
 		if (session != null) {
 
 			sessionName = (SessionDTO) session.getAttribute(idSession);
