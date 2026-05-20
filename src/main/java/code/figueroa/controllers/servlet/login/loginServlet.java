@@ -5,6 +5,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
 
+import code.figueroa.dto.request.SessionDTO;
 import code.figueroa.models.usuario.Usuario;
 import code.figueroa.services.login.LoginServices;
 import code.figueroa.services.login.LoginServicesImpl;
@@ -24,7 +25,6 @@ import jakarta.servlet.http.HttpSession;
 public class loginServlet extends HttpServlet {
 	private static final long serialVersionUID = 1L;
 
-
 	@Override
 	protected void doPost(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
@@ -32,14 +32,8 @@ public class loginServlet extends HttpServlet {
 		var user = request.getParameter("email");
 		var password = request.getParameter("password");
 
-		Map<String, String> errores = new HashMap<>();
-
-		LoginServices credenciales = new LoginServicesImpl();
-		boolean login = credenciales.inicioSession(user, password);
-
-		if (!login) {
-			errores.put("isTrue", "Crededenciales incorrectas, vuelva a intentarlo");
-		}
+		LoginServicesImpl credenciales = new LoginServicesImpl();
+		Map<String, String> errores = credenciales.ValidacionCredencialesParaLogin(user, password);
 
 		if (errores.isEmpty()) {
 
@@ -49,9 +43,11 @@ public class loginServlet extends HttpServlet {
 			if (usuarioCapturado.isPresent()) {
 
 				Usuario usuario = usuarioCapturado.get();
+				SessionDTO dto = new SessionDTO(usuario.getId(), usuario.getNombre(), usuario.getApellido(),
+						usuario.getCorreo(), usuario.getRol());
 
 				HttpSession session = request.getSession();
-				session.setAttribute("usuario", usuario);// Guarda atributo en la session de usuario.
+				session.setAttribute("usuario", dto);// Guarda atributo en la session de usuario.
 
 				response.sendRedirect(request.getContextPath() + "/DashboardServlet");// Se realiza una nueva petición.
 
@@ -59,8 +55,7 @@ public class loginServlet extends HttpServlet {
 		} else {
 
 			request.setAttribute("errores", errores);// Guarda el atributo solo durante la peticion actual
-		     request.getRequestDispatcher("login.jsp").forward(request, response);// solicitud intermamente dentro del
-
+			request.getRequestDispatcher("login.jsp").forward(request, response);// solicitud intermamente dentro del
 
 		}
 
