@@ -45,12 +45,6 @@ public class UserRepositoryImpl implements UsuarioRepository {
 		this.connection = conn;
 	}
 
-	// Creamos la instancia para la conexion
-	/*
-	 * private Connection getConnection() throws SQLException {
-	 * 
-	 * return DBConnection.getInstance(); }
-	 */
 
 	@Override
 	public List<Usuario> findAll() {
@@ -136,12 +130,11 @@ public class UserRepositoryImpl implements UsuarioRepository {
 			stmt.setDate(3, getFechaNacimientoSQLDate);
 			stmt.setString(4, u.getNickName());
 			// stmt.setObject(5, u.getHoraRegistroUsiario()); //uso de setObject empezo a
-			// partir de java 8 recomendado
+			// a partir de java 8 recomendado
 			stmt.setString(5, u.getCorreo());
 			stmt.setString(6, u.getPassword());
 			// stmt.setBoolean(8, u.getActivo());
 			stmt.setInt(7, u.getRol().IdRol());
-			System.out.println("Lectura en update repository el id: "+ u.getId());
 			stmt.setInt(8, u.getId());
 			stmt.executeUpdate();
 
