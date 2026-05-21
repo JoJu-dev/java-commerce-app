@@ -58,7 +58,7 @@ public class Producto {
 		return descripcion;
 	}
 
-	public void setDescripion(String descripion) {
+	public void setDescripcion(String descripcion) {
 		this.descripcion = descripcion;
 	}
 
