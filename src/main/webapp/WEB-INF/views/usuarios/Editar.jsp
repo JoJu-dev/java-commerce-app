@@ -1,6 +1,6 @@
+<%@page import="code.figueroa.models.usuario.Usuario"%>
 <%@page import="java.util.Optional"%>
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
-<%@page import="code.figueroa.models.usuario.*"%>
 <%@page import="code.figueroa.services.user.*"%>
 <%@page import="java.util.List"%>
 <%@page import="java.util.Map"%>
@@ -44,7 +44,7 @@ Usuario getUser = (Usuario) request.getAttribute("Usuario");
 
 
 						<form method="POST" id="Actualizar" name="accion"
-							action="Actualizar" novalidate>
+							action="<%=request.getContextPath() %>/Usuario/Actualizar" novalidate>
 							<div class="mb-3">
 								<input
 									type="hidden" class="form-control" id="id" name="id"
