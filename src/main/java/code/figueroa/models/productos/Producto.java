@@ -1,5 +1,7 @@
 package code.figueroa.models.productos;
 
+import java.math.BigDecimal;
+
 public class Producto {
 
 	private Integer id;
@@ -8,21 +10,21 @@ public class Producto {
 
 	private String nombre;
 
-	private String descripion;
+	private String descripcion;
 
-	private Double precio;
+	private BigDecimal precio;
 	
 	private Integer stock; //Unidades existentes disponibles
 
 	private Categoria categoria;
 
-	public Producto(Integer id, String sku, String nombre, String descripion, Double precio, Integer stock,
+	public Producto(Integer id, String sku, String nombre, String descripcion, BigDecimal precio, Integer stock,
 			Categoria categoria) {
 		super();
 		this.id = id;
 		this.sku = sku;
 		this.nombre = nombre;
-		this.descripion = descripion;
+		this.descripcion = descripcion;
 		this.precio = precio;
 		this.stock = stock;
 		this.categoria = categoria;
@@ -52,19 +54,19 @@ public class Producto {
 		this.nombre = nombre;
 	}
 
-	public String getDescripion() {
-		return descripion;
+	public String getDescripcion() {
+		return descripcion;
 	}
 
 	public void setDescripion(String descripion) {
-		this.descripion = descripion;
+		this.descripcion = descripcion;
 	}
 
-	public Double getPrecio() {
+	public BigDecimal getPrecio() {
 		return precio;
 	}
 
-	public void setPrecio(Double precio) {
+	public void setPrecio(BigDecimal precio) {
 		this.precio = precio;
 	}
 
@@ -86,7 +88,7 @@ public class Producto {
 
 	@Override
 	public String toString() {
-		return "Producto -> id=" + id + ", sku=" + sku + ", nombre=" + nombre + ", descripion=" + descripion + ", precio="
+		return "Producto -> id=" + id + ", sku=" + sku + ", nombre=" + nombre + ", descripion=" + descripcion + ", precio="
 				+ precio + ", stock=" + stock + ", categoria=" + categoria;
 	}
 	
