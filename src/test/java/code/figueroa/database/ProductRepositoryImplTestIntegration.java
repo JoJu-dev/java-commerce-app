@@ -1,5 +1,6 @@
 package code.figueroa.database;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -46,6 +47,15 @@ public class ProductRepositoryImplTestIntegration {
 		assertNotNull(productos,"No debe de ser null");
 		assertTrue(productos.size() > 0, "La lista contiene almenos un registro");
 		
+	}
+	
+	@Test
+	@DisplayName("Test para método findID")
+	void testFindID() {
+		impl = new ProductRepositoryImpl(conn);
+		Producto p = impl.findId(1);
+		
+		assertEquals(p.getNombre(), "Laptop Lenovo ThinkPad");
 	}
 
 }
