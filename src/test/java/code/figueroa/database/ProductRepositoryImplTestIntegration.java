@@ -56,6 +56,7 @@ public class ProductRepositoryImplTestIntegration {
 		Producto p = impl.findId(1);
 		
 		assertEquals(p.getNombre(), "Laptop Lenovo ThinkPad");
+		assertNotNull(p);
 	}
 
 }
