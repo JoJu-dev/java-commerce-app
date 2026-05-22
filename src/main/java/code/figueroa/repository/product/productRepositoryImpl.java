@@ -1,8 +1,13 @@
 package code.figueroa.repository.product;
 
 import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.List;
 
+import code.figueroa.models.producto.Categoria;
 import code.figueroa.models.producto.Producto;
 
 public class ProductRepositoryImpl implements ProductRepository {
@@ -14,11 +19,32 @@ public class ProductRepositoryImpl implements ProductRepository {
 
 	}
 
+	private static String productList = "SELECT id_produ, sku, nombre_produ, p.descripcion as descripcion_produ, p.precio as precio,"
+			+ " p.stock as stock,c.id_cate as id_cate ,"
+			+ " c.nombre_cate as nombre_cate, c.descripcion_cate as descripcion_cate"
+			+ " FROM producto p JOIN categoria c on p.id_categoria = c.id_cate";
+	
 	@Override
 	public List<Producto> findAll() {
-		// TODO Auto-generated method stub
+		List<Producto> listProduct = new ArrayList<Producto>();
+		
+		try(
+		    PreparedStatement stmt = connection.prepareStatement(productList);
+			ResultSet rs = stmt.executeQuery();
+			) {
+			
+			while(rs.next()) {
+				Producto prod = createProduct(rs);
+				listProduct.add(prod);
+			}
+			
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+		
 		return null;
 	}
+
 
 	@Override
 	public Producto findId(Integer id) {
@@ -42,6 +68,22 @@ public class ProductRepositoryImpl implements ProductRepository {
 	public Producto softDeleteById(Integer id) {
 		// TODO Auto-generated method stub
 		return null;
+	}
+	
+	private Producto createProduct(ResultSet rs) throws SQLException {
+		Producto prod = new Producto();
+		prod.setId(rs.getInt("id_produ"));
+		prod.setSku(rs.getString("sku"));
+		prod.setNombre(rs.getString("nombre_produ"));
+		prod.setDescripcion(rs.getString("descripcion_produ"));
+		prod.setPrecio(rs.getBigDecimal("precio"));
+		prod.setStock(rs.getInt("stock"));
+		Categoria cate = new Categoria();
+		cate.setId(rs.getInt("id_cate"));
+		cate.setNombre(rs.getString("nombre_cate"));
+		cate.setDescripcion(rs.getString("descripcion_cate"));
+		prod.setCategoria(cate);
+		return prod;
 	}
 
 }
