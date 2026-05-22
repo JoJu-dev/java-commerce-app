@@ -1,15 +1,25 @@
 package code.figueroa.database;
 
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
 import java.sql.Connection;
 import java.sql.SQLException;
+import java.util.List;
 
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+
+import code.figueroa.models.producto.Producto;
+import code.figueroa.repository.product.ProductRepository;
+import code.figueroa.repository.product.ProductRepositoryImpl;
 
 public class ProductRepositoryImplTestIntegration {
 
 	private static Connection conn;
+	ProductRepository impl;
 
 	@BeforeEach
 	@DisplayName("Se crea coneción general en el inicio de los test")
@@ -23,6 +33,19 @@ public class ProductRepositoryImplTestIntegration {
 	void close() throws SQLException {
 		conn.rollback();
 		conn.close();
+	}
+	
+	
+	@Test
+	@DisplayName("Test para Función findAll de Products")
+	void TestFindAll() {
+		impl = new ProductRepositoryImpl(conn);
+		
+		List<Producto> productos =  impl.findAll();
+			
+		assertNotNull(productos,"No debe de ser null");
+		assertTrue(productos.size() > 0, "La lista contiene almenos un registro");
+		
 	}
 
 }
