@@ -5,6 +5,9 @@ public class Categoria {
 	private Integer id;
 	private String nombre;
 
+	
+	public Categoria() {}
+	
 	public Categoria(Integer id, String nombre) {
 		super();
 		this.id = id;

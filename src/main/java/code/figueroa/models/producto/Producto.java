@@ -18,6 +18,9 @@ public class Producto {
 
 	private Categoria categoria;
 
+	
+	public Producto() {}
+	
 	public Producto(Integer id, String sku, String nombre, String descripcion, BigDecimal precio, Integer stock,
 			Categoria categoria) {
 		super();
