@@ -24,6 +24,12 @@ public class ProductRepositoryImpl implements ProductRepository {
 			+ " c.nombre_cate as nombre_cate, c.descripcion_cate as descripcion_cate"
 			+ " FROM producto p JOIN categoria c on p.id_categoria = c.id_cate";
 	
+	private static String productID = "SELECT id_produ, sku, nombre_produ, p.descripcion as descripcion_produ, p.precio as precio,"
+			+ " p.stock as stock,c.id_cate as id_cate ,"
+			+ " c.nombre_cate as nombre_cate, c.descripcion_cate as descripcion_cate"
+			+ " FROM producto p JOIN categoria c on p.id_categoria = c.id_cate where id_produ = ?";
+	
+	
 	@Override
 	public List<Producto> findAll() {
 		List<Producto> listProduct = new ArrayList<Producto>();
@@ -48,8 +54,25 @@ public class ProductRepositoryImpl implements ProductRepository {
 
 	@Override
 	public Producto findId(Integer id) {
-		// TODO Auto-generated method stub
-		return null;
+		Producto p = null;
+		try (
+			PreparedStatement stmt = connection.prepareStatement(productID);
+			){
+			stmt.setInt(1,id);
+			
+			try (ResultSet rs = stmt.executeQuery()){
+				if(rs.next()) {
+					 p = createProduct(rs);
+				}
+			} catch (Exception e) {
+				e.printStackTrace();
+			}
+			
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+		
+		return p;
 	}
 
 	@Override
