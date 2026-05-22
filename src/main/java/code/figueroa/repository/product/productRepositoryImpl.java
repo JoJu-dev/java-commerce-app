@@ -42,7 +42,7 @@ public class ProductRepositoryImpl implements ProductRepository {
 			e.printStackTrace();
 		}
 		
-		return null;
+		return listProduct;
 	}
 
 
