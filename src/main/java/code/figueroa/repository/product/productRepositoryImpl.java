@@ -4,7 +4,7 @@ import java.util.List;
 
 import code.figueroa.models.producto.Producto;
 
-public class productRepositoryImpl implements productRepository {
+public class ProductRepositoryImpl implements ProductRepository {
 
 	@Override
 	public List<Producto> findAll() {
@@ -35,5 +35,7 @@ public class productRepositoryImpl implements productRepository {
 		// TODO Auto-generated method stub
 		return null;
 	}
+
+
 
 }
