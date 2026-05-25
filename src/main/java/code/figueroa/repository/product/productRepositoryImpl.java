@@ -84,29 +84,26 @@ public class ProductRepositoryImpl implements ProductRepository {
 				PreparedStatement stmt = connection.prepareStatement(productSave,Statement.RETURN_GENERATED_KEYS);
 			){
 			
-			stmt.setString(1, p.getSku());
-			stmt.setString(2, p.getNombre());
-			stmt.setString(3, p.getDescripcion());
-			stmt.setBigDecimal(4, p.getPrecio());//Se guarda como BigDecimal
-			stmt.setInt(5,p.getStock());
-			stmt.setInt(6,p.getCategoria().getId());
-			stmt.executeUpdate();
-			
-			ResultSet rs = stmt.getGeneratedKeys();
-			if(rs.next()) {
-				p.setId(rs.getInt(1));
-			}
-			
-			
+			saveProd(p, stmt);
+			stmt.executeUpdate();			
+			returnGenerateID(p, stmt);
+						
 		}catch(SQLException e){
 			
 		}
 
 	}
 
+
+	
+
+	
+
 	@Override
 	public void update(Producto t) {
-		// TODO Auto-generated method stub
+	
+		
+	
 
 	}
 
@@ -130,6 +127,22 @@ public class ProductRepositoryImpl implements ProductRepository {
 		cate.setDescripcion(rs.getString("descripcion_cate"));
 		prod.setCategoria(cate);
 		return prod;
+	}
+
+	private void saveProd(Producto p, PreparedStatement stmt) throws SQLException {
+		stmt.setString(1, p.getSku());
+		stmt.setString(2, p.getNombre());
+		stmt.setString(3, p.getDescripcion());
+		stmt.setBigDecimal(4, p.getPrecio());//Se guarda como BigDecimal
+		stmt.setInt(5,p.getStock());
+		stmt.setInt(6,p.getCategoria().getId());
+	}
+	
+	private void returnGenerateID(Producto p, PreparedStatement stmt) throws SQLException {
+		ResultSet rs = stmt.getGeneratedKeys();
+		if(rs.next()) {
+			p.setId(rs.getInt(1));
+		}
 	}
 
 }
