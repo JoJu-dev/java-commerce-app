@@ -32,6 +32,17 @@ public class Producto {
 		this.stock = stock;
 		this.categoria = categoria;
 	}
+	
+	public Producto( String sku, String nombre, String descripcion, BigDecimal precio, Integer stock,
+			Categoria categoria) {
+		super();
+		this.sku = sku;
+		this.nombre = nombre;
+		this.descripcion = descripcion;
+		this.precio = precio;
+		this.stock = stock;
+		this.categoria = categoria;
+	}
 
 	public Integer getId() {
 		return id;
