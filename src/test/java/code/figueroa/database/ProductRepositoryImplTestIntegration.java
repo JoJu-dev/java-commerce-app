@@ -4,6 +4,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.math.BigDecimal;
 import java.sql.Connection;
 import java.sql.SQLException;
 import java.util.List;
@@ -13,6 +14,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import code.figueroa.models.producto.Categoria;
 import code.figueroa.models.producto.Producto;
 import code.figueroa.repository.product.ProductRepository;
 import code.figueroa.repository.product.ProductRepositoryImpl;
@@ -58,5 +60,21 @@ public class ProductRepositoryImplTestIntegration {
 		assertEquals(p.getNombre(), "Laptop Lenovo ThinkPad");
 		assertNotNull(p);
 	}
-
+	
+	@Test
+	@DisplayName("Test para verificar la creación de un producto")
+	void testsaveProduct() {
+		
+		BigDecimal bigD = new BigDecimal("10.2");
+		
+		Categoria c = new Categoria(1, "Cate P", "Categoria de prueba");
+		Producto p  = new Producto("PRU01","Producto Prueba" ,"Descripción Big D",bigD, 12, c);
+		
+		impl = new ProductRepositoryImpl(conn);
+		impl.save(p);
+	
+		Producto productoRegistrado = impl.findId(p.getId());
+		assertTrue(productoRegistrado.getNombre().equals(p.getNombre()));
+		
+	}
 }
