@@ -4,6 +4,7 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -29,7 +30,8 @@ public class ProductRepositoryImpl implements ProductRepository {
 			+ " c.nombre_cate as nombre_cate, c.descripcion_cate as descripcion_cate"
 			+ " FROM producto p JOIN categoria c on p.id_categoria = c.id_cate where id_produ = ?";
 	
-	
+	private static String productSave = "INSERT INTO producto (sku, nombre_produ, descripcion, precio, stock, id_categoria)"
+			+ "VALUES (?,?, ? ,? ,?,? )";
 	@Override
 	public List<Producto> findAll() {
 		List<Producto> listProduct = new ArrayList<Producto>();
@@ -76,8 +78,29 @@ public class ProductRepositoryImpl implements ProductRepository {
 	}
 
 	@Override
-	public void save(Producto t) {
-		// TODO Auto-generated method stub
+	public void save(Producto p) {
+	
+		try(
+				PreparedStatement stmt = connection.prepareStatement(productSave,Statement.RETURN_GENERATED_KEYS);
+			){
+			
+			stmt.setString(1, p.getSku());
+			stmt.setString(2, p.getNombre());
+			stmt.setString(3, p.getDescripcion());
+			stmt.setBigDecimal(4, p.getPrecio());//Se guarda como BigDecimal
+			stmt.setInt(5,p.getStock());
+			stmt.setInt(6,p.getCategoria().getId());
+			stmt.executeUpdate();
+			
+			ResultSet rs = stmt.getGeneratedKeys();
+			if(rs.next()) {
+				p.setId(rs.getInt(1));
+			}
+			
+			
+		}catch(SQLException e){
+			
+		}
 
 	}
 
