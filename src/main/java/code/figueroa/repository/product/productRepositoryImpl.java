@@ -36,6 +36,8 @@ public class ProductRepositoryImpl implements ProductRepository {
 	private static String productUpdate = "UPDATE producto SET sku = ?, nombre_produ = ?, descripcion = ?, precio = ?, id_categoria = ? "
 			+ "WHERE id_produ = ?";
 	
+	private static String deleteSoft = "UPDATE producto SET activo = ?";
+	
 	@Override
 	public List<Producto> findAll() {
 		List<Producto> listProduct = new ArrayList<Producto>();
@@ -87,7 +89,7 @@ public class ProductRepositoryImpl implements ProductRepository {
 		try(
 				PreparedStatement stmt = connection.prepareStatement(productSave,Statement.RETURN_GENERATED_KEYS);
 			){
-			
+		
 			saveProd(p, stmt);
 			stmt.executeUpdate();			
 			returnGenerateID(p, stmt);
@@ -122,7 +124,17 @@ public class ProductRepositoryImpl implements ProductRepository {
 
 	@Override
 	public Producto softDeleteById(Integer id) {
-		// TODO Auto-generated method stub
+	
+		try (
+			PreparedStatement stmt = connection.prepareStatement(deleteSoft)
+			) {
+			
+			stmt.setInt(1, id);	
+			stmt.executeUpdate();
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+		
 		return null;
 	}
 	
