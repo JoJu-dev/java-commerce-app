@@ -1,6 +1,7 @@
 package code.figueroa.database;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -101,6 +102,30 @@ public class ProductRepositoryImplTestIntegration {
 		Producto prodActualizado =  impl.findId(p.getId());
 		
 		assertEquals("Producto Prueba Actualizada",prodActualizado.getNombre() );
+		
+	}
+	
+	@Test
+	@DisplayName("Test para verificar la eliminación por software de producto")
+	public void softDeleteById() {
+		
+		BigDecimal bigD = new BigDecimal("10.2");
+
+		Categoria c = new Categoria(1, "Cate P", "Categoria de prueba");
+		Producto p = new Producto("PRU01", "Producto Prueba", "Descripción Big D", bigD, 12, c);
+
+		impl = new ProductRepositoryImpl(conn);
+		impl.save(p);
+        
+		Producto productoRegistrado = impl.findId(p.getId());
+		
+		productoRegistrado.setActivo(false);
+		
+		impl.softDeleteById(productoRegistrado.getId());
+		
+		assertFalse(productoRegistrado.getActivo());
+		
+		
 		
 	}
 
