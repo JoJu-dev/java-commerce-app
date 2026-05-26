@@ -32,6 +32,10 @@ public class ProductRepositoryImpl implements ProductRepository {
 	
 	private static String productSave = "INSERT INTO producto (sku, nombre_produ, descripcion, precio, stock, id_categoria)"
 			+ "VALUES (?,?, ? ,? ,?,? )";
+	
+	private static String productUpdate = "UPDATE producto SET sku = ?, nombre_produ = ?, descripcion = ?, precio = ?, id_categoria = ? "
+			+ "WHERE id_produ = ?";
+	
 	@Override
 	public List<Producto> findAll() {
 		List<Producto> listProduct = new ArrayList<Producto>();
@@ -100,9 +104,18 @@ public class ProductRepositoryImpl implements ProductRepository {
 	
 
 	@Override
-	public void update(Producto t) {
+	public void update(Producto p) {
 	
-		
+		try(
+			PreparedStatement stmt = connection.prepareStatement(productUpdate, Statement.RETURN_GENERATED_KEYS)
+			){
+
+			//Al no tener campos como hora de actualización se puede utilizar el mismo método save
+			save(p);
+			
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
 	
 
 	}
