@@ -37,44 +37,71 @@ public class ProductRepositoryImplTestIntegration {
 		conn.rollback();
 		conn.close();
 	}
-	
-	
+
 	@Test
 	@DisplayName("Test para Función findAll de Products")
 	void TestFindAll() {
 		impl = new ProductRepositoryImpl(conn);
-		
-		List<Producto> productos =  impl.findAll();
-			
-		assertNotNull(productos,"No debe de ser null");
+
+		List<Producto> productos = impl.findAll();
+
+		assertNotNull(productos, "No debe de ser null");
 		assertTrue(productos.size() > 0, "La lista contiene almenos un registro");
-		
+
 	}
-	
+
 	@Test
 	@DisplayName("Test para método findID")
 	void testFindID() {
 		impl = new ProductRepositoryImpl(conn);
 		Producto p = impl.findId(1);
-		
+
 		assertEquals(p.getNombre(), "Laptop Lenovo ThinkPad");
 		assertNotNull(p);
 	}
-	
+
 	@Test
 	@DisplayName("Test para verificar la creación de un producto")
 	void testsaveProduct() {
-		
+
 		BigDecimal bigD = new BigDecimal("10.2");
-		
+
 		Categoria c = new Categoria(1, "Cate P", "Categoria de prueba");
-		Producto p  = new Producto("PRU01","Producto Prueba" ,"Descripción Big D",bigD, 12, c);
-		
+		Producto p = new Producto("PRU01", "Producto Prueba", "Descripción Big D", bigD, 12, c);
+
 		impl = new ProductRepositoryImpl(conn);
 		impl.save(p);
-	
+
 		Producto productoRegistrado = impl.findId(p.getId());
 		assertTrue(productoRegistrado.getNombre().equals(p.getNombre()));
+
+	}
+
+	@Test
+	@DisplayName("Test para verificar funcionalidad de método update producto")
+	void testUpdate() {
+		BigDecimal bigD = new BigDecimal("10.2");
+
+		Categoria c = new Categoria(1, "Cate P", "Categoria de prueba");
+		Producto p = new Producto("PRU01", "Producto Prueba", "Descripción Big D", bigD, 12, c);
+
+		impl = new ProductRepositoryImpl(conn);
+		impl.save(p);
+        
+		Producto productoRegistrado = impl.findId(p.getId());
+	
+		assertTrue(productoRegistrado.getNombre().equals(p.getNombre()), "El nombre registrado debe ser igual al nombre al momento de crear el producto");
+		
+		
+		//Actualiza nombre de producto
+		p.setNombre("Producto Prueba Actualizada");
+		impl.update(p);
+		
+		//Busca el producto por ID  
+		Producto prodActualizado =  impl.findId(p.getId());
+		
+		assertEquals("Producto Prueba Actualizada",prodActualizado.getNombre() );
 		
 	}
+
 }
