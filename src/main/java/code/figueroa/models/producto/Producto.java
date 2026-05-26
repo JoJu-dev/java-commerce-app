@@ -16,6 +16,8 @@ public class Producto {
 	private BigDecimal precio;
 	
 	private Integer stock; //Unidades existentes disponibles
+	
+	private boolean activo;
 
 	private Categoria categoria;
 
@@ -31,6 +33,7 @@ public class Producto {
 		this.descripcion = descripcion;
 		this.precio = precio;
 		this.stock = stock;
+		this.activo = true;
 		this.categoria = categoria;
 	}
 	
@@ -42,6 +45,7 @@ public class Producto {
 		this.descripcion = descripcion;
 		this.precio = precio;
 		this.stock = stock;
+		this.activo = true;
 		this.categoria = categoria;
 	}
 
@@ -92,6 +96,14 @@ public class Producto {
 	public void setStock(Integer stock) {
 		this.stock = stock;
 	}
+	
+	public boolean getActivo() {
+		return this.activo;
+	}
+	
+	public void setActivo(boolean activo) {
+		this.activo = activo;
+	}
 
 	public Categoria getCategoria() {
 		return categoria;
@@ -100,7 +112,7 @@ public class Producto {
 	public void setCategoria(Categoria categoria) {
 		this.categoria = categoria;
 	}
-
+	
 	@Override
 	public String toString() {
 		return "Producto -> id=" + id + ", sku=" + sku + ", nombre=" + nombre + ", descripion=" + descripcion + ", precio="
