@@ -1,6 +1,7 @@
 package code.figueroa.models.producto;
 
 import java.math.BigDecimal;
+import java.util.Objects;
 
 public class Producto {
 
@@ -104,6 +105,26 @@ public class Producto {
 	public String toString() {
 		return "Producto -> id=" + id + ", sku=" + sku + ", nombre=" + nombre + ", descripion=" + descripcion + ", precio="
 				+ precio + ", stock=" + stock + ", categoria=" + categoria;
+	}
+
+	@Override
+	public int hashCode() {
+		return Objects.hash(categoria, descripcion, id, nombre, precio, sku, stock);
+	}
+
+	@Override
+	public boolean equals(Object obj) {
+		if (this == obj)
+			return true;
+		if (obj == null)
+			return false;
+		if (getClass() != obj.getClass())
+			return false;
+		Producto other = (Producto) obj;
+		return Objects.equals(categoria, other.categoria) && Objects.equals(descripcion, other.descripcion)
+				&& Objects.equals(id, other.id) && Objects.equals(nombre, other.nombre)
+				&& Objects.equals(precio, other.precio) && Objects.equals(sku, other.sku)
+				&& Objects.equals(stock, other.stock);
 	}
 	
 	

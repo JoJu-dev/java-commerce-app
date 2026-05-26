@@ -1,5 +1,7 @@
 package code.figueroa.models.producto;
 
+import java.util.Objects;
+
 public class Categoria {
 
 	private Integer id;
@@ -42,6 +44,24 @@ public class Categoria {
 	@Override
 	public String toString() {
 		return "Categoria ->  id: " + id + ", nombre: " + nombre + ", descripción: " + descripcion;
+	}
+
+	@Override
+	public int hashCode() {
+		return Objects.hash(descripcion, id, nombre);
+	}
+
+	@Override
+	public boolean equals(Object obj) {
+		if (this == obj)
+			return true;
+		if (obj == null)
+			return false;
+		if (getClass() != obj.getClass())
+			return false;
+		Categoria other = (Categoria) obj;
+		return Objects.equals(descripcion, other.descripcion) && Objects.equals(id, other.id)
+				&& Objects.equals(nombre, other.nombre);
 	}
 	
 	
