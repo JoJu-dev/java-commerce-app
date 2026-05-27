@@ -18,8 +18,8 @@ public class ProductServicesImpl implements ProductServices {
 		
 		List<Producto> listPro = new ArrayList<Producto>();
 		
-		try {
-			Connection conn =  DBConnection.getConnection();
+		try (Connection conn =  DBConnection.getConnection()){
+			
 			
 			ProductRepository impl = new ProductRepositoryImpl(conn);
 			
