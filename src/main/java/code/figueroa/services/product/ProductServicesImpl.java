@@ -33,9 +33,25 @@ public class ProductServicesImpl implements ProductServices {
 	}
 
 	@Override
-	public Usuario BusquedaPorId(Integer id) {
+	public Producto BusquedaPorId(Integer id) {
 		
-		return null;
+		Producto p = new Producto();
+		
+		if(id < 0 && id > listar().size()) {
+			System.out.println("Producto no encontrado");
+		}
+		
+		try (Connection conn = DBConnection.getConnection()){
+			
+			ProductRepository impl = new ProductRepositoryImpl(conn);
+			
+			p = impl.findId(id);
+			
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+		
+		return p;
 	}
 
 	@Override
