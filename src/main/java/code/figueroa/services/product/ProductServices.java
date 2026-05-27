@@ -11,7 +11,7 @@ public interface ProductServices {
 
 	List<Producto> listar();
 	
-	Usuario BusquedaPorId(Integer id);
+	Producto BusquedaPorId(Integer id);
 	
 	void addProduct(Producto p);
 
