@@ -1,81 +1,122 @@
 package code.figueroa.services.product;
 
+import java.math.BigDecimal;
 import java.sql.Connection;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
 import code.figueroa.database.DBConnection;
 import code.figueroa.models.producto.Producto;
-import code.figueroa.models.usuario.Usuario;
 import code.figueroa.repository.product.ProductRepository;
 import code.figueroa.repository.product.ProductRepositoryImpl;
+import code.figueroa.validation.stringutils.StringUtils;
 
 public class ProductServicesImpl implements ProductServices {
 
 	@Override
 	public List<Producto> listar() {
-		
+
 		List<Producto> listPro = new ArrayList<Producto>();
-		
-		try (Connection conn =  DBConnection.getConnection()){
-			
-			
+
+		try (Connection conn = DBConnection.getConnection()) {
+
 			ProductRepository impl = new ProductRepositoryImpl(conn);
-			
-			listPro =  impl.findAll();
-			
+
+			listPro = impl.findAll();
+
 		} catch (Exception e) {
 			e.printStackTrace();
 		}
-		
+
 		return listPro;
 	}
 
 	@Override
 	public Producto BusquedaPorId(Integer id) {
-		
+
 		Producto p = new Producto();
-		
-		if(id < 0 && id > listar().size()) {
+
+		if (id < 0 && id > listar().size()) {
 			System.out.println("Producto no encontrado");
 		}
-		
-		try (Connection conn = DBConnection.getConnection()){
-			
+
+		try (Connection conn = DBConnection.getConnection()) {
+
 			ProductRepository impl = new ProductRepositoryImpl(conn);
-			
+
 			p = impl.findId(id);
-			
+
 		} catch (Exception e) {
 			e.printStackTrace();
 		}
-		
+
 		return p;
 	}
 
 	@Override
 	public void addProduct(Producto p) {
-		// TODO Auto-generated method stub
-		
+
 	}
 
 	@Override
 	public void DeleteProduct(Integer id) {
 		// TODO Auto-generated method stub
-		
+
 	}
 
 	@Override
 	public void UpdeteProduct(Producto p) {
 		// TODO Auto-generated method stub
-		
+
 	}
 
 	@Override
 	public Map<String, String> productValidation(Producto p) {
-		// TODO Auto-generated method stub
-		return null;
+
+		Map<String, String> errores = new HashMap<String, String>();
+		StringUtils utils = new StringUtils();
+
+		var SKU = utils.stringValid("SKU", p.getSku());
+
+		if (SKU != null) {
+			errores.put("SKU", SKU);
+		}
+
+		var name = utils.stringValid("name", p.getNombre());
+
+		if (name != null) {
+			errores.put("name", name);
+		}
+
+		// Producto descriopción si puede estar vacio (null)
+
+		BigDecimal precio = p.getPrecio();
+
+		// Esta validación se utiliza cuando se agrega producto
+		if (precio.compareTo(BigDecimal.ZERO) <= 0) {
+
+			errores.put("precio", "Precio debe de ser mayor a cero");
+		}
+
+		var stock = p.getStock();
+		// Esta validación se utiliza cuando se agrega producto
+		// No se puede agregar un producto con stock 0
+
+		if (stock <= 0) {
+
+			errores.put("stock", "Stock debe de ser mayor a cero");
+		}
+
+		var IDcategoria = p.getCategoria().getId();
+
+		if (IDcategoria < 1 ) {
+			errores.put("idCategoria", "Seleccione un id para categoría");
+		}
+		
+
+		return errores;
 	}
 
 }
