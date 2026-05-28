@@ -21,7 +21,7 @@ List<Producto> prod = prodServ.listar();
 <body>
 	<div class="container mt-5">
 		<h2 class="mb-4">Panel Administrativo de Productos</h2>
-		<a href="<%=request.getContextPath()%>/Vista/Producto" name="accion" value="registrar"
+		<a href="<%=request.getContextPath()%>/Producto/Registro" name="accion" value="registrar"
 			class="btn btn-success mb-3">Crear Nuevo</a>
 
 
