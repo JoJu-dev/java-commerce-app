@@ -3,6 +3,7 @@ package code.figueroa.services.product;
 import java.util.List;
 import java.util.Map;
 
+import code.figueroa.dto.request.ProductoDAO;
 import code.figueroa.models.producto.Producto;
 
 public interface ProductServices {
@@ -12,11 +13,11 @@ public interface ProductServices {
 	
 	Producto BusquedaPorId(Integer id);
 	
-	void addProduct(Producto p);
+	void addProduct(ProductoDAO p);
 
 	void DeleteProduct(Integer id);
 	
-	void UpdeteProduct(Producto p);
+	void UpdeteProduct(ProductoDAO p);
 
 	Map<String, String> productValidation(Producto p);
 	
