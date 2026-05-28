@@ -8,7 +8,7 @@ import java.util.List;
 import java.util.Map;
 
 import code.figueroa.database.DBConnection;
-import code.figueroa.dto.request.ProductoDAO;
+import code.figueroa.dto.request.ProductoDTO;
 import code.figueroa.models.producto.Producto;
 import code.figueroa.repository.product.ProductRepository;
 import code.figueroa.repository.product.ProductRepositoryImpl;
@@ -57,7 +57,7 @@ public class ProductServicesImpl implements ProductServices {
 	}
 
 	@Override
-	public void addProduct(ProductoDAO pdo) {
+	public void addProduct(ProductoDTO p) {
 
 	}
 
@@ -68,13 +68,13 @@ public class ProductServicesImpl implements ProductServices {
 	}
 
 	@Override
-	public void UpdeteProduct(ProductoDAO pdo) {
+	public void UpdeteProduct(ProductoDTO pdo) {
 		// TODO Auto-generated method stub
 
 	}
 
 	@Override
-	public Map<String, String> productValidation(Producto p) {
+	public Map<String, String> productValidation(ProductoDTO p) {
 
 		Map<String, String> errores = new HashMap<String, String>();
 		StringUtils utils = new StringUtils();
