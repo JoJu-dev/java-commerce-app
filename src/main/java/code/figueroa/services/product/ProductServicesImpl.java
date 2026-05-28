@@ -93,10 +93,10 @@ public class ProductServicesImpl implements ProductServices {
 
 		// Producto descriopción si puede estar vacio (null)
 
-		BigDecimal precio = p.getPrecio();
+		var precio = p.getPrecio();
 
 		// Esta validación se utiliza cuando se agrega producto
-		if (precio.compareTo(BigDecimal.ZERO) <= 0) {
+		if (precio <= 0) {
 
 			errores.put("precio", "Precio debe de ser mayor a cero");
 		}
