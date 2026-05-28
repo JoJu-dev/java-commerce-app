@@ -4,7 +4,6 @@ import java.util.List;
 import java.util.Map;
 
 import code.figueroa.models.producto.Producto;
-import code.figueroa.models.usuario.Usuario;
 
 public interface ProductServices {
 
