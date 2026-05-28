@@ -58,6 +58,25 @@ public class ProductServicesImpl implements ProductServices {
 
 	@Override
 	public void addProduct(ProductoDTO p) {
+		
+		Producto product = new Producto();
+		product.setSku(StringUtils.letraInicialMayuscula(p.getSku().trim()));
+		product.setNombre(StringUtils.letraInicialMayuscula(p.getNombre().trim()));
+		product.setDescripcion(StringUtils.letraInicialMayuscula(p.getDescripcion().trim()));
+		BigDecimal precio = new BigDecimal(p.getPrecio());
+		product.setPrecio(precio);
+		product.setStock(p.getStock());
+		product.setCategoria(p.getCategoria());
+		
+		try ( Connection conn = DBConnection.getConnection()){
+			
+			ProductRepository Impl = new ProductRepositoryImpl(conn);
+			Impl.save(product);
+			
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+		
 
 	}
 
