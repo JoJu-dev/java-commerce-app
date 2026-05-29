@@ -30,6 +30,10 @@ public class ProductRepositoryImpl implements ProductRepository {
 			+ " c.nombre_cate as nombre_cate, c.descripcion_cate as descripcion_cate"
 			+ " FROM producto p JOIN categoria c on p.id_categoria = c.id_cate where id_produ = ?";
 	
+	private static String prodcutSKU = "SELECT id_produ, sku, nombre_produ, p.descripcion as descripcion_produ, p.precio as precio,"
+			+ " p.stock as stock,c.id_cate as id_cate ,c.nombre_cate as nombre_cate, c.descripcion_cate as descripcion_cate"
+			+ " FROM producto p JOIN categoria c on p.id_categoria = c.id_cate WHERE sku = ?";
+	
 	private static String productSave = "INSERT INTO producto (sku, nombre_produ, descripcion, precio, stock, id_categoria)"
 			+ "VALUES (?,?, ? ,? ,?,? )";
 	
@@ -78,6 +82,35 @@ public class ProductRepositoryImpl implements ProductRepository {
 			
 		} catch (Exception e) {
 			e.printStackTrace();
+		}
+		
+		return p;
+	}
+
+	@Override
+	public Producto findSKU(String sku) {
+		Producto p = null;
+		
+		try(
+			PreparedStatement stmt = connection.prepareStatement(prodcutSKU)
+			) {
+			stmt.setString(1,sku);
+			
+			try(
+				ResultSet rs = stmt.executeQuery()
+				) {
+				
+				if (rs.next()) {
+					p = createProduct(rs);
+				}
+				
+			} catch (Exception e) {
+				e.printStackTrace();
+			}
+			
+			
+		} catch (Exception e) {
+				e.printStackTrace();
 		}
 		
 		return p;
@@ -169,5 +202,7 @@ public class ProductRepositoryImpl implements ProductRepository {
 			p.setId(rs.getInt(1));
 		}
 	}
+
+
 
 }
