@@ -55,6 +55,29 @@ public class ProductServicesImpl implements ProductServices {
 
 		return p;
 	}
+	
+	
+	public Producto BusquedaPorSKU(String sku) {
+
+		Producto p = new Producto();
+
+		if (sku == null || sku.isBlank()) {
+			System.out.println("Producto no encontrado");
+		}
+
+		try (Connection conn = DBConnection.getConnection()) {
+
+			ProductRepository impl = new ProductRepositoryImpl(conn);
+
+			p = impl.findSKU(sku);
+
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+
+		return p;
+	}
+	
 
 	@Override
 	public void addProduct(ProductoDTO p) {
@@ -88,7 +111,8 @@ public class ProductServicesImpl implements ProductServices {
 
 	@Override
 	public void UpdeteProduct(ProductoDTO pdo) {
-		// TODO Auto-generated method stub
+			
+		addProduct(pdo);
 
 	}
 
@@ -99,11 +123,21 @@ public class ProductServicesImpl implements ProductServices {
 		StringUtils utils = new StringUtils();
 
 		var SKU = utils.stringValid("SKU", p.getSku());
-
+       
+		
 		if (SKU != null) {
 			errores.put("SKU", SKU);
+		}else {		 
+		Producto pSku = BusquedaPorSKU(p.getSku());
+		
+		System.out.println("Imprimiendo Producto sku en ProductServices -> "+ pSku.getSku());
+		System.out.println("Comparando ID Producto sku en ProductServices -> "+ (pSku.getId() == p.getId()));
+		if ( p.getId() != pSku.getId() && p.getSku().equals(pSku.getSku())) {
+			errores.put("SKU", "SKU ya existe en la Base de datos");
 		}
-
+		
+		}
+		
 		var name = utils.stringValid("name", p.getNombre());
 
 		if (name != null) {
