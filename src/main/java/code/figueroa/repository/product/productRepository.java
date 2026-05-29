@@ -5,6 +5,6 @@ import code.figueroa.repository.AbstractRepository;
 
 public interface ProductRepository extends AbstractRepository<Producto> {
 	
-	
+	Producto findSKU(String sku);
 
 }
