@@ -107,7 +107,7 @@ public class ProductRepositoryImplTestIntegration {
 	
 	@Test
 	@DisplayName("Test para verificar la eliminación por software de producto")
-	public void softDeleteById() {
+	void softDeleteById() {
 		
 		BigDecimal bigD = new BigDecimal("10.2");
 
@@ -126,6 +126,23 @@ public class ProductRepositoryImplTestIntegration {
 		assertFalse(productoRegistrado.getActivo());
 		
 		
+		
+	}
+	
+	@Test
+	@DisplayName("Test para verificar la búsqueda de producto por SKU")
+	void findSKU() {
+		BigDecimal bigD = new BigDecimal("10.2");
+
+		Categoria c = new Categoria(1, "Cate P", "Categoria de prueba");
+		Producto p = new Producto("PRU01", "Producto Prueba", "Descripción Big D", bigD, 12, c);
+	
+		impl = new ProductRepositoryImpl(conn);
+		impl.save(p);
+			
+		Producto psku = impl.findSKU(p.getSku());
+		
+		assertEquals(p.getSku(),psku.getSku());
 		
 	}
 
