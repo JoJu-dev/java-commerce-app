@@ -110,9 +110,26 @@ public class ProductServicesImpl implements ProductServices {
 	}
 
 	@Override
-	public void UpdeteProduct(ProductoDTO pdo) {
+	public void UpdeteProduct(ProductoDTO p) {
 			
-		addProduct(pdo);
+		Producto product = new Producto();
+		product.setSku(StringUtils.letraInicialMayuscula(p.getSku().trim()));
+		product.setNombre(StringUtils.letraInicialMayuscula(p.getNombre().trim()));
+		product.setDescripcion(StringUtils.letraInicialMayuscula(p.getDescripcion().trim()));
+		BigDecimal precio = new BigDecimal(p.getPrecio());
+		product.setPrecio(precio);
+		product.setStock(p.getStock());
+		product.setCategoria(p.getCategoria());
+		
+		try ( Connection conn = DBConnection.getConnection()){
+			
+			ProductRepository Impl = new ProductRepositoryImpl(conn);
+			Impl.update(product);
+			
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+	
 
 	}
 
