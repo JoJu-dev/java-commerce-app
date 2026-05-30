@@ -71,8 +71,8 @@ public class UsuarioRepositoryImplTestIntegration {
 
 		Usuario createUser = new Usuario("Juanito", "Matiz", LocalDate.now(), "Juan", "Juan@gmail.com", "Juan123456",
 				rol);
+		
 		userRepoImpl.save(createUser);
-
 		Usuario findId = userRepoImpl.findId(createUser.getId());
 
 		assertNotNull(findId, "Usuario debe de existir");

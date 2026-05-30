@@ -16,7 +16,7 @@ import jakarta.servlet.http.HttpFilter;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
-@WebFilter({ "/Usuario/*", "/DashboardServlet", "/FilterSession" }) // Rutas url donde se aplica el filtro 1 - n
+@WebFilter({ "/Usuario/*","/Producto/*","/Vista/*","/Vistac","/DashboardServlet", "/FilterSession" }) // Rutas url donde se aplica el filtro 1 - n
 public class FilterSession extends HttpFilter implements Filter {// El paquete que se importa es del jakarta.servlet
 
 	public FilterSession() {

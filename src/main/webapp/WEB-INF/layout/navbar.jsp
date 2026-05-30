@@ -22,6 +22,9 @@
         <li class="nav-item">
           <a class="nav-link" href="<%=request.getContextPath() %>/Usuario/DatosUsuario">Usuarios</a>
         </li>
+         <li class="nav-item">
+          <a class="nav-link" href="<%=request.getContextPath() %>/Vista/Producto">Producto</a>
+        </li>
       </ul>
     </div>
      <a href="<%=request.getContextPath() %>/logout" class="btn btn-light my-2 my-sm-0">Logout</a>

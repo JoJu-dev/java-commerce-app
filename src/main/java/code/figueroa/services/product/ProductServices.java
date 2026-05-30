@@ -1,0 +1,24 @@
+package code.figueroa.services.product;
+
+import java.util.List;
+import java.util.Map;
+
+import code.figueroa.dto.request.ProductoDTO;
+import code.figueroa.models.producto.Producto;
+
+public interface ProductServices {
+
+
+	List<Producto> listar();
+	
+	Producto BusquedaPorId(Integer id);
+	
+	void addProduct(ProductoDTO p);
+
+	void DeleteProduct(Integer id);
+	
+	void UpdeteProduct(ProductoDTO p);
+
+	Map<String, String> productValidation(ProductoDTO p);
+	
+}

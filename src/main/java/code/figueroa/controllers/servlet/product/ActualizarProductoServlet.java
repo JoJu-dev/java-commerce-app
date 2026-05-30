@@ -1,0 +1,72 @@
+package code.figueroa.controllers.servlet.product;
+
+import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+
+
+import java.io.IOException;
+import java.util.Map;
+
+import code.figueroa.dto.request.ProductoDTO;
+import code.figueroa.models.producto.Categoria;
+import code.figueroa.models.producto.Producto;
+import code.figueroa.services.product.ProductServices;
+import code.figueroa.services.product.ProductServicesImpl;
+
+
+@WebServlet({"/Producto/Actualizar","/ActualizarProductoServlet"})
+public class ActualizarProductoServlet extends HttpServlet {
+	private static final long serialVersionUID = 1L;
+       
+  
+    public ActualizarProductoServlet() {
+        super();
+    }
+	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+			var sku= request.getParameter("sku");
+			
+			ProductServicesImpl impl = new ProductServicesImpl();
+			
+			if(sku != null) {
+				Producto p = impl.BusquedaPorSKU(sku);
+				request.setAttribute("producto", p);
+				request.getRequestDispatcher("/WEB-INF/views/productos/EditarProducto.jsp").forward(request, response);
+			}
+	
+	}
+
+	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+		var id = Integer.parseInt(request.getParameter("id"));
+		var sku = request.getParameter("sku");
+		var name = request.getParameter("name");
+		var descripcion =  request.getParameter("descripcion");
+		var precio = (request.getParameter("precio") == null || request.getParameter("precio").trim().isEmpty()) ? 0 : Integer.parseInt(request.getParameter("stock"));
+		var stock = (request.getParameter("stock") == null || request.getParameter("stock").trim().isEmpty()) ? 0 : Integer.parseInt(request.getParameter("stock"));
+		var idCategoria = (request.getParameter("categoria") == null ) ? 0 : Integer.parseInt(request.getParameter("categoria"));
+	    
+			
+		ProductServices impl = new ProductServicesImpl();
+		
+		Categoria cate = new Categoria();
+		cate.setId(idCategoria);
+		
+		ProductoDTO pdto = new ProductoDTO(id,sku,name,descripcion,precio, stock, cate);
+		
+		Map<String, String> errores  = impl.productValidation(pdto);
+         
+		 if(errores.isEmpty()) {
+			impl.UpdeteProduct(pdto);
+        	response.sendRedirect(request.getContextPath() + "/Producto/Actualizar");
+        	 
+		 }else {
+			 request.setAttribute("erroresR", errores);
+			 request.getRequestDispatcher("/WEB-INF/views/productos/RegistroProducto.jsp").forward(request, response);
+		 }
+	
+		
+	}
+
+}
