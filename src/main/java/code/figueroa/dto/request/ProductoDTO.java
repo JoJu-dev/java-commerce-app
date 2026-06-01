@@ -1,6 +1,8 @@
 package code.figueroa.dto.request;
 
 
+import java.math.BigDecimal;
+
 import code.figueroa.models.producto.Categoria;
 
 public class ProductoDTO {
@@ -12,7 +14,7 @@ public class ProductoDTO {
 
 	private String descripcion;
 
-	private Integer precio;
+	private BigDecimal precio;
 	
 	private Integer stock;
 	
@@ -22,7 +24,7 @@ public class ProductoDTO {
 
 	
 	
-	public ProductoDTO(Integer id, String sku, String nombre, String descripcion, Integer precio, Integer stock,
+	public ProductoDTO(Integer id, String sku, String nombre, String descripcion, BigDecimal precio, Integer stock,
 			Categoria categoria) {
 		super();
 		this.id = id;
@@ -35,7 +37,7 @@ public class ProductoDTO {
 		this.categoria = categoria;
 	}
 	
-	public ProductoDTO( String sku, String nombre, String descripcion, Integer precio, Integer stock,
+	public ProductoDTO( String sku, String nombre, String descripcion, BigDecimal precio, Integer stock,
 			Categoria categoria) {
 		super();
 		this.sku = sku;
@@ -79,11 +81,11 @@ public class ProductoDTO {
 		this.descripcion = descripcion;
 	}
 
-	public Integer getPrecio() {
+	public BigDecimal getPrecio() {
 		return precio;
 	}
 
-	public void setPrecio(Integer precio) {
+	public void setPrecio(BigDecimal precio) {
 		this.precio = precio;
 	}
 
