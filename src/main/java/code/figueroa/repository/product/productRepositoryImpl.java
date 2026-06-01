@@ -37,7 +37,7 @@ public class ProductRepositoryImpl implements ProductRepository {
 	private static String productSave = "INSERT INTO producto (sku, nombre_produ, descripcion, precio, stock, id_categoria)"
 			+ "VALUES (?,?, ? ,? ,?,? )";
 	
-	private static String productUpdate = "UPDATE producto SET sku = ?, nombre_produ = ?, descripcion = ?, precio = ?, id_categoria = ? "
+	private static String productUpdate = "UPDATE producto SET sku = ?, nombre_produ = ?, descripcion = ?, precio = ?, stock = ?, id_categoria = ?"
 			+ "WHERE id_produ = ?";
 	
 	private static String deleteSoft = "UPDATE producto SET activo = ?";
@@ -132,21 +132,23 @@ public class ProductRepositoryImpl implements ProductRepository {
 		}
 
 	}
-
-
 	
-
-	
-
 	@Override
 	public void update(Producto p) {
 	
 		try(
-			PreparedStatement stmt = connection.prepareStatement(productUpdate, Statement.RETURN_GENERATED_KEYS)
+			PreparedStatement stmt = connection.prepareStatement(productUpdate)
+			
 			){
-
-			//Al no tener campos como hora de actualización se puede utilizar el mismo método save
-			save(p);
+			stmt.setString(1, p.getSku());
+			stmt.setString(2, p.getNombre());
+			stmt.setString(3, p.getDescripcion());
+			stmt.setBigDecimal(4, p.getPrecio());//Se guarda como BigDecimal
+			stmt.setInt(5,p.getStock());
+			stmt.setInt(6,p.getCategoria().getId());
+			stmt.setInt(7, p.getId());
+			System.out.println("id desde update repository " + p.getId());
+			stmt.executeUpdate();
 			
 		} catch (Exception e) {
 			e.printStackTrace();
