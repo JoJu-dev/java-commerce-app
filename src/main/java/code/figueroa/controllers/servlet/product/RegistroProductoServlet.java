@@ -49,7 +49,7 @@ public class RegistroProductoServlet extends HttpServlet {
 		
 		ProductoDTO pdto = new ProductoDTO(sku,name,descripcion,precio, stock, cate);
 		
-		Map<String, String> errores  = impl.productValidation(pdto);
+		Map<String, String> errores  = impl.productValidationSave(pdto);
          
 		 
          if(errores.isEmpty()) {
