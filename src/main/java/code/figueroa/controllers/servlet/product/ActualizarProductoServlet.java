@@ -26,12 +26,12 @@ public class ActualizarProductoServlet extends HttpServlet {
         super();
     }
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-			var sku= request.getParameter("sku");
+			var sku= Integer.parseInt(request.getParameter("id"));
 			
 			ProductServicesImpl impl = new ProductServicesImpl();
 			
-			if(sku != null) {
-				Producto p = impl.BusquedaPorSKU(sku);
+			if(sku != 0) {
+				Producto p = impl.BusquedaPorId(sku);
 				request.setAttribute("producto", p);
 				request.getRequestDispatcher("/WEB-INF/views/productos/EditarProducto.jsp").forward(request, response);
 			}
@@ -43,8 +43,11 @@ public class ActualizarProductoServlet extends HttpServlet {
 		var sku = request.getParameter("sku");
 		var name = request.getParameter("name");
 		var descripcion =  request.getParameter("descripcion");
-		var precio = (request.getParameter("precio") == null || request.getParameter("precio").trim().isEmpty()) ? 0 : Integer.parseInt(request.getParameter("stock"));
+		System.out.println("Stock con request " + request.getParameter("stock"));
+		var precio = (request.getParameter("precio") == null || request.getParameter("precio").trim().isEmpty()) ? 0 : Integer.parseInt(request.getParameter("precio"));
+		System.out.println("precio con request " + precio );
 		var stock = (request.getParameter("stock") == null || request.getParameter("stock").trim().isEmpty()) ? 0 : Integer.parseInt(request.getParameter("stock"));
+		System.out.println("Stock con request " + precio + " stock " + stock);
 		var idCategoria = (request.getParameter("categoria") == null ) ? 0 : Integer.parseInt(request.getParameter("categoria"));
 	    
 			
@@ -53,13 +56,15 @@ public class ActualizarProductoServlet extends HttpServlet {
 		Categoria cate = new Categoria();
 		cate.setId(idCategoria);
 		
+		System.out.println("Obtener stock y precio " + stock + " precio " + precio + " sku nuevo " + sku);
+		
 		ProductoDTO pdto = new ProductoDTO(id,sku,name,descripcion,precio, stock, cate);
 		
-		Map<String, String> errores  = impl.productValidation(pdto);
+		Map<String, String> errores  = impl.productValidationUpdate(pdto);
          
 		 if(errores.isEmpty()) {
 			impl.UpdeteProduct(pdto);
-        	response.sendRedirect(request.getContextPath() + "/Producto/Actualizar");
+        	response.sendRedirect(request.getContextPath() + "/Vista/Producto");
         	 
 		 }else {
 			 request.setAttribute("erroresR", errores);
