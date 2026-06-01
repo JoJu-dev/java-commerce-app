@@ -125,8 +125,8 @@ public class ProductServicesImpl implements ProductServices {
 		product.setSku(StringUtils.letraInicialMayuscula(p.getSku().trim()));
 		product.setNombre(StringUtils.letraInicialMayuscula(p.getNombre().trim()));
 		product.setDescripcion(StringUtils.letraInicialMayuscula(p.getDescripcion().trim()));
-		BigDecimal precio = new BigDecimal(p.getPrecio());
-		product.setPrecio(precio);
+		//BigDecimal precio = new BigDecimal(p.getPrecio());
+		product.setPrecio(p.getPrecio());
 		product.setStock(p.getStock());
 		product.setCategoria(p.getCategoria());
 	    product.setId(p.getId());
@@ -205,7 +205,7 @@ public class ProductServicesImpl implements ProductServices {
 		var precio = p.getPrecio();
 
 		// Esta validación se utiliza cuando se agrega producto
-		if (precio <= 0) {
+		if (precio.compareTo(BigDecimal.ZERO) < 0) {
 
 			errores.put("precio", "Precio debe de ser mayor a cero");
 		}
