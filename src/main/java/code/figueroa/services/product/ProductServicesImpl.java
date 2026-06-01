@@ -87,8 +87,7 @@ public class ProductServicesImpl implements ProductServices {
 		product.setSku(StringUtils.letraInicialMayuscula(p.getSku().trim()));
 		product.setNombre(StringUtils.letraInicialMayuscula(p.getNombre().trim()));
 		product.setDescripcion(StringUtils.letraInicialMayuscula(p.getDescripcion().trim()));
-		BigDecimal precio = new BigDecimal(p.getPrecio());
-		product.setPrecio(precio);
+		product.setPrecio(p.getPrecio());
 		
 	Producto pSku = BusquedaPorSKU(p.getSku());
 	System.out.println("Producto existe ? " + product.getSku().equals(pSku.getSku()));
