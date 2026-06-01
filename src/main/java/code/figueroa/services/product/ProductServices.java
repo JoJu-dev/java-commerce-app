@@ -19,6 +19,8 @@ public interface ProductServices {
 	
 	void UpdeteProduct(ProductoDTO p);
 
-	Map<String, String> productValidation(ProductoDTO p);
+	Map<String, String> productValidationSave(ProductoDTO p);
+	
+	Map<String, String> productValidationUpdate(ProductoDTO p);
 	
 }
