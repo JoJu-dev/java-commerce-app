@@ -8,6 +8,7 @@ import jakarta.servlet.http.HttpServletResponse;
 
 
 import java.io.IOException;
+import java.math.BigDecimal;
 import java.util.Map;
 
 import code.figueroa.dto.request.ProductoDTO;
@@ -43,9 +44,7 @@ public class ActualizarProductoServlet extends HttpServlet {
 		var sku = request.getParameter("sku");
 		var name = request.getParameter("name");
 		var descripcion =  request.getParameter("descripcion");
-		System.out.println("Stock con request " + request.getParameter("stock"));
-		var precio = (request.getParameter("precio") == null || request.getParameter("precio").trim().isEmpty()) ? 0 : Integer.parseInt(request.getParameter("precio"));
-		System.out.println("precio con request " + precio );
+		var precio = (request.getParameter("precio") == null || request.getParameter("precio").trim().isEmpty()) ? new BigDecimal(0) : new BigDecimal(request.getParameter("precio"));
 		var stock = (request.getParameter("stock") == null || request.getParameter("stock").trim().isEmpty()) ? 0 : Integer.parseInt(request.getParameter("stock"));
 		System.out.println("Stock con request " + precio + " stock " + stock);
 		var idCategoria = (request.getParameter("categoria") == null ) ? 0 : Integer.parseInt(request.getParameter("categoria"));
