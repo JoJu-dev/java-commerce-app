@@ -83,12 +83,21 @@ public class ProductServicesImpl implements ProductServices {
 	public void addProduct(ProductoDTO p) {
 		
 		Producto product = new Producto();
+		
 		product.setSku(StringUtils.letraInicialMayuscula(p.getSku().trim()));
 		product.setNombre(StringUtils.letraInicialMayuscula(p.getNombre().trim()));
 		product.setDescripcion(StringUtils.letraInicialMayuscula(p.getDescripcion().trim()));
 		BigDecimal precio = new BigDecimal(p.getPrecio());
 		product.setPrecio(precio);
+		
+	Producto pSku = BusquedaPorSKU(p.getSku());
+	System.out.println("Producto existe ? " + product.getSku().equals(pSku.getSku()));
+	 if(product.getSku().equals(pSku.getSku())) {
+		   pSku.addStock(p.getStock());
+		   product.setStock(pSku.getStock());
+	 }else {
 		product.setStock(p.getStock());
+	 }
 		product.setCategoria(p.getCategoria());
 		
 		try ( Connection conn = DBConnection.getConnection()){
@@ -120,7 +129,7 @@ public class ProductServicesImpl implements ProductServices {
 		product.setPrecio(precio);
 		product.setStock(p.getStock());
 		product.setCategoria(p.getCategoria());
-		
+	    product.setId(p.getId());
 		try ( Connection conn = DBConnection.getConnection()){
 			
 			ProductRepository Impl = new ProductRepositoryImpl(conn);
@@ -134,7 +143,7 @@ public class ProductServicesImpl implements ProductServices {
 	}
 
 	@Override
-	public Map<String, String> productValidation(ProductoDTO p) {
+	public Map<String, String> productValidationSave(ProductoDTO p) {
 
 		Map<String, String> errores = new HashMap<String, String>();
 		StringUtils utils = new StringUtils();
@@ -145,16 +154,46 @@ public class ProductServicesImpl implements ProductServices {
 		if (SKU != null) {
 			errores.put("SKU", SKU);
 		}else {		 
-		Producto pSku = BusquedaPorSKU(p.getSku());
+		Producto pSku = BusquedaPorSKU(p.getSku()); 
+		if ( p.getId() != pSku.getId() && !(p.getSku().equals(pSku.getSku()))) {
+			errores.put("SKU", "SKU ya existe en la Base de datos");
+		}
 		
-		System.out.println("Imprimiendo Producto sku en ProductServices -> "+ pSku.getSku());
-		System.out.println("Comparando ID Producto sku en ProductServices -> "+ (pSku.getId() == p.getId()));
-		if ( p.getId() != pSku.getId() && p.getSku().equals(pSku.getSku())) {
+		}
+
+		// Producto descriopción si puede estar vacio (null)
+
+		ValidacionesSimples(p, errores, utils);		
+
+		return errores;
+	}
+	
+	@Override
+	public Map<String, String> productValidationUpdate(ProductoDTO p) {
+
+		Map<String, String> errores = new HashMap<String, String>();
+		StringUtils utils = new StringUtils();
+
+		var SKU = utils.stringValid("SKU", p.getSku());
+       
+		
+		if (SKU != null) {
+			errores.put("SKU", SKU);
+		}else {		 
+		Producto pSku = BusquedaPorId(p.getId()); //De esta forma se puede editar el sku
+		if ( p.getId() != pSku.getId() && !(p.getSku().equals(pSku.getSku()))) {
 			errores.put("SKU", "SKU ya existe en la Base de datos");
 		}
 		
 		}
 		
+		ValidacionesSimples(p, errores, utils);
+		
+
+		return errores;
+	}
+
+	private void ValidacionesSimples(ProductoDTO p, Map<String, String> errores, StringUtils utils) {
 		var name = utils.stringValid("name", p.getNombre());
 
 		if (name != null) {
@@ -185,9 +224,6 @@ public class ProductServicesImpl implements ProductServices {
 		if (IDcategoria < 1 ) {
 			errores.put("idCategoria", "Seleccione un id para categoría");
 		}
-		
-
-		return errores;
 	}
 
 }
