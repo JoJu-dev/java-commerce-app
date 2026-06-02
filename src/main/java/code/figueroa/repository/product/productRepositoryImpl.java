@@ -40,6 +40,8 @@ public class ProductRepositoryImpl implements ProductRepository {
 	private static String productUpdate = "UPDATE producto SET sku = ?, nombre_produ = ?, descripcion = ?, precio = ?, stock = ?, id_categoria = ?"
 			+ "WHERE id_produ = ?";
 	
+	private static String addProductStock = "UPDATE producto SET stock = ? where sku = ?";
+	
 	private static String deleteSoft = "UPDATE producto SET activo = ?";
 	
 	@Override
@@ -156,6 +158,20 @@ public class ProductRepositoryImpl implements ProductRepository {
 	
 
 	}
+	
+	@Override
+	public void addStock(String sku, Integer cantidad) {
+		try (PreparedStatement stmt = connection.prepareStatement(addProductStock)){
+			stmt.setInt(1, cantidad);
+			stmt.setString(2, sku);
+			stmt.executeUpdate();
+					
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+	
+	}
+	
 
 	@Override
 	public Producto softDeleteById(Integer id) {
@@ -204,6 +220,9 @@ public class ProductRepositoryImpl implements ProductRepository {
 			p.setId(rs.getInt(1));
 		}
 	}
+
+
+
 
 
 
