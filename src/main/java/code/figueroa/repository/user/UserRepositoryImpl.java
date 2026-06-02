@@ -145,7 +145,7 @@ public class UserRepositoryImpl implements UsuarioRepository {
 	}
 
 	@Override
-	public Usuario softDeleteById(Integer id) {
+	public void softDeleteById(Integer id) {
 		 try (
 			PreparedStatement stmt = connection.prepareStatement(softDelete)	
 			){
@@ -155,7 +155,6 @@ public class UserRepositoryImpl implements UsuarioRepository {
 		} catch (SQLException e) {
 			e.printStackTrace();
 		}
-		return null;
 	}
 
 	@Override

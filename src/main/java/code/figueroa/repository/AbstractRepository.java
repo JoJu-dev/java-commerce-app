@@ -12,6 +12,6 @@ public interface AbstractRepository<T> {
   
   void update(T t);
   
-  T softDeleteById(Integer id);
+ void softDeleteById(Integer id);
   
 }

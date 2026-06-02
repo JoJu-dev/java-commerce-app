@@ -174,7 +174,7 @@ public class ProductRepositoryImpl implements ProductRepository {
 	
 
 	@Override
-	public Producto softDeleteById(Integer id) {
+	public void softDeleteById(Integer id) {
 	
 		try (
 			PreparedStatement stmt = connection.prepareStatement(deleteSoft)
@@ -185,8 +185,6 @@ public class ProductRepositoryImpl implements ProductRepository {
 		} catch (Exception e) {
 			e.printStackTrace();
 		}
-		
-		return null;
 	}
 	
 	private Producto createProduct(ResultSet rs) throws SQLException {
