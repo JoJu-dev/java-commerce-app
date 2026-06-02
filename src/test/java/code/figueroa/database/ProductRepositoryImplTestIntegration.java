@@ -12,13 +12,17 @@ import java.util.List;
 
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import code.figueroa.dto.request.ProductoDTO;
 import code.figueroa.models.producto.Categoria;
 import code.figueroa.models.producto.Producto;
 import code.figueroa.repository.product.ProductRepository;
 import code.figueroa.repository.product.ProductRepositoryImpl;
+import code.figueroa.services.product.ProductServices;
+import code.figueroa.services.product.ProductServicesImpl;
 
 public class ProductRepositoryImplTestIntegration {
 
@@ -76,6 +80,29 @@ public class ProductRepositoryImplTestIntegration {
 		Producto productoRegistrado = impl.findId(p.getId());
 		assertTrue(productoRegistrado.getNombre().equals(p.getNombre()));
 
+	}
+	
+	@Disabled
+	@Test
+	@DisplayName("Test para verificar la suma de stock cuando ya existe el producto")
+	void testAddProductStock() {
+		
+		BigDecimal bigD = new BigDecimal("10.2");
+
+		Categoria c = new Categoria(1, "Cate P", "Categoria de prueba");
+		Producto p = new Producto("PRU01", "Producto Prueba", "Descripción Big D", bigD, 12, c);
+
+		impl = new ProductRepositoryImpl(conn);
+		impl.save(p);	
+		
+		Producto busquedaSKU = impl.findSKU(p.getSku());
+		
+		busquedaSKU.addStock(3);
+		impl.addStock(p.getSku(), busquedaSKU.getStock());
+		
+		assertEquals(15,p.getStock());
+		
+		
 	}
 
 	@Test
