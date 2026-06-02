@@ -132,6 +132,27 @@ public class ProductServicesImpl implements ProductServices {
 	
 
 	}
+	
+	@Override
+	public void AddStock(String sku, Integer nuevoStock) {
+
+		Producto pSku = BusquedaPorSKU(sku);
+		pSku.addStock(nuevoStock);
+		
+		try(Connection conn = DBConnection.getConnection()) {
+			
+			ProductRepository Impl = new ProductRepositoryImpl(conn);
+			Impl.addStock(sku, pSku.getStock());
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+		
+		
+		
+
+		
+	}
+
 
 	@Override
 	public Map<String, String> productValidationSave(ProductoDTO p) {
@@ -217,4 +238,5 @@ public class ProductServicesImpl implements ProductServices {
 		}
 	}
 
+	
 }
