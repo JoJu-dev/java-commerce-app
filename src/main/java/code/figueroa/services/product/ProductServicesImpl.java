@@ -88,15 +88,7 @@ public class ProductServicesImpl implements ProductServices {
 		product.setNombre(StringUtils.letraInicialMayuscula(p.getNombre().trim()));
 		product.setDescripcion(StringUtils.letraInicialMayuscula(p.getDescripcion().trim()));
 		product.setPrecio(p.getPrecio());
-		
-	Producto pSku = BusquedaPorSKU(p.getSku());
-	System.out.println("Producto existe ? " + product.getSku().equals(pSku.getSku()));
-	 if(product.getSku().equals(pSku.getSku())) {
-		   pSku.addStock(p.getStock());
-		   product.setStock(pSku.getStock());
-	 }else {
 		product.setStock(p.getStock());
-	 }
 		product.setCategoria(p.getCategoria());
 		
 		try ( Connection conn = DBConnection.getConnection()){
