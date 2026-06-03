@@ -2,6 +2,7 @@ package code.figueroa.services.product;
 
 import java.math.BigDecimal;
 import java.sql.Connection;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -105,7 +106,16 @@ public class ProductServicesImpl implements ProductServices {
 
 	@Override
 	public void DeleteProduct(Integer id) {
-		// TODO Auto-generated method stub
+		
+		try(Connection conn = DBConnection.getConnection()){
+			
+			ProductRepository impl = new ProductRepositoryImpl(conn);
+			
+			impl.softDeleteById(id);
+			
+		}catch(SQLException e) {
+			e.printStackTrace();
+		}
 
 	}
 
