@@ -21,17 +21,17 @@ public class ProductRepositoryImpl implements ProductRepository {
 	}
 
 	private static String productList = "SELECT id_produ, sku, nombre_produ, p.descripcion as descripcion_produ, p.precio as precio,"
-			+ " p.stock as stock,c.id_cate as id_cate ,"
+			+ " p.stock as stock, p.activo as activo, c.id_cate as id_cate ,"
 			+ " c.nombre_cate as nombre_cate, c.descripcion_cate as descripcion_cate"
 			+ " FROM producto p JOIN categoria c on p.id_categoria = c.id_cate";
 	
 	private static String productID = "SELECT id_produ, sku, nombre_produ, p.descripcion as descripcion_produ, p.precio as precio,"
-			+ " p.stock as stock,c.id_cate as id_cate ,"
+			+ " p.stock as stock, p.activo as activo, c.id_cate as id_cate ,"
 			+ " c.nombre_cate as nombre_cate, c.descripcion_cate as descripcion_cate"
 			+ " FROM producto p JOIN categoria c on p.id_categoria = c.id_cate where id_produ = ?";
 	
 	private static String prodcutSKU = "SELECT id_produ, sku, nombre_produ, p.descripcion as descripcion_produ, p.precio as precio,"
-			+ " p.stock as stock,c.id_cate as id_cate ,c.nombre_cate as nombre_cate, c.descripcion_cate as descripcion_cate"
+			+ " p.stock as stock, p.activo as activo ,c.id_cate as id_cate ,c.nombre_cate as nombre_cate, c.descripcion_cate as descripcion_cate"
 			+ " FROM producto p JOIN categoria c on p.id_categoria = c.id_cate WHERE sku = ?";
 	
 	private static String productSave = "INSERT INTO producto (sku, nombre_produ, descripcion, precio, stock, id_categoria)"
@@ -42,7 +42,8 @@ public class ProductRepositoryImpl implements ProductRepository {
 	
 	private static String addProductStock = "UPDATE producto SET stock = ? where sku = ?";
 	
-	private static String deleteSoft = "UPDATE producto SET activo = ?";
+	private static String deleteSoft = "UPDATE producto SET activo = 0 WHERE id_produ = ?";
+	
 	
 	@Override
 	public List<Producto> findAll() {
@@ -178,7 +179,6 @@ public class ProductRepositoryImpl implements ProductRepository {
 		try (
 			PreparedStatement stmt = connection.prepareStatement(deleteSoft)
 			) {
-			
 			stmt.setInt(1, id);	
 			stmt.executeUpdate();
 		} catch (Exception e) {
@@ -194,6 +194,7 @@ public class ProductRepositoryImpl implements ProductRepository {
 		prod.setDescripcion(rs.getString("descripcion_produ"));
 		prod.setPrecio(rs.getBigDecimal("precio"));
 		prod.setStock(rs.getInt("stock"));
+		prod.setActivo(rs.getBoolean("activo"));
 		Categoria cate = new Categoria();
 		cate.setId(rs.getInt("id_cate"));
 		cate.setNombre(rs.getString("nombre_cate"));
