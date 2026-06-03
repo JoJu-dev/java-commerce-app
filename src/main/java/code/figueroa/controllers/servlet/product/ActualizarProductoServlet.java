@@ -33,7 +33,6 @@ public class ActualizarProductoServlet extends HttpServlet {
 			
 			if(id != 0) {
 				Producto p = impl.BusquedaPorId(id);
-				System.out.println("prodcuto -> " + p.getDescripcion());
 				request.setAttribute("producto", p);
 				request.getRequestDispatcher("/WEB-INF/views/productos/EditarProducto.jsp").forward(request, response);
 			}
