@@ -51,6 +51,7 @@ List<Producto> prod = prodServ.listar();
 										<th>Precio</th>
 										<th>Stock</th>
 										<th>Categoría</th>
+										<th>Activo</th>
 										<th class="text-center">Acciones</th>
 									</tr>
 								</thead>
@@ -64,6 +65,7 @@ List<Producto> prod = prodServ.listar();
 										<td><span class="badge bg-secondary"> <%= p.getPrecio()%></span></td>
 										<td><%= p.getStock() %></td>
 										<td><%= p.getCategoria().getNombre() %></td>
+										<td><%= p.getActivo() %></td>
 										<td class="text-center">
 											<div class="d-flex justify-content-center gap-2">
 												<form action="<%=request.getContextPath()%>/Producto/Actualizar" method="GET" class="m-0">
@@ -72,7 +74,7 @@ List<Producto> prod = prodServ.listar();
 													<button type="submit" class="btn btn-primary btn-sm"
 														name="accion" value="editar">Editar</button>
 												</form>
-												<form action="<%=request.getContextPath() %>/Usuario/Delete" method="POST" class="m-0">
+												<form action="<%=request.getContextPath() %>/Producto/Eliminar" method="POST" class="m-0">
 													<input type="hidden" name="id"
 														value="<%=p.getId()%>">
 													<button type="submit" class="btn btn-danger btn-sm"
