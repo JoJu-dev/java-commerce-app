@@ -81,7 +81,6 @@ public class ProductRepositoryImplTestIntegration {
 
 	}
 	
-	@Disabled
 	@Test
 	@DisplayName("Test para verificar la suma de stock cuando ya existe el producto")
 	void testAddProductStock() {
@@ -99,7 +98,10 @@ public class ProductRepositoryImplTestIntegration {
 		busquedaSKU.addStock(3);
 		impl.addStock(p.getSku(), busquedaSKU.getStock());
 		
-		assertEquals(15,p.getStock());
+		
+		Producto NuevoStock = impl.findSKU(p.getSku());
+		
+		assertEquals(15,NuevoStock.getStock(),"Se agrego dos unidades mas por lo tanto debería ser 15");
 		
 		
 	}
@@ -167,8 +169,26 @@ public class ProductRepositoryImplTestIntegration {
 		impl.save(p);
 			
 		Producto psku = impl.findSKU(p.getSku());
-		
 		assertEquals(p.getSku(),psku.getSku());
+		
+	}
+	
+	
+	@Test
+	@DisplayName("Probando método de eliminación por software")
+	void softDeleteProduct() {
+		impl = new ProductRepositoryImpl(conn);
+		
+		Producto p = impl.findId(2);
+		
+		
+		impl.softDeleteById(p.getId());
+		
+		Producto p2 = impl.findId(2);
+		
+		assertFalse(p2.getActivo());
+		
+		
 		
 	}
 
