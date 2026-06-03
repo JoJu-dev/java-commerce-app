@@ -34,8 +34,8 @@ public class ProductRepositoryImpl implements ProductRepository {
 			+ " p.stock as stock, p.activo as activo ,c.id_cate as id_cate ,c.nombre_cate as nombre_cate, c.descripcion_cate as descripcion_cate"
 			+ " FROM producto p JOIN categoria c on p.id_categoria = c.id_cate WHERE sku = ?";
 	
-	private static String productSave = "INSERT INTO producto (sku, nombre_produ, descripcion, precio, stock, id_categoria)"
-			+ "VALUES (?,?, ? ,? ,?,? )";
+	private static String productSave = "INSERT INTO producto (sku, nombre_produ, descripcion, precio, stock, id_categoria, activo)"
+			+ "VALUES (?,?, ? ,? ,?,?, ? )";
 	
 	private static String productUpdate = "UPDATE producto SET sku = ?, nombre_produ = ?, descripcion = ?, precio = ?, stock = ?, id_categoria = ?"
 			+ "WHERE id_produ = ?";
@@ -209,7 +209,8 @@ public class ProductRepositoryImpl implements ProductRepository {
 		stmt.setString(3, p.getDescripcion());
 		stmt.setBigDecimal(4, p.getPrecio());//Se guarda como BigDecimal
 		stmt.setInt(5,p.getStock());
-		stmt.setInt(6,p.getCategoria().getId());
+		stmt.setBoolean(6, p.getActivo());
+		stmt.setInt(7,p.getCategoria().getId());
 	}
 	
 	private void returnGenerateID(Producto p, PreparedStatement stmt) throws SQLException {
