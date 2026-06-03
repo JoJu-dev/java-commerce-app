@@ -65,7 +65,7 @@ ProductServices impl = new ProductServicesImpl();
             <!-- Descripción -->
             <div class="mb-3">
               <label for="descripcion" class="form-label">Descripción del producto</label>
-              <input type="text" class="form-control" id="descripciom" name="descripcion" value="${param.precio}" required>
+              <input type="text" class="form-control" id="descripciom" name="descripcion" value="${param.descripcion}" required>
               <div class="invalid-feedback">Ingrese descripción del producto</div>
               <% if(erroresR != null && erroresR.containsKey("descripcion")){
             	  out.println("<small id='alertError' class='alert alert-danger py-1 px-2 mt-1 mb-0'>"+erroresR.get("descripcion")+"</small>");
