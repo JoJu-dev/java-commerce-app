@@ -16,13 +16,12 @@ import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import code.figueroa.dto.request.ProductoDTO;
+
 import code.figueroa.models.producto.Categoria;
 import code.figueroa.models.producto.Producto;
 import code.figueroa.repository.product.ProductRepository;
 import code.figueroa.repository.product.ProductRepositoryImpl;
-import code.figueroa.services.product.ProductServices;
-import code.figueroa.services.product.ProductServicesImpl;
+
 
 public class ProductRepositoryImplTestIntegration {
 

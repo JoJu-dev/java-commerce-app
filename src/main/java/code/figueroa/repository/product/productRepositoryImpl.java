@@ -149,7 +149,6 @@ public class ProductRepositoryImpl implements ProductRepository {
 			stmt.setInt(5,p.getStock());
 			stmt.setInt(6,p.getCategoria().getId());
 			stmt.setInt(7, p.getId());
-			System.out.println("id desde update repository " + p.getId());
 			stmt.executeUpdate();
 			
 		} catch (Exception e) {

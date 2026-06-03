@@ -7,7 +7,6 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 
-import code.figueroa.models.producto.Producto;
 import code.figueroa.services.product.ProductServices;
 import code.figueroa.services.product.ProductServicesImpl;
 

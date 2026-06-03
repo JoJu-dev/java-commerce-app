@@ -60,9 +60,6 @@ public class RegistroProductoServlet extends HttpServlet {
         	 
 		 }else {
 			 request.setAttribute("erroresR", errores);
-			// getServletContext().getRequestDispatcher("/WEB-INF/views/productos/RegistroProducto.jsp").forward(request, response);
-			// request.setAttribute("erroresR", errores);
-			// request.getRequestDispatcher("/WEB-INF/views/usuarios/RegistroProducto.jsp").forward(request, response);
 			 request.getRequestDispatcher("/WEB-INF/views/productos/RegistroProducto.jsp").forward(request, response);
 		 }
 	
