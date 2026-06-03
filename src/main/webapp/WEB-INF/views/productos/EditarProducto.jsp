@@ -1,3 +1,6 @@
+<%@page import="code.figueroa.models.producto.Categoria"%>
+<%@page import="code.figueroa.services.category.CategoryServicesImpl"%>
+<%@page import="code.figueroa.services.category.CategoryServices"%>
 <%@page import="code.figueroa.models.producto.Producto"%>
 <%@page contentType="text/html"  pageEncoding="UTF-8"%>
 <%@page import="java.util.Map" %>
@@ -7,6 +10,9 @@
 ProductServices impl = new ProductServicesImpl();
  List<Producto> pCate = impl.listar();
  Producto pSesion =  (Producto) request.getAttribute("producto");
+ CategoryServices Cimpl = new CategoryServicesImpl();
+ List<Categoria> caList = Cimpl.findAll();
+
 %>
 <%  Map<String,String> erroresR = (Map<String,String>) request.getAttribute("erroresR");%>
 <!DOCTYPE html>
@@ -99,8 +105,8 @@ ProductServices impl = new ProductServicesImpl();
               <label for="categoria" class="form-label">Categoría</label>
               <select name="categoria" class="form-select" id="categoria" required>
               <option value="<%=pSesion.getCategoria().getId()%>">(Seleccionada )<%= pSesion.getCategoria().getNombre() %></option>
-              <% for(var c : pCate){ %>
-                <option value="<%=c.getCategoria().getId()%>"><%= c.getCategoria().getNombre() %></option>
+              <% for(var c : caList){ %>
+                <option value="<%=c.getId()%>"><%= c.getNombre() %></option>
               <% } %>
               </select>
               <div class="invalid-feedback">Selecciona categoría.</div>
