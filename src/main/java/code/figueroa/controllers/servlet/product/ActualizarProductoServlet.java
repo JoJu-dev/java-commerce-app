@@ -27,12 +27,13 @@ public class ActualizarProductoServlet extends HttpServlet {
         super();
     }
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-			var sku= Integer.parseInt(request.getParameter("id"));
+			var id= Integer.parseInt(request.getParameter("id"));
 			
 			ProductServicesImpl impl = new ProductServicesImpl();
 			
-			if(sku != 0) {
-				Producto p = impl.BusquedaPorId(sku);
+			if(id != 0) {
+				Producto p = impl.BusquedaPorId(id);
+				System.out.println("prodcuto -> " + p.getDescripcion());
 				request.setAttribute("producto", p);
 				request.getRequestDispatcher("/WEB-INF/views/productos/EditarProducto.jsp").forward(request, response);
 			}
@@ -43,7 +44,7 @@ public class ActualizarProductoServlet extends HttpServlet {
 		var id = Integer.parseInt(request.getParameter("id"));
 		var sku = request.getParameter("sku");
 		var name = request.getParameter("name");
-		var descripcion =  request.getParameter("descripcion");
+		var descripcion = (request.getParameter("descripcion") == null) ? " " : request.getParameter("descripcion");
 		var precio = (request.getParameter("precio") == null || request.getParameter("precio").trim().isEmpty()) ? new BigDecimal(0) : new BigDecimal(request.getParameter("precio"));
 		var stock = (request.getParameter("stock") == null || request.getParameter("stock").trim().isEmpty()) ? 0 : Integer.parseInt(request.getParameter("stock"));
 		System.out.println("Stock con request " + precio + " stock " + stock);
@@ -55,7 +56,7 @@ public class ActualizarProductoServlet extends HttpServlet {
 		Categoria cate = new Categoria();
 		cate.setId(idCategoria);
 		
-		System.out.println("Obtener stock y precio " + stock + " precio " + precio + " sku nuevo " + sku);
+		System.out.println("Obtener descripcion " + descripcion);
 		
 		ProductoDTO pdto = new ProductoDTO(id,sku,name,descripcion,precio, stock, cate);
 		
