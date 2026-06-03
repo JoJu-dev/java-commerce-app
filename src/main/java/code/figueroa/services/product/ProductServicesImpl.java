@@ -167,7 +167,7 @@ public class ProductServicesImpl implements ProductServices {
 			errores.put("SKU", SKU);
 		}else {		 
 		Producto pSku = BusquedaPorSKU(p.getSku()); 
-		if ( p.getId() != pSku.getId() && !(p.getSku().equals(pSku.getSku()))) {
+		if ( p.getId() != pSku.getId() && (p.getSku().equals(pSku.getSku()))) {
 			errores.put("SKU", "SKU ya existe en la Base de datos");
 		}
 		
@@ -217,7 +217,7 @@ public class ProductServicesImpl implements ProductServices {
 		var precio = p.getPrecio();
 
 		// Esta validación se utiliza cuando se agrega producto
-		if (precio.compareTo(BigDecimal.ZERO) < 0) {
+		if (precio.compareTo(BigDecimal.ZERO) <= 0) {
 
 			errores.put("precio", "Precio debe de ser mayor a cero");
 		}
