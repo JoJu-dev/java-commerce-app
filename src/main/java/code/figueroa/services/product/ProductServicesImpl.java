@@ -2,6 +2,7 @@ package code.figueroa.services.product;
 
 import java.math.BigDecimal;
 import java.sql.Connection;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -83,11 +84,11 @@ public class ProductServicesImpl implements ProductServices {
 	public void addProduct(ProductoDTO p) {
 		
 		Producto product = new Producto();
+		
 		product.setSku(StringUtils.letraInicialMayuscula(p.getSku().trim()));
 		product.setNombre(StringUtils.letraInicialMayuscula(p.getNombre().trim()));
 		product.setDescripcion(StringUtils.letraInicialMayuscula(p.getDescripcion().trim()));
-		BigDecimal precio = new BigDecimal(p.getPrecio());
-		product.setPrecio(precio);
+		product.setPrecio(p.getPrecio());
 		product.setStock(p.getStock());
 		product.setCategoria(p.getCategoria());
 		
@@ -105,7 +106,16 @@ public class ProductServicesImpl implements ProductServices {
 
 	@Override
 	public void DeleteProduct(Integer id) {
-		// TODO Auto-generated method stub
+		
+		try(Connection conn = DBConnection.getConnection()){
+			
+			ProductRepository impl = new ProductRepositoryImpl(conn);
+			
+			impl.softDeleteById(id);
+			
+		}catch(SQLException e) {
+			e.printStackTrace();
+		}
 
 	}
 
@@ -116,11 +126,11 @@ public class ProductServicesImpl implements ProductServices {
 		product.setSku(StringUtils.letraInicialMayuscula(p.getSku().trim()));
 		product.setNombre(StringUtils.letraInicialMayuscula(p.getNombre().trim()));
 		product.setDescripcion(StringUtils.letraInicialMayuscula(p.getDescripcion().trim()));
-		BigDecimal precio = new BigDecimal(p.getPrecio());
-		product.setPrecio(precio);
+		//BigDecimal precio = new BigDecimal(p.getPrecio());
+		product.setPrecio(p.getPrecio());
 		product.setStock(p.getStock());
 		product.setCategoria(p.getCategoria());
-		
+	    product.setId(p.getId());
 		try ( Connection conn = DBConnection.getConnection()){
 			
 			ProductRepository Impl = new ProductRepositoryImpl(conn);
@@ -132,9 +142,30 @@ public class ProductServicesImpl implements ProductServices {
 	
 
 	}
+	
+	@Override
+	public void AddStock(String sku, Integer nuevoStock) {
+
+		Producto pSku = BusquedaPorSKU(sku);
+		pSku.addStock(nuevoStock);
+		
+		try(Connection conn = DBConnection.getConnection()) {
+			
+			ProductRepository Impl = new ProductRepositoryImpl(conn);
+			Impl.addStock(sku, pSku.getStock());
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+		
+		
+		
+
+		
+	}
+
 
 	@Override
-	public Map<String, String> productValidation(ProductoDTO p) {
+	public Map<String, String> productValidationSave(ProductoDTO p) {
 
 		Map<String, String> errores = new HashMap<String, String>();
 		StringUtils utils = new StringUtils();
@@ -145,16 +176,46 @@ public class ProductServicesImpl implements ProductServices {
 		if (SKU != null) {
 			errores.put("SKU", SKU);
 		}else {		 
-		Producto pSku = BusquedaPorSKU(p.getSku());
+		Producto pSku = BusquedaPorSKU(p.getSku()); 
+		if ( p.getId() != pSku.getId() && (p.getSku().equals(pSku.getSku()))) {
+			errores.put("SKU", "SKU ya existe en la Base de datos");
+		}
 		
-		System.out.println("Imprimiendo Producto sku en ProductServices -> "+ pSku.getSku());
-		System.out.println("Comparando ID Producto sku en ProductServices -> "+ (pSku.getId() == p.getId()));
-		if ( p.getId() != pSku.getId() && p.getSku().equals(pSku.getSku())) {
+		}
+
+		// Producto descriopción si puede estar vacio (null)
+
+		ValidacionesSimples(p, errores, utils);		
+
+		return errores;
+	}
+	
+	@Override
+	public Map<String, String> productValidationUpdate(ProductoDTO p) {
+
+		Map<String, String> errores = new HashMap<String, String>();
+		StringUtils utils = new StringUtils();
+
+		var SKU = utils.stringValid("SKU", p.getSku());
+       
+		
+		if (SKU != null) {
+			errores.put("SKU", SKU);
+		}else {		 
+		Producto pSku = BusquedaPorId(p.getId()); //De esta forma se puede editar el sku
+		if ( p.getId() != pSku.getId() && !(p.getSku().equals(pSku.getSku()))) {
 			errores.put("SKU", "SKU ya existe en la Base de datos");
 		}
 		
 		}
 		
+		ValidacionesSimples(p, errores, utils);
+		
+
+		return errores;
+	}
+
+	private void ValidacionesSimples(ProductoDTO p, Map<String, String> errores, StringUtils utils) {
 		var name = utils.stringValid("name", p.getNombre());
 
 		if (name != null) {
@@ -166,7 +227,7 @@ public class ProductServicesImpl implements ProductServices {
 		var precio = p.getPrecio();
 
 		// Esta validación se utiliza cuando se agrega producto
-		if (precio <= 0) {
+		if (precio.compareTo(BigDecimal.ZERO) <= 0) {
 
 			errores.put("precio", "Precio debe de ser mayor a cero");
 		}
@@ -185,9 +246,7 @@ public class ProductServicesImpl implements ProductServices {
 		if (IDcategoria < 1 ) {
 			errores.put("idCategoria", "Seleccione un id para categoría");
 		}
-		
-
-		return errores;
 	}
 
+	
 }

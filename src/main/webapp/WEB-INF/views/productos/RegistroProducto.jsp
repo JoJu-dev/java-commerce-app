@@ -1,3 +1,6 @@
+<%@page import="code.figueroa.models.producto.Categoria"%>
+<%@page import="java.util.Locale.Category"%>
+<%@page import="code.figueroa.services.category.*"%>
 <%@page import="code.figueroa.models.producto.Producto"%>
 <%@page contentType="text/html"  pageEncoding="UTF-8"%>
 <%@page import="java.util.Map" %>
@@ -6,6 +9,10 @@
 <% 
 ProductServices impl = new ProductServicesImpl();
  List<Producto> pCate = impl.listar();
+ 
+ CategoryServices Cimpl = new CategoryServicesImpl();
+ List<Categoria> caList = Cimpl.findAll();
+ 
 %>
 <%  Map<String,String> erroresR = (Map<String,String>) request.getAttribute("erroresR");%>
 <!DOCTYPE html>
@@ -65,7 +72,7 @@ ProductServices impl = new ProductServicesImpl();
             <!-- Descripción -->
             <div class="mb-3">
               <label for="descripcion" class="form-label">Descripción del producto</label>
-              <input type="text" class="form-control" id="descripciom" name="descripcion" value="${param.precio}" required>
+              <input type="text" class="form-control" id="descripciom" name="descripcion" value="${param.descripcion}" required>
               <div class="invalid-feedback">Ingrese descripción del producto</div>
               <% if(erroresR != null && erroresR.containsKey("descripcion")){
             	  out.println("<small id='alertError' class='alert alert-danger py-1 px-2 mt-1 mb-0'>"+erroresR.get("descripcion")+"</small>");
@@ -97,8 +104,8 @@ ProductServices impl = new ProductServicesImpl();
           <div class="mb-3">
               <label for="categoria" class="form-label">Categoría</label>
               <select name="categoria" class="form-select" id="categoria" required>
-              <% for(var c : pCate){ %>
-                <option value=<%=c.getCategoria().getId()%>><%= c.getCategoria().getNombre() %></option>
+              <% for(var c : caList){ %>
+                <option value=<%=c.getId()%>><%= c.getNombre() %></option>
               <% } %>
               </select>
               <div class="invalid-feedback">Selecciona categoría.</div>

@@ -1,20 +1,14 @@
 package code.figueroa.controllers.servlet.user;
 
 import java.io.IOException;
-import java.time.LocalDate;
-import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
-import java.util.Optional;
+
 
 import code.figueroa.dto.request.PersonaDTO;
 import code.figueroa.dto.request.UsuarioDTO;
-import code.figueroa.models.usuario.Rol;
 import code.figueroa.models.usuario.Usuario;
 import code.figueroa.services.user.UserServices;
 import code.figueroa.services.user.UserServicesImpl;
-import code.figueroa.validation.EmailValidate;
-import code.figueroa.validation.PassValidate;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;

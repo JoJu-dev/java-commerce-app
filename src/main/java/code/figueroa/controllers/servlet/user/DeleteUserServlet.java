@@ -14,6 +14,7 @@ import jakarta.servlet.http.HttpServletResponse;
 @WebServlet({"/Usuario/Delete","/DeleteUserServlet"})
 public class DeleteUserServlet extends HttpServlet {
 
+	private static final long serialVersionUID = 1L;
 	private static final UserServices userImpl = new UserServicesImpl();
 
     public DeleteUserServlet() {
@@ -29,8 +30,7 @@ public class DeleteUserServlet extends HttpServlet {
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 
 			var id = Integer.parseInt(request.getParameter("id"));
-	       
-			//request.setAttribute("UserEmail", id);
+	    
 	        userImpl.DeleteUser(id);
 	        response.sendRedirect(request.getContextPath()+ "/Usuario/DatosUsuario");
 	}

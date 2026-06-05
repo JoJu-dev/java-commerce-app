@@ -8,6 +8,8 @@ ProductServices prodServ = new ProductServicesImpl();
 List<Producto> prod = prodServ.listar();
 %>
 <%@ include file="../../layout/navbar.jsp"%>
+<%@ include file="modal/modal-stock.jsp" %>
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -49,6 +51,7 @@ List<Producto> prod = prodServ.listar();
 										<th>Precio</th>
 										<th>Stock</th>
 										<th>Categoría</th>
+										<th>Activo</th>
 										<th class="text-center">Acciones</th>
 									</tr>
 								</thead>
@@ -62,21 +65,24 @@ List<Producto> prod = prodServ.listar();
 										<td><span class="badge bg-secondary"> <%= p.getPrecio()%></span></td>
 										<td><%= p.getStock() %></td>
 										<td><%= p.getCategoria().getNombre() %></td>
+										<td><%= p.getActivo() %></td>
 										<td class="text-center">
 											<div class="d-flex justify-content-center gap-2">
-												<form action="<%=request.getContextPath() %>/Usuario/Actualizar" method="GET" class="m-0">
+												<form action="<%=request.getContextPath()%>/Producto/Actualizar" method="GET" class="m-0">
 													<input type="hidden" name="id"
 														value="<%= p.getId() %>">
 													<button type="submit" class="btn btn-primary btn-sm"
 														name="accion" value="editar">Editar</button>
 												</form>
-												<form action="<%=request.getContextPath() %>/Usuario/Delete" method="POST" class="m-0">
+												<form action="<%=request.getContextPath() %>/Producto/Eliminar" method="POST" class="m-0">
 													<input type="hidden" name="id"
 														value="<%=p.getId()%>">
 													<button type="submit" class="btn btn-danger btn-sm"
 														name="accion" value="eliminar">Eliminar</button>
 												</form>
 												
+												 <button type="button" class="btn btn-success btn-sm btn-stock" data-sku=<%= p.getSku() %> data-bs-toggle="modal"  
+												 data-bs-target="#modalStock">+Stock</button>
 											</div>
 										</td>
 									</tr>
@@ -91,7 +97,6 @@ List<Producto> prod = prodServ.listar();
 	</div>
 
 	<!-- Bootstrap JS (opcional para componentes) -->
-	<script
-		src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

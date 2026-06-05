@@ -18,7 +18,11 @@ public interface ProductServices {
 	void DeleteProduct(Integer id);
 	
 	void UpdeteProduct(ProductoDTO p);
+	
+	void AddStock(String sku,Integer nuevoStock);
 
-	Map<String, String> productValidation(ProductoDTO p);
+	Map<String, String> productValidationSave(ProductoDTO p);
+	
+	Map<String, String> productValidationUpdate(ProductoDTO p);
 	
 }

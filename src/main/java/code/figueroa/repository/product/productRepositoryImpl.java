@@ -21,26 +21,29 @@ public class ProductRepositoryImpl implements ProductRepository {
 	}
 
 	private static String productList = "SELECT id_produ, sku, nombre_produ, p.descripcion as descripcion_produ, p.precio as precio,"
-			+ " p.stock as stock,c.id_cate as id_cate ,"
+			+ " p.stock as stock, p.activo as activo, c.id_cate as id_cate ,"
 			+ " c.nombre_cate as nombre_cate, c.descripcion_cate as descripcion_cate"
 			+ " FROM producto p JOIN categoria c on p.id_categoria = c.id_cate";
 	
 	private static String productID = "SELECT id_produ, sku, nombre_produ, p.descripcion as descripcion_produ, p.precio as precio,"
-			+ " p.stock as stock,c.id_cate as id_cate ,"
+			+ " p.stock as stock, p.activo as activo, c.id_cate as id_cate ,"
 			+ " c.nombre_cate as nombre_cate, c.descripcion_cate as descripcion_cate"
 			+ " FROM producto p JOIN categoria c on p.id_categoria = c.id_cate where id_produ = ?";
 	
 	private static String prodcutSKU = "SELECT id_produ, sku, nombre_produ, p.descripcion as descripcion_produ, p.precio as precio,"
-			+ " p.stock as stock,c.id_cate as id_cate ,c.nombre_cate as nombre_cate, c.descripcion_cate as descripcion_cate"
+			+ " p.stock as stock, p.activo as activo ,c.id_cate as id_cate ,c.nombre_cate as nombre_cate, c.descripcion_cate as descripcion_cate"
 			+ " FROM producto p JOIN categoria c on p.id_categoria = c.id_cate WHERE sku = ?";
 	
-	private static String productSave = "INSERT INTO producto (sku, nombre_produ, descripcion, precio, stock, id_categoria)"
-			+ "VALUES (?,?, ? ,? ,?,? )";
+	private static String productSave = "INSERT INTO producto (sku, nombre_produ, descripcion, precio, stock, id_categoria, activo)"
+			+ "VALUES (?,?, ? ,? ,?,?, ? )";
 	
-	private static String productUpdate = "UPDATE producto SET sku = ?, nombre_produ = ?, descripcion = ?, precio = ?, id_categoria = ? "
+	private static String productUpdate = "UPDATE producto SET sku = ?, nombre_produ = ?, descripcion = ?, precio = ?, stock = ?, id_categoria = ?"
 			+ "WHERE id_produ = ?";
 	
-	private static String deleteSoft = "UPDATE producto SET activo = ?";
+	private static String addProductStock = "UPDATE producto SET stock = ? where sku = ?";
+	
+	private static String deleteSoft = "UPDATE producto SET activo = 0 WHERE id_produ = ?";
+	
 	
 	@Override
 	public List<Producto> findAll() {
@@ -132,21 +135,22 @@ public class ProductRepositoryImpl implements ProductRepository {
 		}
 
 	}
-
-
 	
-
-	
-
 	@Override
 	public void update(Producto p) {
 	
 		try(
-			PreparedStatement stmt = connection.prepareStatement(productUpdate, Statement.RETURN_GENERATED_KEYS)
+			PreparedStatement stmt = connection.prepareStatement(productUpdate)
+			
 			){
-
-			//Al no tener campos como hora de actualización se puede utilizar el mismo método save
-			save(p);
+			stmt.setString(1, p.getSku());
+			stmt.setString(2, p.getNombre());
+			stmt.setString(3, p.getDescripcion());
+			stmt.setBigDecimal(4, p.getPrecio());//Se guarda como BigDecimal
+			stmt.setInt(5,p.getStock());
+			stmt.setInt(6,p.getCategoria().getId());
+			stmt.setInt(7, p.getId());
+			stmt.executeUpdate();
 			
 		} catch (Exception e) {
 			e.printStackTrace();
@@ -154,21 +158,32 @@ public class ProductRepositoryImpl implements ProductRepository {
 	
 
 	}
+	
+	@Override
+	public void addStock(String sku, Integer cantidad) {
+		try (PreparedStatement stmt = connection.prepareStatement(addProductStock)){
+			stmt.setInt(1, cantidad);
+			stmt.setString(2, sku);
+			stmt.executeUpdate();
+					
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+	
+	}
+	
 
 	@Override
-	public Producto softDeleteById(Integer id) {
+	public void softDeleteById(Integer id) {
 	
 		try (
 			PreparedStatement stmt = connection.prepareStatement(deleteSoft)
 			) {
-			
 			stmt.setInt(1, id);	
 			stmt.executeUpdate();
 		} catch (Exception e) {
 			e.printStackTrace();
 		}
-		
-		return null;
 	}
 	
 	private Producto createProduct(ResultSet rs) throws SQLException {
@@ -179,6 +194,7 @@ public class ProductRepositoryImpl implements ProductRepository {
 		prod.setDescripcion(rs.getString("descripcion_produ"));
 		prod.setPrecio(rs.getBigDecimal("precio"));
 		prod.setStock(rs.getInt("stock"));
+		prod.setActivo(rs.getBoolean("activo"));
 		Categoria cate = new Categoria();
 		cate.setId(rs.getInt("id_cate"));
 		cate.setNombre(rs.getString("nombre_cate"));
@@ -193,7 +209,8 @@ public class ProductRepositoryImpl implements ProductRepository {
 		stmt.setString(3, p.getDescripcion());
 		stmt.setBigDecimal(4, p.getPrecio());//Se guarda como BigDecimal
 		stmt.setInt(5,p.getStock());
-		stmt.setInt(6,p.getCategoria().getId());
+		stmt.setBoolean(6, p.getActivo());
+		stmt.setInt(7,p.getCategoria().getId());
 	}
 	
 	private void returnGenerateID(Producto p, PreparedStatement stmt) throws SQLException {
@@ -202,6 +219,9 @@ public class ProductRepositoryImpl implements ProductRepository {
 			p.setId(rs.getInt(1));
 		}
 	}
+
+
+
 
 
 

@@ -1,18 +1,13 @@
 package code.figueroa.database;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+
 
 import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.time.LocalDate;
-import java.time.LocalDateTime;
-import java.util.ArrayList;
 import java.util.List;
 
 import org.junit.jupiter.api.AfterEach;
@@ -89,7 +84,7 @@ public class UsuarioRepositoryImplTestIntegration {
 		Usuario user = new Usuario("Juanito", "Matiz", LocalDate.now(), "Juan", "Juan@gmail.com", "Juan123456", rol);
 		userRepoImpl.save(user);
 
-		Usuario findId = userRepoImpl.findId(user.getId());
+		//Usuario findId = userRepoImpl.findId(user.getId());
 
 		// editar nombre de usuario usuario
 		user.updateNickName("JuanitoUpdate");
