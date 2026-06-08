@@ -61,7 +61,7 @@ public class ShoppingCartServicesImplTest {
 	
 	
 	@Test
-	@DisplayName("Test Para buscar Item(producto) por SKU")
+	@DisplayName("Test Para buscar Item(producto) por SKU agregado en el carrito de compras")
 	void findSKUItemTest() {
 		cart = new Carrito();
 		cartImpl = new ShoppingCartServicesImpl(cart);
@@ -71,7 +71,7 @@ public class ShoppingCartServicesImplTest {
 		ItemCarrito item = cartList.get(0);
 		ItemCarrito itemFindSKU = cartImpl.findItemSKU(item);
 		
-		assertEquals("PRU01", itemFindSKU.getProducto().getSku(), "El SKU debe de ser el mismo que el SKU de itemFindSKU");
+		assertEquals(p1.getSku(), itemFindSKU.getProducto().getSku(), "El SKU debe de ser el mismo que el SKU de itemFindSKU");
 		
 	}
 	
