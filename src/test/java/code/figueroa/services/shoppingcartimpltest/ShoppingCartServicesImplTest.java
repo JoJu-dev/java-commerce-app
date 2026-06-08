@@ -71,7 +71,7 @@ public class ShoppingCartServicesImplTest {
 		ItemCarrito item = cartList.get(0);
 		ItemCarrito itemFindSKU = cartImpl.findItemSKU(item);
 		
-		assertEquals(p1.getSku(), itemFindSKU.getProducto().getSku(), "El SKU debe de ser el mismo que el SKU de itemFindSKU");
+		assertEquals(p1.getSku(), itemFindSKU.getProducto().getSku(), "El SKU de producto(p1) debe de ser el mismo que el SKU de itemFindSKU");
 		
 	}
 	
@@ -86,7 +86,7 @@ public class ShoppingCartServicesImplTest {
 		ItemCarrito item = cartList.get(0);
 		ItemCarrito itemFindID = cartImpl.findItemID(item);
 		
-		assertEquals(p1.getId(), itemFindID.getProducto().getId(), "El ID debe de ser el mismo que el ID de itemFindID");
+		assertEquals(p1.getId(), itemFindID.getProducto().getId(), "El ID de producto(p1) debe de ser el mismo que el ID de itemFindID");
 		
 	}
 	
