@@ -75,7 +75,20 @@ public class ShoppingCartServicesImplTest {
 		
 	}
 	
-
+	@Test
+	@DisplayName("Test Para buscar Item(producto) por ID agregado en el carrito de compras")
+	void findIDItemTest() {
+		cart = new Carrito();
+		cartImpl = new ShoppingCartServicesImpl(cart);
+		item =  new ItemCarrito(p1, 1);
+		cart.addItem(item);
+		List<ItemCarrito> cartList = cart.listarCarrito();
+		ItemCarrito item = cartList.get(0);
+		ItemCarrito itemFindID = cartImpl.findItemID(item);
+		
+		assertEquals(p1.getId(), itemFindID.getProducto().getId(), "El ID debe de ser el mismo que el ID de itemFindID");
+		
+	}
 	
 	
 	
