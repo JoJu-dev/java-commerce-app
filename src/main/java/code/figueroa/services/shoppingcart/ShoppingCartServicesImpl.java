@@ -21,7 +21,8 @@ public class ShoppingCartServicesImpl implements ShoppingCartServices {
 
 	@Override
 	public ItemCarrito findItemSKU(ItemCarrito item) {
-	 return null;
+	  Optional<ItemCarrito> itemCart = carrito.getCarrito().stream().filter(Item -> Item.getProducto().getSku().equals(item.getProducto().getSku())).findAny();
+		return itemCart.get();
 	}
 
 	public ItemCarrito findItemID(ItemCarrito item) {
