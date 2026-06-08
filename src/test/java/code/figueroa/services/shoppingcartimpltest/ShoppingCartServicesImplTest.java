@@ -1,0 +1,64 @@
+package code.figueroa.services.shoppingcartimpltest;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+import java.math.BigDecimal;
+import java.util.List;
+
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+
+import code.figueroa.models.carrito.Carrito;
+import code.figueroa.models.carrito.ItemCarrito;
+import code.figueroa.models.producto.Categoria;
+import code.figueroa.models.producto.Producto;
+import code.figueroa.services.shoppingcart.ShoppingCartServicesImpl;
+
+
+
+public class ShoppingCartServicesImplTest {
+
+	public static ShoppingCartServicesImpl cartImpl;
+	private static BigDecimal precioP1 = new BigDecimal("10.2");
+	private static BigDecimal precioP2 = new BigDecimal("20.00");
+    private static Categoria c = new Categoria(1, "Cate P", "Categoria de prueba");
+	private static Producto p1 = new Producto("PRU01", "Producto Prueba 2", "Descripción Big D 1", precioP1, 12, c);
+	private static Producto p2 = new Producto("PRU02", "Producto Prueba 2", "Descripción Big D 2", precioP2, 10, c);
+	private static Carrito cart;
+	private ItemCarrito item;
+	
+	@Test
+	@DisplayName("Test Para agregar Item(producto) al Carrito de compras")
+	void addItemTest() {
+		cart = new Carrito();
+		cartImpl = new ShoppingCartServicesImpl(cart);
+		
+		item = new ItemCarrito(p1, 1);
+		cartImpl.addItem(item);
+		
+		List<ItemCarrito> cartList = cart.listarCarrito();
+		Producto comparatorProd = cartList.get(0).getProducto();
+		
+		assertEquals(comparatorProd.getSku(), p1.getSku(),"El SKU de la lista agregada al carrito debe de ser igual al SKU del producto uno" );
+		assertEquals(1, cart.getCarrito().get(0).getCantidadProducto(), "La cantidad agregada al carrito debe de coincidir con 1");
+		
+		item = new ItemCarrito(p1, 1);
+		cartImpl.addItem(item);
+		assertEquals(comparatorProd.getSku(), p1.getSku(),"El SKU de la lista agregada al carrito debe de ser igual al SKU del producto uno" );
+		assertEquals(2, cart.getCarrito().get(0).getCantidadProducto(),"La cantidad agregada al carrito debe de coincidir con 2 ");
+
+		item = new ItemCarrito(p2, 1);
+		cartImpl.addItem(item);	
+		
+		Producto comparatorProd2 = cartList.get(1).getProducto();
+        
+        assertEquals(comparatorProd2.getSku(), p2.getSku(),"El SKU de la lista agregada al carrito debe de ser igual al producto uno" );
+		assertEquals(1, cart.getCarrito().get(1).getCantidadProducto(),"La cantidad debe de coincidir ");
+	
+		
+		assertEquals(2, cart.getCarrito().size(),"La cantidad de producos en el carrito debería de ser igual a dos ");
+	}
+	
+	
+	
+}
