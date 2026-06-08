@@ -8,8 +8,6 @@ public interface ShoppingCartServices {
 
 	void addItem(ItemCarrito item);
 
-	//Carrito findAll();
-
 	ItemCarrito findItemSKU(ItemCarrito item);
 
 	ItemCarrito findItemID(ItemCarrito item);
