@@ -22,7 +22,7 @@ public class ShoppingCartServicesImplTest {
 	private static BigDecimal precioP1 = new BigDecimal("10.2");
 	private static BigDecimal precioP2 = new BigDecimal("20.00");
     private static Categoria c = new Categoria(1, "Cate P", "Categoria de prueba");
-	private static Producto p1 = new Producto("PRU01", "Producto Prueba 2", "Descripción Big D 1", precioP1, 12, c);
+	private static Producto p1 = new Producto(1,"PRU01", "Producto Prueba 2", "Descripción Big D 1", precioP1, 12, c);
 	private static Producto p2 = new Producto("PRU02", "Producto Prueba 2", "Descripción Big D 2", precioP2, 10, c);
 	private static Carrito cart;
 	private ItemCarrito item;
@@ -56,8 +56,26 @@ public class ShoppingCartServicesImplTest {
 		assertEquals(1, cart.getCarrito().get(1).getCantidadProducto(),"La cantidad debe de coincidir ");
 	
 		
-		assertEquals(2, cart.getCarrito().size(),"La cantidad de producos en el carrito debería de ser igual a dos ");
+		assertEquals(2, cart.getCarrito().size(),"La cantidad de productos en el carrito debería de ser igual a dos ");
 	}
+	
+	
+	@Test
+	@DisplayName("Test Para buscar Item(producto) por SKU")
+	void findSKUItemTest() {
+		cart = new Carrito();
+		cartImpl = new ShoppingCartServicesImpl(cart);
+		item =  new ItemCarrito(p1, 1);
+		cart.addItem(item);
+		List<ItemCarrito> cartList = cart.listarCarrito();
+		ItemCarrito item = cartList.get(0);
+		ItemCarrito itemFindSKU = cartImpl.findItemSKU(item);
+		
+		assertEquals("PRU01", itemFindSKU.getProducto().getSku(), "El SKU debe de ser el mismo que el SKU de itemFindSKU");
+		
+	}
+	
+
 	
 	
 	
