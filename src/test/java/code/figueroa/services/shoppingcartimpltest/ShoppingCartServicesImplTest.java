@@ -6,6 +6,7 @@ import java.math.BigDecimal;
 import java.util.List;
 
 import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 
 import code.figueroa.models.carrito.Carrito;
@@ -89,6 +90,46 @@ public class ShoppingCartServicesImplTest {
 		assertEquals(p1.getId(), itemFindID.getProducto().getId(), "El ID de producto(p1) debe de ser el mismo que el ID de itemFindID");
 		
 	}
+	
+	@Nested
+	@DisplayName("TestClass para eliminar producto por Item")
+	public class testDeleteItem{
+		
+		@Test
+		@DisplayName("Test Para eliminar Item(producto) por ID agregado en el carrito de compras, dos productos por item")
+		void deleteItemTest() {
+			cart = new Carrito();
+			cartImpl = new ShoppingCartServicesImpl(cart);
+			item =  new ItemCarrito(p1, 1);
+			cart.addItem(item);
+			item = new ItemCarrito(p1,1);
+			cart.addItem(item);
+			List<ItemCarrito> cartList = cart.listarCarrito();
+			
+			assertEquals(2, cartList.get(0).getCantidadProducto(),"La cantidad del mismo producto agregado al carrito debe de ser dos");
+		    cartImpl.deleteItemSku(item);
+		    assertEquals(1, cartList.get(0).getCantidadProducto(),"La cantidad del mismo producto agregado carrito despues de eliminar un item debe de ser 1");
+			
+			
+		}
+		
+		@Test
+		@DisplayName("Test Para eliminar Item(producto) por ID agregado en el carrito de compras, un producto por item")
+		void deleteItemOneProductTest() {
+			cart = new Carrito();
+			cartImpl = new ShoppingCartServicesImpl(cart);
+			item =  new ItemCarrito(p1, 1);
+			cart.addItem(item);
+			List<ItemCarrito> cartList = cart.listarCarrito();
+			
+			assertEquals(1, cartList.get(0).getCantidadProducto(),"La cantidad del mismo producto agregado al carrito debe de ser uno");
+		    cartImpl.deleteItemSku(item);
+		    assertEquals(0, cartList.size(), "El carrito esta debe quedar vario");
+			
+			
+		}
+	}
+	
 	
 	
 	
