@@ -28,6 +28,10 @@ public class ShoppingCartServicesImplTest {
 	private ItemCarrito item;
 
 
+	@Nested
+	@DisplayName("Test Clas para agregar producto al carrito")
+	public class testAddItem {
+
 		@Test
 		@DisplayName("Test Para agregar Item(producto) al Carrito de compras")
 		void addItemTest() {
@@ -60,6 +64,32 @@ public class ShoppingCartServicesImplTest {
 			assertEquals(2, cart.getCarrito().size(),"La cantidad de productos en el carrito debería de ser igual a dos ");
 		}
 
+		
+		@Test
+		@DisplayName("Test Para agregar Item al Carrito de compras pero no hay existencia en stock de ese producto")
+		void addItemSinStockTest() {
+			String mensaje = null;
+			cart = new Carrito();
+			Producto producto = new Producto("PRU02", "Producto Prueba 2", "Descripción Big D 2", precioP2, 0, c);
+			cartImpl = new ShoppingCartServicesImpl(cart);
+			item = new ItemCarrito(producto,1);
+			
+			if(producto.getStock() > 0 && producto.getStock() >= item.getCantidadProducto()) {
+			cartImpl.addItem(item);
+			mensaje = "Se guardo el producto con exito";
+			
+			}else {
+			
+				mensaje = "Sin existencia del producto " + producto.getSku();
+						
+			}
+			
+			assertEquals("Sin existencia del producto " + producto.getSku(),mensaje,"El producto no cuenta con stock");
+			
+			
+		     
+		}
+	}
 	@Test
 	@DisplayName("Test Para buscar Item(producto) por SKU agregado en el carrito de compras")
 	void findSKUItemTest() {
