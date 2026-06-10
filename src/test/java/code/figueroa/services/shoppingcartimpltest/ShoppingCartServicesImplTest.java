@@ -33,7 +33,7 @@ public class ShoppingCartServicesImplTest {
 	public class testAddItem {
 
 		@Test
-		@DisplayName("Test Para agregar Item(producto) al Carrito de compras")
+		@DisplayName("Test Para agregar Item al Carrito de compras")
 		void addItemTest() {
 			
 			cart = new Carrito();
@@ -91,7 +91,7 @@ public class ShoppingCartServicesImplTest {
 		}
 	}
 	@Test
-	@DisplayName("Test Para buscar Item(producto) por SKU agregado en el carrito de compras")
+	@DisplayName("Test Para buscar Item por SKU agregado en el carrito de compras")
 	void findSKUItemTest() {
 		cart = new Carrito();
 		cartImpl = new ShoppingCartServicesImpl(cart);
@@ -106,7 +106,7 @@ public class ShoppingCartServicesImplTest {
 	}
 
 	@Test
-	@DisplayName("Test Para buscar Item(producto) por ID agregado en el carrito de compras")
+	@DisplayName("Test Para buscar Item por ID agregado en el carrito de compras")
 	void findIDItemTest() {
 		cart = new Carrito();
 		cartImpl = new ShoppingCartServicesImpl(cart);
@@ -125,7 +125,7 @@ public class ShoppingCartServicesImplTest {
 	public class testDeleteItem {
 
 		@Test
-		@DisplayName("Test Para eliminar Item(producto) por ID agregado en el carrito de compras, dos productos por item")
+		@DisplayName("Test Para eliminar Item por ID agregado en el carrito de compras, dos productos por item")
 		void deleteItemTest() {
 			cart = new Carrito();
 			cartImpl = new ShoppingCartServicesImpl(cart);
@@ -143,7 +143,7 @@ public class ShoppingCartServicesImplTest {
 		}
 
 		@Test
-		@DisplayName("Test Para eliminar Item(producto) por ID agregado en el carrito de compras, un producto por item")
+		@DisplayName("Test Para eliminar Item por ID agregado en el carrito de compras, un producto por item")
 		void deleteItemOneProductTest() {
 			cart = new Carrito();
 			cartImpl = new ShoppingCartServicesImpl(cart);
