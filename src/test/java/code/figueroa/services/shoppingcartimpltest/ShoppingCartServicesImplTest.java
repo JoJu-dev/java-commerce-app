@@ -29,7 +29,7 @@ public class ShoppingCartServicesImplTest {
 
 
 	@Nested
-	@DisplayName("Test Clas para agregar producto al carrito")
+	@DisplayName("TestClass para agregar producto al carrito")
 	public class testAddItem {
 
 		@Test
