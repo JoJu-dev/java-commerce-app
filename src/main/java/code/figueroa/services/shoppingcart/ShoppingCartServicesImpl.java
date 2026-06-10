@@ -5,6 +5,7 @@ import java.util.Optional;
 
 import code.figueroa.models.carrito.Carrito;
 import code.figueroa.models.carrito.ItemCarrito;
+import code.figueroa.models.producto.Producto;
 
 public class ShoppingCartServicesImpl implements ShoppingCartServices {
 
@@ -16,7 +17,18 @@ public class ShoppingCartServicesImpl implements ShoppingCartServices {
 
 	@Override
 	public void addItem(ItemCarrito item) {
-		carrito.addItem(item);
+					
+		List<ItemCarrito> carritoList = this.carrito.getCarrito();	
+			if (carritoList.contains(item)) {
+				Optional<ItemCarrito> nuevoItem = carritoList.stream().filter(c -> c.getProducto().getSku().equals(item.getProducto().getSku())).findAny();
+				if (nuevoItem.isPresent()) {
+					ItemCarrito itemCar = nuevoItem.get();
+					itemCar.setCantidadProducto(itemCar.getCantidadProducto() + 1);
+				}
+			} else {
+
+				carritoList.add(item);
+			}
 	}
 
 	@Override
