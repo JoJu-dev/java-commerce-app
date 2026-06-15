@@ -113,6 +113,11 @@ public class Producto {
 		this.categoria = categoria;
 	}
 	
+	
+	public void addStock(Integer newStock) {
+		this.setStock(this.getStock() + newStock);
+	}
+	
 	@Override
 	public String toString() {
 		return "Producto -> id=" + id + ", sku=" + sku + ", nombre=" + nombre + ", descripion=" + descripcion + ", precio="
