@@ -4,6 +4,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.Map;
 
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.DisplayName;
@@ -24,6 +25,8 @@ public class ShoppingCartServicesImplTest {
 	private static Categoria c = new Categoria(1, "Cate P", "Categoria de prueba");
 	private static Producto p1 = new Producto(1, "PRU01", "Producto Prueba 2", "Descripción Big D 1", precioP1, 12, c);
 	private static Producto p2 = new Producto("PRU02", "Producto Prueba 2", "Descripción Big D 2", precioP2, 10, c);
+	private static Producto p3 = new Producto("PNULL", "Producto Prueba 2", "Descripción Big D 2", precioP2, 10, c);
+	
 	private static Carrito cart;
 	private ItemCarrito item;
 
@@ -90,6 +93,7 @@ public class ShoppingCartServicesImplTest {
 		     
 		}
 	}
+	
 	@Test
 	@DisplayName("Test Para buscar Item por SKU agregado en el carrito de compras")
 	void findSKUItemTest() {
@@ -159,4 +163,25 @@ public class ShoppingCartServicesImplTest {
 
 	}
 
+	@Nested
+	@DisplayName("Test para simular errores al agregar producto al carrito")
+	public class TestErrorAddCart{
+		
+	@Test
+	@DisplayName("Test para intentar agregar producto inexistente al carrito")
+	void testNullSKU() {
+		cart = new Carrito();
+		cartImpl = new ShoppingCartServicesImpl(cart);
+		Map<String, String> err;
+		item = new ItemCarrito(p3, 1);
+		
+		err = cartImpl.cartValidation(item);
+		if(!err.isEmpty())  {
+			assertEquals("Este producto no esta en existencia", err.get("SKU"));
+		}
+		
+	}
+		
+		
+	}
 }
