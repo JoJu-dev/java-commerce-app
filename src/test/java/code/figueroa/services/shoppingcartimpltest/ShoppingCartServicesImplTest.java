@@ -181,6 +181,21 @@ public class ShoppingCartServicesImplTest {
 		}
 		
 	}
+	
+	@Test
+	@DisplayName("Test para intentar agregar producto al carrito con ID inexistente")
+	void testNullID() {
+		cart = new Carrito();
+		cartImpl = new ShoppingCartServicesImpl(cart);
+		Map<String, String> err;
+		item = new ItemCarrito(p1, 1);
+		cartImpl.addItem(item);
+		err = cartImpl.cartValidation(item);
+		if(!err.isEmpty())  {
+			assertEquals("Este producto no existe en el catálogo", err.get("id"));
+		}
+		
+	}
 		
 		
 	}
