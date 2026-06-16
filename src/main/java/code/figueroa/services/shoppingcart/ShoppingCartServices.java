@@ -1,6 +1,7 @@
 package code.figueroa.services.shoppingcart;
 
 import java.util.List;
+import java.util.Map;
 
 import code.figueroa.models.carrito.ItemCarrito;
 
@@ -17,5 +18,7 @@ public interface ShoppingCartServices {
 	void deleteItemsSku(List<String> listSKUItem);
 
 	void updateCantidadCarrito(Integer ID, Integer cantidad);
+	
+    Map<String, String> cartValidation(ItemCarrito item);
 
 }
