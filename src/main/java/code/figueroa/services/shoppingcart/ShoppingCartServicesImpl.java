@@ -38,8 +38,6 @@ public class ShoppingCartServicesImpl implements ShoppingCartServices {
 	public ItemCarrito findItemSKU(ItemCarrito item) {
 		Optional<ItemCarrito> itemCart = carrito.getCarrito().stream()
 				.filter(Item -> Item.getProducto().getSku().equals(item.getProducto().getSku())).findAny();
-		System.out.println("ERROR : " + itemCart.isPresent());
-
 		if (itemCart.isPresent()) {
 			return itemCart.get();
 		} else {
@@ -94,5 +92,36 @@ public class ShoppingCartServicesImpl implements ShoppingCartServices {
 	public void updateCantidadCarrito(Integer ID, Integer cantidad) {
 
 	}
+	
+	@Override
+	public Map<String, String> cartValidation(ItemCarrito item) {
+		
+		Map<String, String> error = new HashMap<String, String>();
+		
+		
+            ItemCarrito itemSKU = findItemSKU(item);
+		
+		if(itemSKU == null) {
+			error.put("SKU", "Este producto no esta en existencia");
+		}else {
+		
+		if(itemSKU.getProducto().getId() == null || itemSKU.getProducto().getId() == 0 ) {
+			error.put("id", "Este producto no existe en el catálogo");
+		}
+		
+		if(itemSKU.getCantidadProducto() > itemSKU.getProducto().getStock()) {
+			error.put("stock", "Cantidad insuficiente en stock");
+		}
+		
+		Integer cantidadNueva = itemSKU.getCantidadProducto() + 1 ;
+		
+		if(cantidadNueva > itemSKU.getProducto().getStock()) {
+			error.put("stock", "Cantidad insuficiente en stock");
+		}
+		
+		}
+		return error;
+	}
+
 
 }
