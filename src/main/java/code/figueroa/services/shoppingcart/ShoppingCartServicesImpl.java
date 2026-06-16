@@ -1,6 +1,8 @@
 package code.figueroa.services.shoppingcart;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 import code.figueroa.models.carrito.Carrito;
@@ -17,25 +19,33 @@ public class ShoppingCartServicesImpl implements ShoppingCartServices {
 
 	@Override
 	public void addItem(ItemCarrito item) {
-					
-		List<ItemCarrito> carritoList = this.carrito.getCarrito();	
-			if (carritoList.contains(item)) {
-				Optional<ItemCarrito> nuevoItem = carritoList.stream().filter(c -> c.getProducto().getSku().equals(item.getProducto().getSku())).findAny();
-				if (nuevoItem.isPresent()) {
-					ItemCarrito itemCar = nuevoItem.get();
-					itemCar.setCantidadProducto(itemCar.getCantidadProducto() + 1);
-				}
-			} else {
 
-				carritoList.add(item);
+		List<ItemCarrito> carritoList = this.carrito.getCarrito();
+		if (carritoList.contains(item)) {
+			Optional<ItemCarrito> nuevoItem = carritoList.stream()
+					.filter(c -> c.getProducto().getSku().equals(item.getProducto().getSku())).findAny();
+			if (nuevoItem.isPresent()) {
+				ItemCarrito itemCar = nuevoItem.get();
+				itemCar.setCantidadProducto(itemCar.getCantidadProducto() + 1);
 			}
+		} else {
+
+			carritoList.add(item);
+		}
 	}
 
 	@Override
 	public ItemCarrito findItemSKU(ItemCarrito item) {
 		Optional<ItemCarrito> itemCart = carrito.getCarrito().stream()
 				.filter(Item -> Item.getProducto().getSku().equals(item.getProducto().getSku())).findAny();
-		return itemCart.get();
+		System.out.println("ERROR : " + itemCart.isPresent());
+
+		if (itemCart.isPresent()) {
+			return itemCart.get();
+		} else {
+			return null;
+		}
+
 	}
 
 	public ItemCarrito findItemID(ItemCarrito item) {
