@@ -38,6 +38,7 @@ public class ShoppingCartServicesImpl implements ShoppingCartServices {
 	public ItemCarrito findItemSKU(ItemCarrito item) {
 		Optional<ItemCarrito> itemCart = carrito.getCarrito().stream()
 				.filter(Item -> Item.getProducto().getSku().equals(item.getProducto().getSku())).findAny();
+	
 		if (itemCart.isPresent()) {
 			return itemCart.get();
 		} else {
@@ -104,8 +105,9 @@ public class ShoppingCartServicesImpl implements ShoppingCartServices {
 		if(itemSKU == null) {
 			error.put("SKU", "Este producto no esta en existencia");
 		}else {
-		
-		if(itemSKU.getProducto().getId() == null || itemSKU.getProducto().getId() == 0 ) {
+					
+		ItemCarrito itemID = findItemID(itemSKU);
+		if(itemID == null || itemSKU.getProducto().getId() == 0 ) {
 			error.put("id", "Este producto no existe en el catálogo");
 		}
 		
