@@ -8,6 +8,7 @@ import java.util.Optional;
 import code.figueroa.models.carrito.Carrito;
 import code.figueroa.models.carrito.ItemCarrito;
 import code.figueroa.models.producto.Producto;
+import code.figueroa.services.product.ProductServicesImpl;
 
 public class ShoppingCartServicesImpl implements ShoppingCartServices {
 
@@ -96,34 +97,38 @@ public class ShoppingCartServicesImpl implements ShoppingCartServices {
 	
 	@Override
 	public Map<String, String> cartValidation(ItemCarrito item) {
-		
+
+		ProductServicesImpl productImpl = new ProductServicesImpl();
+
 		Map<String, String> error = new HashMap<String, String>();
-		
-		
-            ItemCarrito itemSKU = findItemSKU(item);
-		
-		if(itemSKU == null) {
+
+		Producto prodSKU = productImpl.BusquedaPorSKU(item.getProducto().getSku());
+
+		if (prodSKU == null) {
 			error.put("SKU", "Este producto no esta en existencia");
-		}else {
-					
-		ItemCarrito itemID = findItemID(itemSKU);
-		if(itemID == null || itemSKU.getProducto().getId() == 0 ) {
-			error.put("id", "Este producto no existe en el catálogo");
-		}
-		
-		if(itemSKU.getCantidadProducto() > itemSKU.getProducto().getStock()) {
-			error.put("stock", "Cantidad insuficiente en stock");
-		}
-		
-		Integer cantidadNueva = itemSKU.getCantidadProducto() + 1 ;
-		
-		if(cantidadNueva > itemSKU.getProducto().getStock()) {
-			error.put("stock", "Cantidad insuficiente en stock");
-		}
-		
+		} else {
+
+			if (item.getProducto().getId() == null || item.getProducto().getId() == 0) {
+				error.put("id", "Este producto no existe en el catálogo");
+			}
+
+			if (item.getCantidadProducto() > prodSKU.getStock()) {
+				error.put("stock", "Cantidad insuficiente en stock");
+			}
+
+			ItemCarrito itemCartSKU = findItemSKU(item);
+
+			if (itemCartSKU != null) {
+
+				Integer cantidadNueva = item.getCantidadProducto() + itemCartSKU.getCantidadProducto();
+
+				if (cantidadNueva > prodSKU.getStock()) {
+					error.put("stockC", "Cantidad insuficiente en stock");
+				}
+
+			}
 		}
 		return error;
 	}
-
 
 }
