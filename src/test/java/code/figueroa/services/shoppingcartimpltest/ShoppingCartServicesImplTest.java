@@ -201,6 +201,21 @@ public class ShoppingCartServicesImplTest {
 		
 	}
 	
+	@Test
+	@DisplayName("Test para intentar agregar producto al carrito de compras sin stock en ese producto")
+	void testAddCartStockCero() {
+		cart = new Carrito();
+		cartImpl = new ShoppingCartServicesImpl(cart);
+		Map<String, String> err;
+		ItemCarrito item2 = new ItemCarrito(productoConID, 11);
+		err = cartImpl.cartValidation(item2);
+		if(!err.isEmpty())  {
+			assertEquals("Cantidad insuficiente en stock", err.get("stock"));
+		}
+		
+	}
+
+	
 	
 		
 	}
