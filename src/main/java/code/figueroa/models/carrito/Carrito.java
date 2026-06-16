@@ -3,7 +3,7 @@ package code.figueroa.models.carrito;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
+
 
 public class Carrito {
 
@@ -26,20 +26,6 @@ public class Carrito {
 		
 		return carritoList;
 		
-	}
-	
-	public void addItem(ItemCarrito item) {
-		
-		if (carritoList.contains(item)) {
-			Optional<ItemCarrito> nuevoItem = carritoList.stream().filter(c -> c.getProducto().getSku().equals(item.getProducto().getSku())).findAny();
-			if (nuevoItem.isPresent()) {
-				ItemCarrito itemCar = nuevoItem.get();
-				itemCar.setCantidadProducto(itemCar.getCantidadProducto() + 1);
-			}
-		} else {
-
-			carritoList.add(item);
-		}
 	}
 
 	public BigDecimal importeTotal() {
