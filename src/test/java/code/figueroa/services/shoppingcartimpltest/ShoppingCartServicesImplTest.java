@@ -26,7 +26,10 @@ public class ShoppingCartServicesImplTest {
 	private static Producto p1 = new Producto(1, "PRU01", "Producto Prueba 2", "Descripción Big D 1", precioP1, 12, c);
 	private static Producto p2 = new Producto("PRU02", "Producto Prueba 2", "Descripción Big D 2", precioP2, 10, c);
 	private static Producto p3 = new Producto("PNULL", "Producto Prueba 2", "Descripción Big D 2", precioP2, 10, c);
+	private static Producto producto = new Producto("Lap-001", "Producto Prueba 2", "Descripción Big D 2", precioP2, 10, c);
+	private static Producto productoConID = new Producto(1,"Lap-001", "Producto Prueba 2", "Descripción Big D 2", precioP2, 11, c);
 	
+	 
 	private static Carrito cart;
 	private ItemCarrito item;
 
@@ -157,14 +160,14 @@ public class ShoppingCartServicesImplTest {
 
 			assertEquals(1, cartList.get(0).getCantidadProducto(),"La cantidad del mismo producto agregado al carrito debe de ser uno");
 			cartImpl.deleteItemSku(item);
-			assertEquals(0, cartList.size(), "El carrito esta debe quedar vario");
+			assertEquals(0, cartList.size(), "El carrito  debe quedar vacio");
 
 		}
 
 	}
 
 	@Nested
-	@DisplayName("Test para simular errores al agregar producto al carrito")
+	@DisplayName("TestClass para simular errores al agregar producto al carrito")
 	public class TestErrorAddCart{
 		
 	@Test
@@ -188,15 +191,19 @@ public class ShoppingCartServicesImplTest {
 		cart = new Carrito();
 		cartImpl = new ShoppingCartServicesImpl(cart);
 		Map<String, String> err;
-		item = new ItemCarrito(p1, 1);
+		item = new ItemCarrito(producto, 1);
 		cartImpl.addItem(item);
 		err = cartImpl.cartValidation(item);
 		if(!err.isEmpty())  {
 			assertEquals("Este producto no existe en el catálogo", err.get("id"));
 		}
 		
-	}
 		
+	}
+	
+	
 		
 	}
 }
+
+
