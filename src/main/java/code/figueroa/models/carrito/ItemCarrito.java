@@ -50,10 +50,7 @@ public class ItemCarrito {
 		if (getClass() != obj.getClass())
 			return false;
 		ItemCarrito other = (ItemCarrito) obj;
-		return Objects.equals(cantidadProducto, other.cantidadProducto) && Objects.equals(producto, other.producto);
+		return  Objects.equals(producto.getId(), other.producto.getId()) && Objects.equals(producto.getSku(), other.producto.getSku());
 	}
-	
-	
-	
 	
 }
