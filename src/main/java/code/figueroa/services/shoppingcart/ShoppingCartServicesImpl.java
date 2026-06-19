@@ -21,7 +21,7 @@ public class ShoppingCartServicesImpl implements ShoppingCartServices {
 	@Override
 	public void addItem(ItemCarrito item) {
 
-		List<ItemCarrito> carritoList = this.carrito.getCarrito();
+		List<ItemCarrito> carritoList = this.carrito.listarCarrito();
 		if (carritoList.contains(item)) {
 			Optional<ItemCarrito> nuevoItem = carritoList.stream()
 					.filter(c -> c.getProducto().getSku().equals(item.getProducto().getSku())).findAny();
@@ -95,6 +95,17 @@ public class ShoppingCartServicesImpl implements ShoppingCartServices {
 
 	}
 	
+	@Override  //cantidad para notificación en carrito
+	public Integer cantidadProdctosPorItem() {
+		var cantidad=0;
+		for(ItemCarrito i : carrito.getCarrito()) {
+			
+			cantidad += i.getCantidadProducto();
+		}
+		
+		return cantidad;
+	}
+	
 	@Override
 	public Map<String, String> cartValidation(ItemCarrito item) {
 
@@ -105,6 +116,7 @@ public class ShoppingCartServicesImpl implements ShoppingCartServices {
 		Producto prodSKU = productImpl.BusquedaPorSKU(item.getProducto().getSku());
 
 		if (prodSKU == null) {
+
 			error.put("SKU", "Este producto no esta en existencia");
 		} else {
 

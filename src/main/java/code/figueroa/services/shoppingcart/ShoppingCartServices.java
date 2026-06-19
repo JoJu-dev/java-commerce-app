@@ -19,6 +19,8 @@ public interface ShoppingCartServices {
 
 	void updateCantidadCarrito(Integer ID, Integer cantidad);
 	
+	Integer cantidadProdctosPorItem();
+	
     Map<String, String> cartValidation(ItemCarrito item);
 
 }
