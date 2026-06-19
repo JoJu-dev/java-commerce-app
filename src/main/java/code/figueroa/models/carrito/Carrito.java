@@ -29,10 +29,10 @@ public class Carrito {
 	}
 
 	public BigDecimal importeTotal() {
-		BigDecimal sumaImporte = new BigDecimal(0);
-
-		for (var p = 0; p <= carritoList.size(); ++p) {
-			sumaImporte.add(carritoList.get(p).importePorProducto());
+		BigDecimal sumaImporte = BigDecimal.ZERO;
+		for (var p = 0; p <= this.carritoList.size()-1; ++p) {
+			sumaImporte = sumaImporte.add(this.carritoList.get(p).importePorProducto());
+			
 		}
 		return sumaImporte;
 	}
