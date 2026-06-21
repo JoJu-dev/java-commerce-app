@@ -8,6 +8,7 @@ import java.util.Optional;
 import code.figueroa.models.carrito.Carrito;
 import code.figueroa.models.carrito.ItemCarrito;
 import code.figueroa.models.producto.Producto;
+import code.figueroa.services.product.ProductServices;
 import code.figueroa.services.product.ProductServicesImpl;
 
 public class ShoppingCartServicesImpl implements ShoppingCartServices {
@@ -47,13 +48,14 @@ public class ShoppingCartServicesImpl implements ShoppingCartServices {
 		}
 
 	}
-
+	
 	public ItemCarrito findItemID(ItemCarrito item) {
 		Optional<ItemCarrito> Item = carrito.getCarrito().stream()
 				.filter(i -> i.getProducto().getId().equals(item.getProducto().getId())).findAny();
 		return Item.get();
 	}
 
+	
 	@Override
 	public void deleteItemSku(ItemCarrito item) {
 
@@ -116,14 +118,13 @@ public class ShoppingCartServicesImpl implements ShoppingCartServices {
 		Producto prodSKU = productImpl.BusquedaPorSKU(item.getProducto().getSku());
 
 		if (prodSKU == null) {
-
 			error.put("SKU", "Este producto no esta en existencia");
 		} else {
 
 			if (item.getProducto().getId() == null || item.getProducto().getId() == 0) {
 				error.put("id", "Este producto no existe en el catálogo");
 			}
-
+				
 			if (item.getCantidadProducto() > prodSKU.getStock()) {
 				error.put("stock", "Cantidad insuficiente en stock");
 			}
@@ -142,5 +143,34 @@ public class ShoppingCartServicesImpl implements ShoppingCartServices {
 		}
 		return error;
 	}
+
+	@Override
+	public Map<String, String> cartValidation(Integer id) {
+
+		Map<String, String> error = new HashMap<String, String>();
+
+		if(id <= 0 || id == null) {
+			error.put("id", "Producto no existe en inventario");
+		}else {
+			
+			ProductServices prodImpl = new ProductServicesImpl();
+			Producto prod = prodImpl.BusquedaPorId(id);
+			
+			if (prod != null) {
+				
+				if( prod.getSku() == null ) {
+					error.put("sku", "Producto no existe en inventario");
+				}
+				
+			}else {
+				error.put("id", "Producto no existe en inventario");
+			}
+			
+			
+		}
+		
+		return error;
+	}
+
 
 }
