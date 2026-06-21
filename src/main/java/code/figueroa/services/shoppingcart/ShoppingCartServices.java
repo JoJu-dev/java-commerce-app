@@ -10,9 +10,9 @@ public interface ShoppingCartServices {
 	void addItem(ItemCarrito item);
 
 	ItemCarrito findItemSKU(ItemCarrito item);
-
+	
 	ItemCarrito findItemID(ItemCarrito item);
-
+	
 	void deleteItemSku(ItemCarrito item);
 
 	void deleteItemsSku(List<String> listSKUItem);
@@ -22,5 +22,7 @@ public interface ShoppingCartServices {
 	Integer cantidadProdctosPorItem();
 	
     Map<String, String> cartValidation(ItemCarrito item);
+    
+    Map<String, String> cartValidation(Integer id);
 
 }
