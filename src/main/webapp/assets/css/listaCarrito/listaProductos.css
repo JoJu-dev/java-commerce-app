@@ -1,0 +1,56 @@
+	/* Fondo general */
+	body{
+		background-color: #f5f6fa;
+	}
+
+	/* Tarjeta producto */
+	.product-card{
+		border: none;
+		border-radius: 15px;
+		overflow: hidden;
+		transition: all 0.3s ease;
+		box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+		background: white;
+		height: 100%;
+	}
+
+	/* Hover tarjeta */
+	.product-card:hover{
+		transform: translateY(-5px);
+		box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+	}
+
+	/* Imagen producto */
+	.product-image{
+		height: 220px;
+		object-fit: cover;
+		width: 100%;
+	}
+
+	/* Precio */
+	.price{
+		font-size: 1.2rem;
+		font-weight: bold;
+		color: #198754;
+	}
+
+	/* Badge categoria */
+	.category-badge{
+		font-size: 0.75rem;
+	}
+
+	/* Botón carrito */
+	.btn-cart{
+		border-radius: 10px;
+	}
+
+	/* Titulo producto */
+	.title-product{
+		font-weight: 600;
+		min-height: 50px;
+	}
+
+	/* Barra filtros */
+	.filter-card{
+		border-radius: 15px;
+	}
