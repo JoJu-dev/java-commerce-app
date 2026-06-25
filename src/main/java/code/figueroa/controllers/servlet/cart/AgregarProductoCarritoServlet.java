@@ -38,21 +38,20 @@ public class AgregarProductoCarritoServlet extends HttpServlet {
 		
 		Map<String, String> err = shopCartImpl.cartValidation(id);
 		
-		
-			
 			ProductServices prodImpl = new ProductServicesImpl();
 			Producto prod = prodImpl.BusquedaPorId(id);
 			
 		if(err.isEmpty()) {
-		      ItemCarrito item = new ItemCarrito(prod,1);
-		      
+		      ItemCarrito item = new ItemCarrito(prod,1);	      
 		      item = new ItemCarrito(prod,1);
 				
 				HttpSession session = request.getSession();
+				session.setAttribute("scrollID", id);
 				
 				if(session.getAttribute("carro") == null) {
 					cart = new Carrito();
 					session.setAttribute("carro", cart);
+					
 				}else {
 					 cart = (Carrito) session.getAttribute("carro");
 				}
@@ -62,7 +61,11 @@ public class AgregarProductoCarritoServlet extends HttpServlet {
 				
 				if(err.isEmpty()) {
 					shopCartImpl.addItem(item);
+					response.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
+				    response.setHeader("Pragma", "no-cache");
+				    response.setDateHeader("Expires", 0);
 					response.sendRedirect(request.getContextPath() + "/listaProductos.jsp");
+					
 				}
 		      
 		}
