@@ -16,7 +16,7 @@ import jakarta.servlet.http.HttpFilter;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
-@WebFilter({ "/Usuario/*","/Producto/*","/Vista/*","/Vistac","/DashboardServlet", "/FilterSession" }) // Rutas url donde se aplica el filtro 1 - n
+@WebFilter({ "/Usuario/*","/Producto/*","/Vista/*","/Carrito/*","/DashboardServlet", "/FilterSession" }) // Rutas url donde se aplica el filtro 1 - n
 public class FilterSession extends HttpFilter implements Filter {// El paquete que se importa es del jakarta.servlet
 
 	public FilterSession() {
@@ -33,6 +33,11 @@ public class FilterSession extends HttpFilter implements Filter {// El paquete q
 
 		if (sesionU != null) {
 
+	        HttpServletResponse resp = (HttpServletResponse) response;
+
+	        resp.setHeader("Cache-Control","no-cache, no-store, must-revalidate");
+	        resp.setHeader("Pragma", "no-cache");
+	        resp.setDateHeader("Expires", 0);
 			chain.doFilter(request, response);
 
 		} else {
