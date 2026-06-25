@@ -1,6 +1,5 @@
 package code.figueroa.controllers.servlet.cart;
 
-import jakarta.mail.FetchProfile.Item;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -28,35 +27,38 @@ public class EliminarProductoCarritoServlet extends HttpServlet {
     public EliminarProductoCarritoServlet() {
         super();
      
-    }
-
-	
-	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-	
-		response.getWriter().append("Served at: ").append(request.getContextPath());
-	}
-
-	
+    }	
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 			
 		var id = request.getParameter("id") != null ? Integer.parseInt(request.getParameter("id")) : null;
 		HttpSession session = request.getSession();
 		Carrito car = (Carrito) session.getAttribute("carro");
 				
-		ShoppingCartServices shopCartImpl = new ShoppingCartServicesImpl(car);
-		
-		Map<String, String>err = shopCartImpl.cartValidation(id);	
-		
-		if(err.isEmpty()) {
-		    ProductServices prodImpl = new ProductServicesImpl();
-		    Producto prod = prodImpl.BusquedaPorId(id);
-		    ItemCarrito item =  new ItemCarrito(prod, 1);
-			shopCartImpl.deleteItemSku(item);
-			response.sendRedirect(request.getContextPath() +"/Carrito.jsp");
+		if(car != null) {
+			ShoppingCartServices shopCartImpl = new ShoppingCartServicesImpl(car);
+			
+			Map<String, String>err = shopCartImpl.cartValidation(id);	
+			
+			if(err.isEmpty()) {
+				
+			    ProductServices prodImpl = new ProductServicesImpl();
+			    Producto prod = prodImpl.BusquedaPorId(id);
+			    ItemCarrito item =  new ItemCarrito(prod, 1);
+				shopCartImpl.deleteItemSku(item);
+
+		         response.setHeader("Cache-Control","no-cache, no-store, must-revalidate");
+		        response.setHeader("Pragma", "no-cache");
+		        response.setDateHeader("Expires", 0);
+				response.sendRedirect(request.getContextPath() +"/Carrito/Listar");
+				
+				}else {
+				request.setAttribute("error",err);
+				request.getRequestDispatcher(  "/listaProductos.jsp").forward(request, response);
+			}
 		}else {
-			request.setAttribute("error",err);
 			request.getRequestDispatcher(  "/listaProductos.jsp").forward(request, response);
 		}
+		
 	}
 
 }
