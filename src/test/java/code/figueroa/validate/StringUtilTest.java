@@ -32,6 +32,15 @@ public class StringUtilTest {
 			assertEquals("José", StringUtils.letraInicialMayuscula(nombre),"test debe de convertir solo letra inicial a mayúscula");		
 		}
 		
+		
+		@Test
+		@DisplayName("Convirtiendo cadena con mayúsculas y minúsculas en una cadena con inicial Mayúscula")
+		void converLetterLower_UpperInitialUppercase() {
+			
+			var nombre = "jOSé";
+			
+			assertEquals("José", StringUtils.letraInicialMayuscula(nombre),"test debe de convertir solo letra inicial a mayúscula");		
+		}
 	}
 	
 	
