@@ -15,25 +15,21 @@ public class StringUtilTest {
 	class TestlettraInicialMayuscula{
 		
 		@Test
-		@DisplayName("#1 Convirtiendo letra inicial a mayúscula con todas las letras de entrada en minúscula")
+		@DisplayName("Convirtiendo letra inicial a mayúscula con todas las letras de entrada en minúscula")
 		void converInitialUppercasiWithLowercase() {
 			
 			var nombre = "jose";
 			
-			assertEquals("Jose", StringUtils.letraInicialMayuscula(nombre),"test debe de convertir letra inicial a mayúscula");
-			
-			
+			assertEquals("Jose", StringUtils.letraInicialMayuscula(nombre),"test debe de convertir letra inicial a mayúscula");					
 		}
 		
 		@Test
-		@DisplayName("#1 Convirtiendo letra inicial a mayúscula con todas las letras de entrada en mayúscula")
+		@DisplayName("Convirtiendo letra inicial a mayúscula con todas las letras de entrada en mayúscula")
 		void converInitialUppercasiWithUppercase() {
 			
 			var nombre = "JOSÉ";
 			
-			assertEquals("José", StringUtils.letraInicialMayuscula(nombre),"test debe de convertir solo letra inicial a mayúscula");
-			
-			
+			assertEquals("José", StringUtils.letraInicialMayuscula(nombre),"test debe de convertir solo letra inicial a mayúscula");		
 		}
 		
 	}
