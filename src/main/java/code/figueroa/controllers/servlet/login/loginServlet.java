@@ -1,13 +1,11 @@
 package code.figueroa.controllers.servlet.login;
 
 import java.io.IOException;
-import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
 
 import code.figueroa.dto.request.SessionDTO;
 import code.figueroa.models.usuario.Usuario;
-import code.figueroa.services.login.LoginServices;
 import code.figueroa.services.login.LoginServicesImpl;
 import code.figueroa.services.user.UserServices;
 import code.figueroa.services.user.UserServicesImpl;
