@@ -3,6 +3,8 @@ package code.figueroa.models.usuario;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
+import code.figueroa.validation.stringutils.EncriptPassword;
+
 public class Usuario extends Persona {
 	private Integer id;
 	private String nickName;
@@ -102,7 +104,8 @@ public class Usuario extends Persona {
 	}
 
 	public boolean acceso(String correo, String password) {
-		return this.getCorreo().equals(correo) && this.getPassword().equals(password);
+		boolean passwordEquals = EncriptPassword.matches(password,this.getPassword());;
+		return this.getCorreo().equals(correo) &&  passwordEquals;
 	}
 
 	@Override
