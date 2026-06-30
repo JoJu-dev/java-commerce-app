@@ -1,6 +1,8 @@
 package code.figueroa.validate;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.DisplayName;
@@ -8,6 +10,7 @@ import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 
 import code.figueroa.validation.PassValidate;
+import code.figueroa.validation.stringutils.EncriptPassword;
 
 public class PasswordValidateTest {
 	
@@ -64,6 +67,71 @@ public class PasswordValidateTest {
 		
 	}
 	
+	@Nested
+	@DisplayName("TestClass para evaluar el comportamiento de encriptación de password")
+	class PasswordEncrypt{
+	
+		@Test
+		@DisplayName("Test verificando encriptación a password ")
+		void passwordEncrypt() {
+			String password = "Jaim3123456";
+			String hash = EncriptPassword.BcryptPassword(password);
+		
+			assertNotNull(hash, "Debería de encontrar un valor en el hash");
+			var x = EncriptPassword.matches("Jaim3123456", hash);
+			System.out.println("test : " + EncriptPassword.matches("Jaim3123456", hash) + " x "+ x);
+			assertTrue(EncriptPassword.matches("Jaim3123456", hash));
+		}
+		
+		@Test
+		@DisplayName("Test verificando comportamiento de igualdad entre password de entrada y password en la BD ")
+		void passwordEncryptMatches() {
+			String passwordInput = "admin123";
+			String passwordBD = "admin123";
+			String hash = EncriptPassword.BcryptPassword(passwordInput);
+			
+			
+			assertTrue(EncriptPassword.matches(passwordBD, hash), "Debería de encontrar un valor en el hash");
+			
+		}
+		
+	
+		@Test
+		@DisplayName("Test verificando comportamiento de coincidencia entre password de entrada y password en la BD diferentes ")
+		void passwordEncryptMatchesFalse() {
+			String passwordInput = "admin123";
+			String passwordBD = "admin111";
+			String hash = EncriptPassword.BcryptPassword(passwordInput);
+			
+			
+			assertFalse(EncriptPassword.matches(passwordBD, hash), "Debería de dar como resultado false, no coinciden los hash");
+			
+		}
+		
+		@Test
+		@DisplayName("Test verificando comportamiento de coincidencia entre password sin encriptar y password encryptado ")
+		void passwordNoEncrypt() {
+			String passwordInput = "admin123";
+			String passwordBD = "admin111";
+			String hash = EncriptPassword.BcryptPassword(passwordInput);
+			
+			
+			assertFalse(EncriptPassword.matches(passwordBD, hash), "Debería de dar como resultado false, no coinciden los hash");
+			
+		}
+		
+		@Test
+		@DisplayName("Test verificando comportamiento de encriptación del mispo password dos veces ")
+		void twoPasswordEncrypt() {
+			String passwordInput = "admin123";
+			String hash1 = EncriptPassword.BcryptPassword(passwordInput);
+			String hash2 = EncriptPassword.BcryptPassword(passwordInput);
+			
+			
+			assertNotEquals(hash1,hash2);
+			
+		}
+	}
 	
 
 }
