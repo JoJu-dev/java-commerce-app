@@ -144,7 +144,7 @@ Encargada de:
 
 Actualmente el sistema ya cuenta con el módulo Carrito en el aplicativo web:
 
--Agregar productos al carrito.
+- Agregar productos al carrito.
 - Consultar productos almacenados.
 - Eliminar elementos del carrito.
 - Calcular subtotales y total general.
@@ -188,7 +188,7 @@ Actualmente el sistema ya cuenta con el módulo Carrito en el aplicativo web:
 - Persistencia en SQL Server
 - Validaciones de formularios
   
-🔵 Fase 4 — Módulo Productos
+## 🔵 Fase 4 — Módulo Productos
 - Registro de Productos
 - Listado de Productos
 - Edición de Productos
