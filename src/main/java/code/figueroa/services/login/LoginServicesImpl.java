@@ -48,7 +48,7 @@ public class LoginServicesImpl implements LoginServices {
 	}
 
 	@Override
-	public void outSession(HttpServletRequest req, String idSession) {
+	public void outSession(HttpServletRequest req) {
 
 		HttpSession session = req.getSession();
 		if (session != null) {

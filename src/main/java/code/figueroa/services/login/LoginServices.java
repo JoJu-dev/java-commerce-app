@@ -9,6 +9,6 @@ public interface LoginServices {
 
 	SessionDTO getSessionUserName(HttpServletRequest req, String idSession);
 
-	void outSession(HttpServletRequest req, String idSession);
+	void outSession(HttpServletRequest req);
 
 }
