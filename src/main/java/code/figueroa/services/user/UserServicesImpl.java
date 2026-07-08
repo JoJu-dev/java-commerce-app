@@ -2,6 +2,7 @@ package code.figueroa.services.user;
 
 import code.figueroa.validation.EmailValidate;
 import code.figueroa.validation.PassValidate;
+import code.figueroa.validation.stringutils.EncriptPassword;
 import code.figueroa.validation.stringutils.StringUtils;
 
 import java.sql.Connection;
@@ -18,7 +19,6 @@ import code.figueroa.dto.request.UsuarioDTO;
 import code.figueroa.models.usuario.Rol;
 import code.figueroa.models.usuario.Usuario;
 import code.figueroa.repository.user.UserRepositoryImpl;
-import code.figueroa.services.rol.RolServices;
 import code.figueroa.services.rol.RolServicesImpl;
 
 public class UserServicesImpl implements UserServices {
@@ -75,9 +75,11 @@ public class UserServicesImpl implements UserServices {
 		LocalDate fechaNacimiento = LocalDate.parse(dto.getPersona().getFechaNacimiento());
 		Rol rolObj = new Rol();
 		rolObj.updateIdRol(dto.getRol());
-
+		
+		String encryptPassword = EncriptPassword.BcryptPassword(dto.getPassword());
+		
 		Usuario usuario = new Usuario(dto.getPersona().getNombre(), dto.getPersona().getApellido(), fechaNacimiento,
-				dto.getNickname(), dto.getCorreo(), dto.getPassword(), rolObj);
+				dto.getNickname(), dto.getCorreo(), encryptPassword, rolObj);
 
 		usuario.updateNombre(StringUtils.letraInicialMayuscula(usuario.getNombre()).trim());
 		usuario.updateApellido(StringUtils.letraInicialMayuscula(usuario.getApellido()).trim());
@@ -119,7 +121,8 @@ public class UserServicesImpl implements UserServices {
 		user.updatefechaNacimeitno(fechaNacimiento);
 		user.updateNickName(dto.getNickname());
 		user.updateCorreo(dto.getCorreo());
-		user.updatePassword(dto.getPassword());
+		String encryptPassword = EncriptPassword.BcryptPassword(dto.getPassword());
+		user.updatePassword(encryptPassword);
 		Rol rolObj = new Rol();
 		rolObj.updateIdRol(dto.getRol());
 		user.updateRol(rolObj);

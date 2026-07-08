@@ -11,10 +11,9 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
-import code.figueroa.database.DBConnection;
 import code.figueroa.models.usuario.Rol;
 import code.figueroa.models.usuario.Usuario;
-import code.figueroa.repository.AbstractRepository;
+
 
 public class UserRepositoryImpl implements UsuarioRepository {
 
@@ -39,7 +38,7 @@ public class UserRepositoryImpl implements UsuarioRepository {
 	private static String softDelete = "UPDATE usuario SET activo = 0  WHERE id_user = ?";
 	
 
-	private static Connection connection;
+	private Connection connection;
 
 	public UserRepositoryImpl(Connection conn) {
 		this.connection = conn;

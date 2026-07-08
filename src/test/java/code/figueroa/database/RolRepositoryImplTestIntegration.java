@@ -15,7 +15,6 @@ import org.junit.jupiter.api.Test;
 import code.figueroa.models.usuario.Rol;
 import code.figueroa.repository.rol.RolRepository;
 import code.figueroa.repository.rol.RolRepositoryImpl;
-import jakarta.validation.constraints.AssertTrue;
 
 public class RolRepositoryImplTestIntegration {
 	
