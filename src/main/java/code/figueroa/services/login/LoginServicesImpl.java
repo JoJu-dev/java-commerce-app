@@ -52,7 +52,8 @@ public class LoginServicesImpl implements LoginServices {
 
 		HttpSession session = req.getSession();
 		if (session != null) {
-			session.removeAttribute(idSession);
+			//session.removeAttribute(idSession);
+			session.invalidate();
 		}
 
 	}
