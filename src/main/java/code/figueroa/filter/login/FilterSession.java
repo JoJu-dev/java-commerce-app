@@ -3,7 +3,6 @@ package code.figueroa.filter.login;
 import java.io.IOException;
 
 import code.figueroa.dto.request.SessionDTO;
-import code.figueroa.models.usuario.Usuario;
 import code.figueroa.services.login.LoginServices;
 import code.figueroa.services.login.LoginServicesImpl;
 import jakarta.servlet.Filter;

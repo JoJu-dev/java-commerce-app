@@ -19,7 +19,6 @@ import code.figueroa.dto.request.UsuarioDTO;
 import code.figueroa.models.usuario.Rol;
 import code.figueroa.models.usuario.Usuario;
 import code.figueroa.repository.user.UserRepositoryImpl;
-import code.figueroa.services.rol.RolServices;
 import code.figueroa.services.rol.RolServicesImpl;
 
 public class UserServicesImpl implements UserServices {

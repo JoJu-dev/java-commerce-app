@@ -5,7 +5,6 @@ import java.util.Map;
 import java.util.Optional;
 
 import code.figueroa.dto.request.UsuarioDTO;
-import code.figueroa.models.usuario.Rol;
 import code.figueroa.models.usuario.Usuario;
 
 public interface UserServices {

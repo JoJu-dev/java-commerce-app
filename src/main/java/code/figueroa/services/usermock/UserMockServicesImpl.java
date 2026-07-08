@@ -7,7 +7,6 @@ import java.util.List;
 import java.util.Optional;
 import code.figueroa.models.usuario.Rol;
 import code.figueroa.models.usuario.Usuario;
-import code.figueroa.repository.user.UserRepositoryImpl;
 
 public class UserMockServicesImpl implements UserMockServices {
 

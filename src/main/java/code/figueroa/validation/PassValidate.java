@@ -1,7 +1,6 @@
 package code.figueroa.validation;
 
 import java.util.List;
-import java.util.ArrayList;
 import java.util.Arrays;
 
 public class PassValidate {
