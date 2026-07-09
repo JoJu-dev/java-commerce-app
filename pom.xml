@@ -83,6 +83,15 @@
 			<scope>compile</scope>
 		</dependency>
 		
+		<!--Agregando dependencia para jstl-->
+		<!-- Source: https://mvnrepository.com/artifact/jakarta.servlet.jsp.jstl/jakarta.servlet.jsp.jstl-api -->
+		<dependency>
+			<groupId>jakarta.servlet.jsp.jstl</groupId>
+			<artifactId>jakarta.servlet.jsp.jstl-api</artifactId>
+			<version>3.0.1</version>
+			<scope>compile</scope>
+		</dependency>
+		
 	</dependencies>
 
 	<!-- Paso Dos: Agrgamos plugins -->
