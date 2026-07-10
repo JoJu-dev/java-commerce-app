@@ -1,12 +1,6 @@
-<%@page import="code.figueroa.models.producto.Producto"%>
 <%@ page contentType="text/html" pageEncoding="UTF-8"%>
-<%@page import="java.util.List"%>
-<%@page import="code.figueroa.services.product.*"%>
-<%
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
 
-ProductServices prodServ = new ProductServicesImpl();
-List<Producto> prod = prodServ.listar();
-%>
 <%@ include file="../../layout/navbar.jsp"%>
 <%@ include file="modal/modal-stock.jsp" %>
 
@@ -56,37 +50,37 @@ List<Producto> prod = prodServ.listar();
 									</tr>
 								</thead>
 								<tbody>
-									<% for (Producto p : prod) { %>
-								 
+									
+								 <c:forEach var="p" items="${listaProductos}"  >
 									<tr>
-									    <td><%= p.getSku() %></td>
-										<td><%= p.getNombre()%></td>
-										<td><%= p.getDescripcion() %></td>
-										<td><span class="badge bg-secondary"> <%= p.getPrecio()%></span></td>
-										<td><%= p.getStock() %></td>
-										<td><%= p.getCategoria().getNombre() %></td>
-										<td><%= p.getActivo() %></td>
+									    <td>${p.getSku()}</td>
+									     <td>${p.getNombre()}</td>
+									    <td>${p.getDescripcion()}</td>
+										<td><span class="badge bg-secondary">${p.getPrecio()}</span></td>
+										<td>${p.getStock()}</td>
+										<td>${p.getCategoria().getNombre()}</td>
+										<td>${p.getActivo()}</td>
 										<td class="text-center">
 											<div class="d-flex justify-content-center gap-2">
 												<form action="<%=request.getContextPath()%>/Producto/Actualizar" method="GET" class="m-0">
 													<input type="hidden" name="id"
-														value="<%= p.getId() %>">
+														value="${p.getId()}">
 													<button type="submit" class="btn btn-primary btn-sm"
 														name="accion" value="editar">Editar</button>
 												</form>
 												<form action="<%=request.getContextPath() %>/Producto/Eliminar" method="POST" class="m-0">
 													<input type="hidden" name="id"
-														value="<%=p.getId()%>">
+														value="${p.getId()}">
 													<button type="submit" class="btn btn-danger btn-sm"
 														name="accion" value="eliminar">Eliminar</button>
 												</form>
 												
-												 <button type="button" class="btn btn-success btn-sm btn-stock" data-sku=<%= p.getSku() %> data-bs-toggle="modal"  
+												 <button type="button" class="btn btn-success btn-sm btn-stock" data-sku="${p.getSku()}" data-bs-toggle="modal"  
 												 data-bs-target="#modalStock">+Stock</button>
 											</div>
 										</td>
 									</tr>
-									<% } %>
+									</c:forEach>
 								</tbody>
 							</table>
 						</div>

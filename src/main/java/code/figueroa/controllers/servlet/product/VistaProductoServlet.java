@@ -9,6 +9,11 @@ import jakarta.servlet.http.HttpServletResponse;
 
 
 import java.io.IOException;
+import java.util.List;
+
+import code.figueroa.models.producto.Producto;
+import code.figueroa.services.product.ProductServices;
+import code.figueroa.services.product.ProductServicesImpl;
 /**
  * Servlet implementation class VistaProductoServlet
  */
@@ -22,10 +27,14 @@ public class VistaProductoServlet extends HttpServlet {
     }
 
 	
-	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		
-		getServletContext().getRequestDispatcher("/WEB-INF/views/productos/DatosProducto.jsp").forward(request, response);
-		
+	protected void doGet(HttpServletRequest request, HttpServletResponse response)
+			throws ServletException, IOException {
+
+		ProductServices prodServ = new ProductServicesImpl();
+		request.setAttribute("listaProductos", prodServ.listar());
+		getServletContext().getRequestDispatcher("/WEB-INF/views/productos/DatosProducto.jsp").forward(request,
+				response);
+
 	}
 
 
