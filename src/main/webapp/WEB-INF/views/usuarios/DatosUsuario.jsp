@@ -1,11 +1,6 @@
-<%@page import="code.figueroa.models.usuario.Usuario"%>
 <%@ page contentType="text/html" pageEncoding="UTF-8"%>
-<%@page import="java.util.List"%>
-<%@page import="code.figueroa.services.user.*"%>
-<%
-UserServices usuarioList = new UserServicesImpl();
-List<Usuario> listaUsuario = usuarioList.listar();
-%>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+
 <%@ include file="../../layout/navbar.jsp"%>
 <!DOCTYPE html>
 <html lang="es">
@@ -20,7 +15,7 @@ List<Usuario> listaUsuario = usuarioList.listar();
 <body>
 	<div class="container mt-5">
 		<h2 class="mb-4">Panel Administrativo de Usuarios</h2>
-		<a href="<%=request.getContextPath()%>/Usuario/Registro" name="accion" value="registrar"
+		<a href="${pageContext.request.contextPath}/Usuario/Registro" name="accion" value="registrar"
 			class="btn btn-success mb-3">Crear Nuevo</a>
 
 
@@ -51,25 +46,24 @@ List<Usuario> listaUsuario = usuarioList.listar();
 									</tr>
 								</thead>
 								<tbody>
-									<% for (Usuario u : listaUsuario) { %>
-								 
+									<c:forEach var="u" items="${listaUsuarios}" >
 									<tr>
-									    <td><%= u.getNickName() %></td>
-										<td><%= u.getNombre() + " " + u.getApellido() %></td>
-										<td><%= u.getCorreo() %></td>
-										<td><span class="badge bg-secondary"> <%= u.getRol().Nombre() %></span></td>
-										<td><%= u.getHoraRegistroUsiario() %></td>
+									    <td>${u.getNickName()}</td>
+										<td>${u.getNombre()} ${u.getApellido()}</td>
+										<td>${u.getCorreo()}</td>
+										<td><span class="badge bg-secondary">${u.getRol().Nombre()}</span></td>
+										<td>${u.getHoraRegistroUsiario()}</td>
 										<td class="text-center">
 											<div class="d-flex justify-content-center gap-2">
-												<form action="<%=request.getContextPath() %>/Usuario/Actualizar" method="GET" class="m-0">
+												<form action="${pageContext.request.contextPath}/Usuario/Actualizar" method="GET" class="m-0">
 													<input type="hidden" name="id"
-														value="<%= u.getId() %>">
+														value="${u.getId()}">
 													<button type="submit" class="btn btn-primary btn-sm"
 														name="accion" value="editar">Editar</button>
 												</form>
-												<form action="<%=request.getContextPath() %>/Usuario/Delete" method="POST" class="m-0">
+												<form action="${pageContext.request.contextPath}/Usuario/Delete" method="POST" class="m-0">
 													<input type="hidden" name="id"
-														value="<%=u.getId()%>">
+														value="${u.getId()}">
 													<button type="submit" class="btn btn-danger btn-sm"
 														name="accion" value="eliminar">Eliminar</button>
 												</form>
@@ -77,7 +71,7 @@ List<Usuario> listaUsuario = usuarioList.listar();
 											</div>
 										</td>
 									</tr>
-									<%  } %>
+									</c:forEach>
 								</tbody>
 							</table>
 						</div>

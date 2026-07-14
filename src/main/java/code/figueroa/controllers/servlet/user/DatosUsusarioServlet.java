@@ -2,6 +2,8 @@ package code.figueroa.controllers.servlet.user;
 
 import java.io.IOException;
 
+import code.figueroa.services.user.UserServices;
+import code.figueroa.services.user.UserServicesImpl;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -20,14 +22,15 @@ public class DatosUsusarioServlet extends HttpServlet {
 
 
 	@Override
-	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+	protected void doGet(HttpServletRequest request, HttpServletResponse response)
+			throws ServletException, IOException {
 
+		UserServices usuarioList = new UserServicesImpl();
+		request.setAttribute("listaUsuarios",  usuarioList.listar());
 
+		getServletContext().getRequestDispatcher("/WEB-INF/views/usuarios/DatosUsuario.jsp").forward(request, response);
 
-			getServletContext().getRequestDispatcher("/WEB-INF/views/usuarios/DatosUsuario.jsp").forward(request, response);
-
-		}
-
+	}
 
 
 
