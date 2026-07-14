@@ -11,6 +11,8 @@ import java.util.Map;
 
 import code.figueroa.dto.request.ProductoDTO;
 import code.figueroa.models.producto.Categoria;
+import code.figueroa.services.category.CategoryServices;
+import code.figueroa.services.category.CategoryServicesImpl;
 import code.figueroa.services.product.ProductServices;
 import code.figueroa.services.product.ProductServicesImpl;
 
@@ -28,9 +30,11 @@ public class RegistroProductoServlet extends HttpServlet {
     }
 
 
-	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		
-		getServletContext().getRequestDispatcher("/WEB-INF/views/productos/RegistroProducto.jsp").forward(request, response);
+	protected void doGet(HttpServletRequest request, HttpServletResponse response)
+			throws ServletException, IOException {
+		CategoryServices impl = new CategoryServicesImpl();
+		request.setAttribute("listCate", impl.findAll());
+		getServletContext().getRequestDispatcher("/WEB-INF/views/productos/RegistroProducto.jsp").forward(request,response);
 	}
 
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
