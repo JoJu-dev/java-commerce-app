@@ -4,7 +4,7 @@
 
         <div class="modal-content">
 
-            <form action="<%=request.getContextPath()%>/Producto/Actualizar/Stock" method="post">
+            <form action="${pageContext.request.contextPath}/Producto/Actualizar/Stock" method="post">
 
                 <div class="modal-header">
                     <h5 class="modal-title">
@@ -76,5 +76,5 @@
         </div>
 
     </div>
- <script src="<%= request.getContextPath()%>/assets/js/producto/agregar-stockModal.js"></script> 
+ <script src="${pageContext.request.contextPath}/assets/js/producto/agregar-stockModal.js"></script> 
 </div>
