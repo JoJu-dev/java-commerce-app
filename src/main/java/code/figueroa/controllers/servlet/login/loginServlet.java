@@ -51,7 +51,7 @@ public class loginServlet extends HttpServlet {
 				response.sendRedirect(request.getContextPath() + "/DashboardServlet");// Se realiza una nueva petición.
 				}
 				else {
-					response.sendRedirect(request.getContextPath() + "/listaProductos.jsp");
+					response.sendRedirect(request.getContextPath() + "/Vista/Catalogo_Producto");
 				}
 			}
 		} else {
