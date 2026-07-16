@@ -36,7 +36,7 @@ public class verCarritoServlet extends HttpServlet {
 				getServletContext().getRequestDispatcher("/WEB-INF/views/carrito/Carrito.jsp").forward(request,response);
 			} else {
 				{
-				    sessionCar.removeAttribute("carrito");
+				    sessionCar.removeAttribute("carro");
 				    response.sendRedirect(request.getContextPath() + "/Vista/Catalogo_Producto");
 				}
 			}

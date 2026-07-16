@@ -1,16 +1,6 @@
-
-<%@page import="java.math.BigDecimal"%>
-<%@page import="code.figueroa.models.carrito.ItemCarrito"%>
-<%@page import="code.figueroa.services.shoppingcart.ShoppingCartServicesImpl"%>
-<%@page import="code.figueroa.services.shoppingcart.ShoppingCartServices"%>
-<%@page import="code.figueroa.models.carrito.Carrito"%>
-<%@page import="code.figueroa.models.producto.Producto"%>
 <%@ page contentType="text/html" pageEncoding="UTF-8"%>
-<%@page import="java.util.List"%>
-<%@page import="code.figueroa.services.product.*"%>
-<%
-Carrito car = (Carrito) session.getAttribute("carro");
-ShoppingCartServices cartImpl = new ShoppingCartServicesImpl(car);%>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -41,14 +31,11 @@ ShoppingCartServices cartImpl = new ShoppingCartServicesImpl(car);%>
 
 				<div class="card-body">
 					
-					<% if (car != null) { %>
-					<% Integer total; %>
-
-					<% for (ItemCarrito  item: car.getCarrito()) { 
-						
-						total = 0;
-					%>
-
+				
+				<c:if test="${sessionScope.carro != null}" >
+				
+					<c:forEach var="item" items="${sessionScope.carro.getCarrito()}">
+					
 					<div class="row align-items-center border-bottom py-3">
 
 						<!-- Imagen -->
@@ -60,34 +47,34 @@ ShoppingCartServices cartImpl = new ShoppingCartServicesImpl(car);%>
 
 						<!-- Info -->
 						<div class="col-md-4">
-							<h5 class="mb-1"><%= item.getProducto().getNombre() %></h5>
+							<h5 class="mb-1">${item.getProducto().getNombre()}</h5>
 
 							<p class="text-muted mb-1">
-								SKU: <%= item.getProducto().getSku() %>
+								SKU: ${item.getProducto().getSku()}
 							</p>
 
 							<span class="badge bg-secondary">
-								<%= item.getProducto().getCategoria().getNombre() %>
+								${item.getProducto().getCategoria().getNombre()}
 							</span>
 						</div>
 
 						<!-- Precio -->
 						<div class="col-md-2 text-center">
 							<span class="fw-bold text-success">
-								Q <%= item.getProducto().getPrecio() %>
+								Q ${item.getProducto().getPrecio()}
 							</span>
 						</div>
 
 						<!-- Cantidad -->
 						<div class="col-md-2 text-center">
 
-							<form action="<%=request.getContextPath()%>/Carrito/ActualizarCantidad"
+							<form action="${request.getContextPath()}/Carrito/ActualizarCantidad"
 								method="POST">
 
 								<input type="hidden" name="id"
-									value="<%= item.getProducto().getId() %>">
+									value="${item.getProducto().getId()}">
 
-								<label class="form-control"><%= item.getCantidadProducto() %></label>
+								<label class="form-control">${item.getCantidadProducto()}</label>
 
 							</form>
 
@@ -96,7 +83,7 @@ ShoppingCartServices cartImpl = new ShoppingCartServicesImpl(car);%>
 						<!-- Subtotal -->
 						<div class="col-md-1 text-center">
 							<span class="fw-bold">
-								Q <%=item.importePorProducto() %>
+								Q ${item.importePorProducto()}
 							</span>
 						</div>
 
@@ -109,9 +96,9 @@ ShoppingCartServices cartImpl = new ShoppingCartServicesImpl(car);%>
 
 								<input type="hidden"
 									name="id"
-									value="<%= item.getProducto().getId() %>">
+									value="${item.getProducto().getId()}">
 
-								<% if(car != null){ %>
+								<c:if test="${sessionScope.carro != null}">
 								<button
 									type="submit"
 									class="btn btn-danger btn-sm">
@@ -119,7 +106,7 @@ ShoppingCartServices cartImpl = new ShoppingCartServicesImpl(car);%>
 									X
 
 								</button>
-								<%} %>
+								</c:if>
 
 							</form>
 
@@ -127,14 +114,14 @@ ShoppingCartServices cartImpl = new ShoppingCartServicesImpl(car);%>
 
 					</div>
 
-					<% } %>
-
+					</c:forEach>
+					</c:if>
 				</div>
 
 			</div>
 
 		</div>
-  <%} %>
+		        
 		<!-- RESUMEN -->
 		<div class="col-lg-4">
 
@@ -146,12 +133,12 @@ ShoppingCartServices cartImpl = new ShoppingCartServicesImpl(car);%>
 
 				<div class="d-flex justify-content-between mb-3">
 					<span>Subtotal</span>
-					<span>Q <%=(car!=null)? car.importeTotal(): 0 %></span>
+					<span>Q ${ sessionScope.carro.importeTotal()}</span>
 				</div>
 
 				<div class="d-flex justify-content-between mb-3">
 					<span>Envío</span>
-					<span>Q  <%=(car!=null)? car.importeTotal(): 0 %></span>
+					<span>Q  0</span>
 				</div>
 
 				<hr>
@@ -159,16 +146,16 @@ ShoppingCartServices cartImpl = new ShoppingCartServicesImpl(car);%>
 				<div class="d-flex justify-content-between mb-4">
 					<h5>Total</h5>
 					<h5 class="text-success">
-						Q <%=(car!=null) ? car.importeTotal().add(new BigDecimal(25)) : 0 %>
+						Q ${ sessionScope.carro.importeTotal()}
 					</h5>
 				</div>
 
-			<% if (car != null) {%>
+			<c:if test="${(car!=null)}">
 			
 				<button class="btn btn-success w-100 btn-lg">
 					Finalizar Compra
 				</button>
-			<%} %>
+			</c:if>
 
 			</div>
 
@@ -177,7 +164,7 @@ ShoppingCartServices cartImpl = new ShoppingCartServicesImpl(car);%>
 	</div>
 
 </div>
-<script src="<%= request.getContextPath()%>/assets/js/carrito/carrito.js"></script> 
+<script src="${request.getContextPath()}/assets/js/carrito/carrito.js"></script> 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
