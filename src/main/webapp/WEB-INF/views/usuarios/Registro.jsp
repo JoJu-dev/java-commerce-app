@@ -33,7 +33,7 @@
 
           <form method="POST" id="formRegistro" name="accion" action="Registro" novalidate>
  		       	<c:if test="${erroresR != null && erroresR.containsKey('generales')}">
-                  out.println("<small id='alertError' class='alert alert-danger py-1 px-2 mt-1 mb-0'>"+${erroresR.get('generales')}+"</small>");
+                  <small id='alertError' class='alert alert-danger py-1 px-2 mt-1 mb-0'>${erroresR.get('generales')}</small>
               	</c:if>
               
             <!-- Nombre -->
@@ -42,7 +42,7 @@
               <input type="text" class="form-control" id="name" name="name" value="${param.name}" required>
               <div class="invalid-feedback">Ingresa tu nombre.</div>
                <c:if test="${erroresR != null && erroresR.containsKey('name')}">
-                  out.println("<small id='alertError' class='alert alert-danger py-1 px-2 mt-1 mb-0'>"+${erroresR.get('name')}+"</small>");
+                  <small id='alertError' class='alert alert-danger py-1 px-2 mt-1 mb-0'>${erroresR.get('name')}</small>
               </c:if>
             </div>
 
@@ -52,7 +52,7 @@
               <input type="text" class="form-control" id="lastName" name="lastName" value="${param.lastName}" required>
               <div class="invalid-feedback">Ingresa tu apellido.</div>
              <c:if test="${erroresR != null && erroresR.containsKey('lastName')}">
-            	 out.println("<small id='alertError' class='alert alert-danger py-1 px-2 mt-1 mb-0'>"+${erroresR.get("lastName")}+"</small>");
+            	 <small id='alertError' class='alert alert-danger py-1 px-2 mt-1 mb-0'>${erroresR.get("lastName")}</small>
 			 </c:if>           
             </div>
 
@@ -62,7 +62,7 @@
               <input type="date" class="form-control" id="dateOfBirth" name="dateOfBirth" value="${dateOfBirth}" required>
               <div class="invalid-feedback">Selecciona tu fecha de nacimiento.</div>
               <c:if test="${erroresR != null && erroresR.containsKey('dateOfBirth')}">
-            	  out.println("<small id='alertError' class='alert alert-danger py-1 px-2 mt-1 mb-0'>"+${erroresR.get('dateOfBirth')}+"</small>");
+            	 <small id='alertError' class='alert alert-danger py-1 px-2 mt-1 mb-0'>${erroresR.get('dateOfBirth')}</small>
               </c:if>
             </div>
 
@@ -72,7 +72,7 @@
               <input type="text" class="form-control" id="nickName" name="nickName" value="${param.nickName}" required>
               <div class="invalid-feedback">Ingresa un nickname.</div>
              <c:if test="${erroresR != null && erroresR.containsKey('nickName')}">
-            	 out.println("<small class='alert alert-danger py-1 px-2 mt-2 mb-0'>"+${erroresR.get('nickName')}+"</small>");
+            	<small class='alert alert-danger py-1 px-2 mt-2 mb-0'>${erroresR.get('nickName')}</small>
              </c:if>
             </div>
 
@@ -82,7 +82,7 @@
               <input type="email" class="form-control" id="email" name="email" value="${param.email}" required autocomplete="new-email">
               <div class="invalid-feedback">Ingresa un correo válido.</div>
               <c:if test="${erroresR != null && erroresR.containsKey('email')}">
-            	  out.println("<small class='alert alert-danger py-1 px-2 mt-2 mb-0'>"+${erroresR.get('email')}+"</small>");
+            	  <small class='alert alert-danger py-1 px-2 mt-2 mb-0'>${erroresR.get('email')}</small>
               </c:if>
             </div>
 
@@ -94,7 +94,7 @@
                 La contraseña debe tener al menos 6 caracteres.
               </div>
                <c:if test="${erroresR != null && erroresR.containsKey('password')}">
-                	out.println("<small class = 'alert alert-danger py-1 px-2 mt-2 mb-0'>"+${erroresR.get('password')}+"</small>");
+                	<small class = 'alert alert-danger py-1 px-2 mt-2 mb-0'>${erroresR.get('password')}</small>
                </c:if>
             </div>
 
@@ -106,7 +106,7 @@
                 Las contraseñas no coinciden.
               </div>
               <c:if test="${erroresR != null && erroresR.containsKey('confirmPassword')}">
-            	  out.println("<small class='alert alert-danger py-1 px-2 mt-2 mb-0'>"+${erroresR.get('confirmPassword')}+"</small>");
+            	 <small class='alert alert-danger py-1 px-2 mt-2 mb-0'>${erroresR.get('confirmPassword')}</small>
               </c:if>
             </div>
 
@@ -121,7 +121,7 @@
               </select>
               <div class="invalid-feedback">Selecciona un rol.</div>
               <c:if test="${erroresR != null && erroresR.containsKey('rol')}">
-            	  out.println("<small class='alert alert-danger py-1 px-2 mt-2 mb-0'>"+${erroresR.get('rol')}+"</small>");
+            	  <small class='alert alert-danger py-1 px-2 mt-2 mb-0'>${erroresR.get('rol')}</small>
               </c:if>
             </div>
 

@@ -1,5 +1,6 @@
 <%@page contentType="text/html"  pageEncoding="UTF-8"%>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
+
 <html lang="es">
 <head>
 <meta charset="UTF-8">
@@ -28,7 +29,7 @@
 
         <div class="card-body p-4">
 
-          <form method="POST" id="ProductoRegistro" name="accion" action="${pageContent.request.contentPath}/Producto/Registro" novalidate>
+          <form method="POST" id="ProductoRegistro" name="accion" action="${pageContext.request.contextPath}/Producto/Registro" novalidate>
             <!-- sku -->
             <div class="mb-3">
               <label for="sku" class="form-label">SKU</label>
@@ -36,7 +37,7 @@
               <div class="invalid-feedback">Ingresa SKU.</div>
               
               <c:if test="${erroresR != null && erroresR.containsKey('SKU')}">
-                  out.println("<small id='alertError' class='alert alert-danger py-1 px-2 mt-1 mb-0'>"+${erroresR.get('SKU')}+"</small>");
+                  <small id='alertError' class='alert alert-danger py-1 px-2 mt-1 mb-0'>${erroresR.get('SKU')}</small>
               </c:if>
             </div>
 
@@ -46,7 +47,7 @@
               <input type="text" class="form-control" id="name" name="name" value="${param.name}" required>
               <div class="invalid-feedback">Ingresa nombre de producto.</div>
               <c:if test="${erroresR != null && erroresR.containsKey('name')}">
-            	  out.println("<small id='alertError' class='alert alert-danger py-1 px-2 mt-1 mb-0'>"+${erroresR.get('name')}+"</small>");
+            	  <small id='alertError' class='alert alert-danger py-1 px-2 mt-1 mb-0'>${erroresR.get('name')}</small>
              </c:if>	
             </div>
 
@@ -55,8 +56,8 @@
               <label for="descripcion" class="form-label">Descripción del producto</label>
               <input type="text" class="form-control" id="descripciom" name="descripcion" value="${param.descripcion}" required>
               <div class="invalid-feedback">Ingrese descripción del producto</div>
-              <c:if test="${erroresR != null && erroresR.containsKey('descripcion')"}>
-            	  out.println("<small id='alertError' class='alert alert-danger py-1 px-2 mt-1 mb-0'>"+${erroresR.get('descripcion')}+"</small>");
+              <c:if test="${erroresR != null && erroresR.containsKey('descripcion')}">
+            	  <small id='alertError' class='alert alert-danger py-1 px-2 mt-1 mb-0'>${erroresR.get('descripcion')}</small>
               </c:if>
               </div>
 
@@ -66,7 +67,7 @@
               <input type="number" class="form-control" id="precio" name="precio" value="${param.precio}" required>
               <div class="invalid-feedback">Ingresa Precio por producto</div>
              <c:if test="${erroresR != null && erroresR.containsKey('precio')}">
-            	 out.println("<small class='alert alert-danger py-1 px-2 mt-2 mb-0'>"+${erroresR.get('precio')}+"</small>");
+            	<small class='alert alert-danger py-1 px-2 mt-2 mb-0'>${erroresR.get('precio')}</small>
              </c:if>
             </div>
 
@@ -76,7 +77,7 @@
               <input type="number" class="form-control" id="stock" name="stock" value="${param.stock}" min="1" max="500" required>
               <div class="invalid-feedback">Ingresa una cantidad de existencia.</div>
               <c:if test="${erroresR != null && erroresR.containsKey('stock')}">
-            	  out.println("<small class='alert alert-danger py-1 px-2 mt-2 mb-0'>"+${erroresR.get('stock')}+"</small>");
+            	<small class='alert alert-danger py-1 px-2 mt-2 mb-0'>${erroresR.get('stock')}</small>
               </c:if>
             </div>
 
@@ -90,7 +91,7 @@
               </select>
               <div class="invalid-feedback">Selecciona categoría.</div>
               <c:if test="${erroresR != null && erroresR.containsKey('categoria')}">
-            	  out.println("<small class='alert alert-danger py-1 px-2 mt-2 mb-0'>"+${erroresR.get('categoria')}+"</small>");
+            	  <small class='alert alert-danger py-1 px-2 mt-2 mb-0'>${erroresR.get('categoria')}+</small>
               </c:if>
             </div>
             
@@ -110,7 +111,7 @@
   </div>
 
 </div>
- <script src="${pageContent.request.contentPath}/assets/js/producto/validacionBootstrapFormRegistro.js"></script> 
+ <script src="${pageContext.request.contextPath}/assets/js/producto/validacionBootstrapFormRegistro.js"></script> 
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>

@@ -46,7 +46,7 @@
 									value="${Usuario.getNombre()}" required>
 								<div class="invalid-feedback">No puede esta vacio</div>
 								<c:if test="${ ErroresUp != null && ErroresUp.containsKey('name')}">
-										out.println("<small id='alertError' class='alert alert-danger py-1 px-2 mt-1 mb-0'>"+${ErroresUp.get('name')}+"</small>");
+									<small id='alertError' class='alert alert-danger py-1 px-2 mt-1 mb-0'>${ErroresUp.get('name')}</small>
               					</c:if>
 							</div>
 
@@ -58,7 +58,7 @@
 								<div class="invalid-feedback"></div>
 								 
 								<c:if test ="${ErroresUp != null && ErroresUp.containsKey('lastName')}">
-									out.println("<small id='alertError' class='alert alert-danger py-1 px-2 mt-1 mb-0'>"+${ErroresUp.get('lastName')}+"</small>");
+									<small id='alertError' class='alert alert-danger py-1 px-2 mt-1 mb-0'>${ErroresUp.get('lastName')}</small>");
 								 </c:if>
 							</div>
 
@@ -70,8 +70,7 @@
 									value="${Usuario.getFechaNacimiento()}" required>
 								<div class="invalid-feedback">Selecciona tu fecha denacimiento.</div>
 								<c:if test="${ErroresUp != null && ErroresUp.containsKey('dateOfBirth')}">
-									out.println("<small id='alertError' class='alert alert-danger py-1 px-2 mt-1 mb-0'>"+${ErroresUp.get('dateOfBirth')}+"</small>");
-								
+									<small id='alertError' class='alert alert-danger py-1 px-2 mt-1 mb-0'>${ErroresUp.get('dateOfBirth')}</small>
 								</c:if>
 							</div>
 
@@ -82,7 +81,7 @@
 									value="${Usuario.getNickName()}" required>
 								<div class="invalid-feedback">Ingresa un nickname.</div>
 								<c:if test="${ ErroresUp != null && ErroresUp.containsKey('nickName')}">
-									out.println("<small id ='alertError' class='alert alert-danger py-1 px-2 mt-1 mb-0'>"+${ErroresUp.get('nickName')}+"</small>");
+									<small id ='alertError' class='alert alert-danger py-1 px-2 mt-1 mb-0'>${ErroresUp.get('nickName')}</small>
 								</c:if>
 							</div>
 
@@ -93,7 +92,7 @@
 									value="${Usuario.getCorreo()}" >
 								<div class="invalid-feedback">Ingresa un correo válido.</div>
 								<c:if test="${ErroresUp != null && ErroresUp.containsKey('email')}">
-									out.println("<small id ='alertError' class='alert alert-danger py-1 px-2 mt-1 mb-0'>"+${ErroresUp.get('email')}+"</small>");
+								<small id ='alertError' class='alert alert-danger py-1 px-2 mt-1 mb-0'>${ErroresUp.get('email')}</small>
 								</c:if>
 							</div>
 
@@ -106,7 +105,7 @@
 								<div class="invalid-feedback">La contraseña debe tener al
 									menos 6 caracteres.</div>
 									<c:if test="${ErroresUp != null && ErroresUp.containsKey('password')}">
-									out.println("<small id ='alertError' class='alert alert-danger py-1 px-2 mt-1 mb-0'>"+${ErroresUp.get('password')}+"</small>");
+									<small id ='alertError' class='alert alert-danger py-1 px-2 mt-1 mb-0'>${ErroresUp.get('password')}</small>
 								    </c:if>
 							</div>
 
@@ -118,7 +117,7 @@
 								<div class="invalid-feedback" id="confirmPasswordFeedback">
 									Las contraseñas no coinciden.</div>
 									<c:if test="${ErroresUp != null && ErroresUp.containsKey('confirmPassword')}">
-            	  					out.println("<small class='alert alert-danger py-1 px-2 mt-2 mb-0'>"+${ErroresUp.get('confirmPassword')}+"</small>");
+            	  					<small class='alert alert-danger py-1 px-2 mt-2 mb-0'>${ErroresUp.get('confirmPassword')}</small>
               						</c:if>
 							</div>
 
@@ -136,7 +135,7 @@
 								</select>
 								<div class="invalid-feedback">Selecciona un rol.</div>
 								<c:if test="${ErroresUp!= null && ErroresUp.containsKey('rol')}">
-									out.println("<small id ='alertError' class='alert alert-danger py-1 px-2 mt-1 mb-0'>"+${ErroresUp.get('rol')}+"</small>");
+									<small id ='alertError' class='alert alert-danger py-1 px-2 mt-1 mb-0'>${ErroresUp.get('rol')}</small>
 								</c:if>
 							</div>
 
