@@ -82,16 +82,22 @@
 			<version>7.0.5</version>
 			<scope>compile</scope>
 		</dependency>
-		
+
+
 		<!-- JSTL Implementation -->
+		<dependency>
+			<groupId>jakarta.servlet.jsp.jstl</groupId>
+			<artifactId>jakarta.servlet.jsp.jstl-api</artifactId>
+			<version>3.0.2</version>
+		</dependency>
 		<dependency>
 			<groupId>org.glassfish.web</groupId>
 			<artifactId>jakarta.servlet.jsp.jstl</artifactId>
 			<version>3.0.1</version>
 		</dependency>
-		
-		
-		</dependencies>
+
+
+	</dependencies>
 
 	<!-- Paso Dos: Agrgamos plugins -->
 	<!-- maven-compiler-plugin -->

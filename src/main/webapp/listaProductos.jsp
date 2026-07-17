@@ -1,21 +1,8 @@
-
-<%@page import="code.figueroa.services.shoppingcart.ShoppingCartServicesImpl"%>
-<%@page import="code.figueroa.services.shoppingcart.ShoppingCartServices"%>
-<%@page import="code.figueroa.models.carrito.Carrito"%>
-<%@page import="code.figueroa.models.producto.Producto"%>
 <%@ page contentType="text/html" pageEncoding="UTF-8"%>
-<%@page import="java.util.List"%>
 <%@page import="code.figueroa.services.product.*"%>
-<%
 
-ProductServices prodServ = new ProductServicesImpl();
-List<Producto> prod = prodServ.listar();
-Carrito car = (Carrito) session.getAttribute("carro");
-ShoppingCartServices cartImpl = new ShoppingCartServicesImpl(car);
-//Integer scrollID = (Integer) session.getAttribute("scrollID");
-//session.removeAttribute("scrollID");
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
 
-%>
 
 <!DOCTYPE html>
 <html lang="es">
@@ -49,9 +36,9 @@ ShoppingCartServices cartImpl = new ShoppingCartServicesImpl(car);
 		</h2>
 
 		<!-- BOTON CARRITO -->
-		<a href="<%=car!=null ? request.getContextPath() + "/Carrito/Listar" : ""%>" class="btn btn-dark  position-relative"><i class="bi bi-cart-fill"></i> Ver Carrito
+		<a href="${sessionScope.carro!=null ? pageContext.request.contextPath.concat('/Carrito/Listar') : ''}" class="btn btn-dark  position-relative"><i class="bi bi-cart-fill"></i> Ver Carrito
 		  <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
-            <%= car == null ? 0 : cartImpl.cantidadProdctosPorItem() %>
+            ${CantidadCarrito }
         </span>
 		 </a>
 
@@ -136,8 +123,7 @@ ShoppingCartServices cartImpl = new ShoppingCartServicesImpl(car);
 
 	<!-- GRID PRODUCTOS -->
 	<div class="row g-4">
-
-		<% for(Producto p : prod){%>
+        <c:forEach var="p" items="${listaProductos}">
 
 		<!-- COLUMNA -->
 		<div class="col-md-6 col-lg-4 col-xl-3">
@@ -154,30 +140,30 @@ ShoppingCartServices cartImpl = new ShoppingCartServicesImpl(car);
 					<!-- CATEGORIA -->
 					<span class="badge bg-secondary category-badge mb-2">
 
-						<%= p.getCategoria().getNombre() %>
+						${p.getCategoria().getNombre()}
 
 					</span>
 
 					<!-- NOMBRE -->
 					<h5 class="title-product">
 
-						<%= p.getNombre() %>
+						${p.getNombre()}
 
 					</h5>
 
 					<!-- DESCRIPCION -->
 					<p class="text-muted small flex-grow-1">
 
-						<%= p.getDescripcion() %> 
+						${p.getDescripcion()} 
 					
 					</p>
 					<!-- SKU Y STOCK-->
-					<p><strong>SKU: </strong><%=p.getSku()%> <strong>Stock:</strong> <%= p.getStock() %></p>
+					<p><strong>SKU: </strong>${p.getSku()} <strong>Stock:</strong> ${p.getStock()}</p>
 						
 					<!-- PRECIO -->
 					<div class="price mb-3">
 
-						Q <%= p.getPrecio() %>
+						Q ${p.getPrecio()}
 
 					</div>
 
@@ -186,13 +172,13 @@ ShoppingCartServices cartImpl = new ShoppingCartServicesImpl(car);
 
 						<!-- AGREGAR CARRITO -->
 						<form
-							action="<%=request.getContextPath()%>/Carrito/Agregar"
+							action="${pageContext.request.contextPath}/Carrito/Agregar"
 							method="POST">
 
 							<input
 								type="hidden"
 								name="id"
-								value="<%= p.getId() %>">
+								value="${p.getId()}">
 
 							<button
 								type="submit"
@@ -223,7 +209,7 @@ ShoppingCartServices cartImpl = new ShoppingCartServicesImpl(car);
 			</div>
 
 		</div>
-		<% } %>
+		</c:forEach>
 
 	</div>
 

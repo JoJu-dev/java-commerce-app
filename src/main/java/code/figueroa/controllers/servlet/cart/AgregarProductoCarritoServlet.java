@@ -64,7 +64,8 @@ public class AgregarProductoCarritoServlet extends HttpServlet {
 					response.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
 				    response.setHeader("Pragma", "no-cache");
 				    response.setDateHeader("Expires", 0);
-					response.sendRedirect(request.getContextPath() + "/listaProductos.jsp");
+				    response.sendRedirect(request.getContextPath() + "/Vista/Catalogo_Producto");
+				
 					
 				}
 		      

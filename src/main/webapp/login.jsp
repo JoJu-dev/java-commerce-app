@@ -1,8 +1,5 @@
 <%@ page contentType="text/html" pageEncoding="UTF-8"%>
-<%@ page import="java.util.Map"%>
-<%
-Map<String,String> errores = (Map<String,String>) request.getAttribute("errores");
-%>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -37,11 +34,10 @@ Map<String,String> errores = (Map<String,String>) request.getAttribute("errores"
 						</div>
 
 						<h3 class="text-center mb-4">Iniciar Sesión</h3>
-							<%
-								if(errores != null && errores.containsKey("isTrue")){
-								out.println("<small id='alertError' class='alert alert-danger py-1 px-2 mt-1 mb-0'>"+errores.get("isTrue")+"</small>");
-								}
-							%>
+							<c:if test="${errores != null && errores.containsKey('isTrue')}">
+							<small id='alertError' class='alert alert-danger py-1 px-2 mt-1 mb-0'>${errores.get('isTrue')}</small>
+								
+							</c:if>
 						<form action="login" method="post" id="formLogin" novalidate>
 
 							<div class="mb-3">

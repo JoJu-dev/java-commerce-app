@@ -53,10 +53,10 @@ public class EliminarProductoCarritoServlet extends HttpServlet {
 				
 				}else {
 				request.setAttribute("error",err);
-				request.getRequestDispatcher(  "/listaProductos.jsp").forward(request, response);
+				request.getRequestDispatcher( "/Vista/Catalogo_Producto").forward(request, response);
 			}
 		}else {
-			request.getRequestDispatcher(  "/listaProductos.jsp").forward(request, response);
+			response.sendRedirect(request.getContextPath() + "/Vista/Catalogo_Producto");
 		}
 		
 	}

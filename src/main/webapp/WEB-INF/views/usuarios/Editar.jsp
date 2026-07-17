@@ -1,17 +1,5 @@
-<%@page import="code.figueroa.models.usuario.Usuario"%>
-<%@page import="java.util.Optional"%>
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
-<%@page import="code.figueroa.services.user.*"%>
-<%@page import="java.util.List"%>
-<%@page import="java.util.Map"%>
-
-
-
-<%
-UserServices userImpl = new UserServicesImpl();
-Usuario getUser = (Usuario) request.getAttribute("Usuario");
-%>
-<%Map<String,String> getUserError = (Map<String,String>) request.getAttribute("ErroresUp"); %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
 
 <!DOCTYPE html>
 <html lang="es">
@@ -24,10 +12,11 @@ Usuario getUser = (Usuario) request.getAttribute("Usuario");
 <link
 	href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
 	rel="stylesheet">
-<link rel="stylesheet" href="<%=request.getContextPath()%>/assets/css/login.css">
+<link rel="stylesheet" href="${pageContent.request.contextPath}/assets/css/login.css">
 
 </head>
 <body>
+<!-- Navbar -->
 <%@ include file="../../layout/navbar.jsp"%>
 	<div class="container py-5">
 
@@ -44,38 +33,33 @@ Usuario getUser = (Usuario) request.getAttribute("Usuario");
 
 
 						<form method="POST" id="Actualizar" name="accion"
-							action="<%=request.getContextPath() %>/Usuario/Actualizar" novalidate>
+							action="${pageContext.request.contextPath}/Usuario/Actualizar" novalidate>
 							<div class="mb-3">
 								<input
 									type="hidden" class="form-control" id="id" name="id"
-									value="<%=getUser.getId()%>">
+									value="${Usuario.getId()}">
 							</div>
 							<!-- Nombre -->
 							<div class="mb-3">
 								<label for="name" class="form-label">Nombre</label> <input
 									type="text" class="form-control" id="name" name="name"
-									value="<%=getUser.getNombre()%>" required>
+									value="${Usuario.getNombre()}" required>
 								<div class="invalid-feedback">No puede esta vacio</div>
-								
-								<%
-              						if(getUserError != null && getUserError.containsKey("name")){
-                  						out.println("<small id='alertError' class='alert alert-danger py-1 px-2 mt-1 mb-0'>"+getUserError.get("name")+"</small>");
-              						}
-            				  %>
+								<c:if test="${ ErroresUp != null && ErroresUp.containsKey('name')}">
+									<small id='alertError' class='alert alert-danger py-1 px-2 mt-1 mb-0'>${ErroresUp.get('name')}</small>
+              					</c:if>
 							</div>
 
 							<!-- Apellido -->
 							<div class="mb-3">
 								<label for="lastName" class="form-label">Apellido</label> <input
 									type="text" class="form-control" id="lastName" name="lastName"
-									value="<%=getUser.getApellido()%>" required>
+									value="${Usuario.getApellido()}" required>
 								<div class="invalid-feedback"></div>
-								<% 
-								 if(getUserError != null && getUserError.containsKey("lastName")){
-									out.println("<small id='alertError' class='alert alert-danger py-1 px-2 mt-1 mb-0'>"+getUserError.get("lastName")+"</small>");
-								 }
-
-								%>
+								 
+								<c:if test ="${ErroresUp != null && ErroresUp.containsKey('lastName')}">
+									<small id='alertError' class='alert alert-danger py-1 px-2 mt-1 mb-0'>${ErroresUp.get('lastName')}</small>");
+								 </c:if>
 							</div>
 
 							<!-- Fecha de nacimiento -->
@@ -83,35 +67,33 @@ Usuario getUser = (Usuario) request.getAttribute("Usuario");
 								<label for="DateOfBirth" class="form-label">Fecha de
 									Nacimiento</label> <input type="date" class="form-control"
 									id="dateOfBirth" name="dateOfBirth"
-									value="<%=getUser.getFechaNacimiento()%>" required>
+									value="${Usuario.getFechaNacimiento()}" required>
 								<div class="invalid-feedback">Selecciona tu fecha denacimiento.</div>
-								<% if(getUserError != null && getUserError.containsKey("dateOfBirth")){
-							
-									out.println("<small id='alertError' class='alert alert-danger py-1 px-2 mt-1 mb-0'>"+getUserError.get("dateOfBirth")+"</small>");
-								
-								} %>
+								<c:if test="${ErroresUp != null && ErroresUp.containsKey('dateOfBirth')}">
+									<small id='alertError' class='alert alert-danger py-1 px-2 mt-1 mb-0'>${ErroresUp.get('dateOfBirth')}</small>
+								</c:if>
 							</div>
 
 							<!-- Nickname -->
 							<div class="mb-3">
 								<label for="nickName" class="form-label">Nickname</label> <input
 									type="text" class="form-control" id="nickName" name="nickName"
-									value="<%=getUser.getNickName()%>" required>
+									value="${Usuario.getNickName()}" required>
 								<div class="invalid-feedback">Ingresa un nickname.</div>
-								<% if(getUserError != null && getUserError.containsKey("nickName")) {
-									out.println("<small id ='alertError' class='alert alert-danger py-1 px-2 mt-1 mb-0'>"+getUserError.get("nickName")+"</small>");
-								}%>
+								<c:if test="${ ErroresUp != null && ErroresUp.containsKey('nickName')}">
+									<small id ='alertError' class='alert alert-danger py-1 px-2 mt-1 mb-0'>${ErroresUp.get('nickName')}</small>
+								</c:if>
 							</div>
 
 							<!-- Correo -->
 							<div class="mb-3">
 								<label for="email" class="form-label">Correo Electrónico</label>
 								<input type="email" class="form-control" id="email" name="email"
-									value="<%=getUser.getCorreo()%>" >
+									value="${Usuario.getCorreo()}" >
 								<div class="invalid-feedback">Ingresa un correo válido.</div>
-								<% if(getUserError != null && getUserError.containsKey("email")) {
-									out.println("<small id ='alertError' class='alert alert-danger py-1 px-2 mt-1 mb-0'>"+getUserError.get("email")+"</small>");
-								}%>
+								<c:if test="${ErroresUp != null && ErroresUp.containsKey('email')}">
+								<small id ='alertError' class='alert alert-danger py-1 px-2 mt-1 mb-0'>${ErroresUp.get('email')}</small>
+								</c:if>
 							</div>
 
 							<!-- Contraseña -->
@@ -119,32 +101,32 @@ Usuario getUser = (Usuario) request.getAttribute("Usuario");
 								<label for="password" class="form-label">Contraseña</label> <input
 									type="password" class="form-control" id="password"
 									name="password" required minlength="6"
-									value="<%=getUser.getPassword()%>">
+									value="${ Usuario.getPassword()}">
 								<div class="invalid-feedback">La contraseña debe tener al
 									menos 6 caracteres.</div>
-									<% if(getUserError != null && getUserError.containsKey("password")) {
-									out.println("<small id ='alertError' class='alert alert-danger py-1 px-2 mt-1 mb-0'>"+getUserError.get("password")+"</small>");
-								}%>
+									<c:if test="${ErroresUp != null && ErroresUp.containsKey('password')}">
+									<small id ='alertError' class='alert alert-danger py-1 px-2 mt-1 mb-0'>${ErroresUp.get('password')}</small>
+								    </c:if>
 							</div>
 
 							<!-- Confirmar Contraseña -->
 							<div class="mb-3">
 								<label for="confirmPassword" class="form-label">Confirmar
 									Contraseña</label> <input type="password" class="form-control"
-									id="confirmPassword"  value="<%=getUser.getPassword()%>" name="confirmPassword" required autocomplete="new-password">
+									id="confirmPassword"  value="${Usuario.getPassword()}" name="confirmPassword" required autocomplete="new-password">
 								<div class="invalid-feedback" id="confirmPasswordFeedback">
 									Las contraseñas no coinciden.</div>
-									<%if(getUserError != null && getUserError.containsKey("confirmPassword")){
-            	  					out.println("<small class='alert alert-danger py-1 px-2 mt-2 mb-0'>"+getUserError.get("confirmPassword")+"</small>");
-              } %>
+									<c:if test="${ErroresUp != null && ErroresUp.containsKey('confirmPassword')}">
+            	  					<small class='alert alert-danger py-1 px-2 mt-2 mb-0'>${ErroresUp.get('confirmPassword')}</small>
+              						</c:if>
 							</div>
 
 							<!-- Rol -->
 							<div class="mb-3">
 								<label for="rol" class="form-label">Rol</label> <select
 									name="rol" class="form-select" id="rol" required>
-									<option value="<%=getUser.getRol().IdRol()%>"
-										style="color: blue;"><%=getUser.getRol().Nombre()%>
+									<option value="${Usuario.getRol().IdRol()}"
+										style="color: blue;">${ Usuario.getRol().Nombre()}
 										(Rol Actual)
 									</option>
 									<option value="1">Administrador</option>
@@ -152,9 +134,9 @@ Usuario getUser = (Usuario) request.getAttribute("Usuario");
 									<option value="3">Usuario</option>
 								</select>
 								<div class="invalid-feedback">Selecciona un rol.</div>
-								<% if(getUserError != null && getUserError.containsKey("rol")) {
-									out.println("<small id ='alertError' class='alert alert-danger py-1 px-2 mt-1 mb-0'>"+getUserError.get("rol")+"</small>");
-								}%>
+								<c:if test="${ErroresUp!= null && ErroresUp.containsKey('rol')}">
+									<small id ='alertError' class='alert alert-danger py-1 px-2 mt-1 mb-0'>${ErroresUp.get('rol')}</small>
+								</c:if>
 							</div>
 
 							<!-- Botón -->
@@ -173,6 +155,6 @@ Usuario getUser = (Usuario) request.getAttribute("Usuario");
 	</div>
 	<!-- Bootstrap JS -->
 	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-      <script src="<%= request.getContextPath()%>/assets/js/validacionBootstrapFormActualizar.js"></script> 
+      <script src="${pageContext.request.contextPath}/assets/js/validacionBootstrapFormActualizar.js"></script> 
 </body>
 </html>
