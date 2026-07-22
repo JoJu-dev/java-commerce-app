@@ -140,18 +140,19 @@ Encargada de:
 
 ---
 
-# 🔐 Módulo actual: Carrito de Compras
+# 🔐 Módulo actual: Migración de scriptles a JSTL
 
-Actualmente el sistema ya cuenta con el módulo Carrito en el aplicativo web:
+Actualmente, el sistema ha sustituido el uso de Scriptlets por JSTL y Expression Language (EL) en las vistas JSP.
 
-- Agregar productos al carrito.
-- Consultar productos almacenados.
-- Eliminar elementos del carrito.
-- Calcular subtotales y total general.
-- Validar datos ingresados mediante formularios.
-- Mantener control de cantidades y costos asociados.
+- Uso de etiquetas JSTL como:
+- `<c:forEach>`
+- `<c:if>`
+- `<c:out>`
+- Uso de Expression Language (`${}`) para acceder a los datos enviados desde los servlets.
+
 
 ---
+
 # 🧩 Evolución del sistema
 
 ## 🟢 Fase 1 — Base en memoria
@@ -198,6 +199,17 @@ Actualmente el sistema ya cuenta con el módulo Carrito en el aplicativo web:
 - Suma de stock al producto
 - Persistencia en SQL Server
 - Validaciones de formularios
+
+## 🔵 Fase 5 - Carrito de Compras
+
+- Agregar productos al carrito.
+- Consultar productos almacenados.
+- Eliminar elementos del carrito.
+- Calcular subtotales y total general.
+- Validar datos ingresados mediante formularios.
+- Mantener control de cantidades y costos asociados.
+
+---
 
 # 🧪 Estrategia de testing
 
