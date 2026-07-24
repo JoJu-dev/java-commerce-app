@@ -36,12 +36,14 @@
 		</h2>
 
 		<!-- BOTON CARRITO -->
+		<div class="justify-content-between align-items-center mb-4">
+		 <a href="<%=request.getContextPath() %>/logout" class="btn btn-primary my-2 my-sm-0">Logout</a>
 		<a href="${sessionScope.carro!=null ? pageContext.request.contextPath.concat('/Carrito/Listar') : ''}" class="btn btn-dark  position-relative"><i class="bi bi-cart-fill"></i> Ver Carrito
 		  <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
             ${CantidadCarrito }
         </span>
 		 </a>
-
+		</div>
 	</div>
 
 	<!-- FILTROS Y BUSQUEDA -->
