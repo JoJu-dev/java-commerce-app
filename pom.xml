@@ -18,14 +18,14 @@
 	</properties>
 	<!--Paso Uno. Instalamos jakarta al iniciar Proyecto-->
 	<dependencies>
-		<!-- Source:
-		https://mvnrepository.com/artifact/jakarta.platform/jakarta.jakartaee-api -->
-		<dependency>
-			<groupId>jakarta.platform</groupId>
-			<artifactId>jakarta.jakartaee-api</artifactId>
-			<version>11.0.0</version>
-			<scope>provided</scope>
-		</dependency>
+		
+		<!-- Tomcat 11 ya proporciona esta implementación -->
+    <dependency>
+        <groupId>jakarta.servlet</groupId>
+        <artifactId>jakarta.servlet-api</artifactId>
+        <version>6.1.0</version>
+        <scope>provided</scope>
+    </dependency>
 		<!--Instalación de driver sql server-->
 		<!-- Source:
 		https://mvnrepository.com/artifact/com.microsoft.sqlserver/mssql-jdbc -->
@@ -83,6 +83,21 @@
 			<scope>compile</scope>
 		</dependency>
 
+		<!--Agregando JSP-->
+		<dependency>
+			<groupId>jakarta.servlet.jsp</groupId>
+			<artifactId>jakarta.servlet.jsp-api</artifactId>
+			<version>4.0.0</version>
+			<scope>provided</scope>
+		</dependency>
+		
+		<!--IMPLEMENTACION PARA JSP-->
+		<dependency>
+			<groupId>org.glassfish.web</groupId>
+			<artifactId>jakarta.servlet.jsp.jstl</artifactId>
+			<version>3.0.1</version>
+		</dependency>
+
 
 		<!-- JSTL Implementation -->
 		<dependency>
@@ -96,8 +111,22 @@
 			<version>3.0.1</version>
 		</dependency>
 
+		<!-- @Inject, Provider, etc. -->
+		<dependency>
+			<groupId>jakarta.inject</groupId>
+			<artifactId>jakarta.inject-api</artifactId>
+			<version>2.0.1</version>
+		</dependency>
+
+		<!-- @SessionScoped, @ApplicationScoped, CDI API -->
+		<dependency>
+			<groupId>jakarta.enterprise</groupId>
+			<artifactId>jakarta.enterprise.cdi-api</artifactId>
+			<version>4.1.0</version>
+		</dependency>
 		<!--Instalación de Weld para CDI-->
-		<!-- Source: https://mvnrepository.com/artifact/org.jboss.weld.servlet/weld-servlet-core -->
+		<!-- Source:
+		https://mvnrepository.com/artifact/org.jboss.weld.servlet/weld-servlet-core -->
 		<dependency>
 			<groupId>org.jboss.weld.servlet</groupId>
 			<artifactId>weld-servlet-core</artifactId>
