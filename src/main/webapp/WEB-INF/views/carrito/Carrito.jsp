@@ -32,9 +32,9 @@
 				<div class="card-body">
 					
 				
-				<c:if test="${sessionScope.carro != null}" >
+				<c:if test="${carrito != null}" >
 				
-					<c:forEach var="item" items="${sessionScope.carro.getCarrito()}">
+					<c:forEach var="item" items="${carrito.getCarrito()}">
 					
 					<div class="row align-items-center border-bottom py-3">
 
@@ -98,7 +98,7 @@
 									name="id"
 									value="${item.getProducto().getId()}">
 
-								<c:if test="${sessionScope.carro != null}">
+								<c:if test="${Carrito != 0}">
 								<button
 									type="submit"
 									class="btn btn-danger btn-sm">
@@ -133,7 +133,7 @@
 
 				<div class="d-flex justify-content-between mb-3">
 					<span>Subtotal</span>
-					<span>Q ${ sessionScope.carro.importeTotal()}</span>
+					<span>Q ${carrito.importeTotal()}</span>
 				</div>
 
 				<div class="d-flex justify-content-between mb-3">
@@ -146,7 +146,7 @@
 				<div class="d-flex justify-content-between mb-4">
 					<h5>Total</h5>
 					<h5 class="text-success">
-						Q ${ sessionScope.carro.importeTotal()}
+						Q ${carrito.importeTotal()}
 					</h5>
 				</div>
 
