@@ -12,7 +12,6 @@ import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 
 import code.figueroa.services.product.ProductServices;
-import code.figueroa.services.product.ProductServicesImpl;
 import code.figueroa.services.shoppingcart.ShoppingCartServices;
 
 /**
@@ -24,6 +23,11 @@ public class ListaCatalogoProductoServlet extends HttpServlet {
     
 	@Inject
 	private ShoppingCartServices cartImpl;
+	 @Inject 
+	 private ProductServices prodServ;
+	    
+	
+	
 	public ListaCatalogoProductoServlet() {
         super();
         
@@ -32,8 +36,7 @@ public class ListaCatalogoProductoServlet extends HttpServlet {
 	
 	protected void doGet(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
-
-		ProductServices prodServ = new ProductServicesImpl();
+       
 		request.setAttribute("listaProductos", prodServ.listar());
 		request.setAttribute("CantidadCarrito", cartImpl.cantidadProdctosPorItem());
 		
