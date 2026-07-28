@@ -1,17 +1,23 @@
 package code.figueroa.models.carrito;
 
+import java.io.Serializable;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 
+import jakarta.enterprise.context.SessionScoped;
+import jakarta.inject.Named;
 
-public class Carrito {
 
-	List<ItemCarrito> carritoList;
 
-	public Carrito() {
-		this.carritoList = new ArrayList<ItemCarrito>();
-	}
+
+@SessionScoped
+@Named
+public class Carrito implements Serializable{
+
+	private static final long serialVersionUID = 1L;
+	List<ItemCarrito> carritoList = new ArrayList<ItemCarrito>();;
+
 
 	public List<ItemCarrito> getCarrito() {
 		return carritoList;
