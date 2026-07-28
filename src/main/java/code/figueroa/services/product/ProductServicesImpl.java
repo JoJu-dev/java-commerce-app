@@ -1,6 +1,7 @@
 package code.figueroa.services.product;
 
 import java.math.BigDecimal;
+
 import java.sql.Connection;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -14,7 +15,9 @@ import code.figueroa.models.producto.Producto;
 import code.figueroa.repository.product.ProductRepository;
 import code.figueroa.repository.product.ProductRepositoryImpl;
 import code.figueroa.validation.stringutils.StringUtils;
+import jakarta.enterprise.context.ApplicationScoped;
 
+@ApplicationScoped
 public class ProductServicesImpl implements ProductServices {
 
 	@Override
