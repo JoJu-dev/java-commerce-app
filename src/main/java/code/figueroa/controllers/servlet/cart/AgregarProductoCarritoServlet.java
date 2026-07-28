@@ -15,7 +15,6 @@ import java.util.Map;
 import code.figueroa.models.carrito.ItemCarrito;
 import code.figueroa.models.producto.Producto;
 import code.figueroa.services.product.ProductServices;
-import code.figueroa.services.product.ProductServicesImpl;
 import code.figueroa.services.shoppingcart.ShoppingCartServices;
 
 @WebServlet({"/Carrito/Agregar","/AgregarProductoCarritoServlet"})
@@ -24,6 +23,8 @@ public class AgregarProductoCarritoServlet extends HttpServlet {
     
     @Inject
     private ShoppingCartServices shopCartImpl;
+    @Inject 
+    private ProductServices prodImpl;
     
     public AgregarProductoCarritoServlet() {
         super();
@@ -37,7 +38,6 @@ public class AgregarProductoCarritoServlet extends HttpServlet {
 		
 		Map<String, String> err = shopCartImpl.cartValidation(id);
 		
-			ProductServices prodImpl = new ProductServicesImpl();
 			Producto prod = prodImpl.BusquedaPorId(id);
 			
 		if(err.isEmpty()) {
