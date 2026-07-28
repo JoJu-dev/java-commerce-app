@@ -1,5 +1,6 @@
 package code.figueroa.controllers.servlet.product;
 
+import jakarta.inject.Inject;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -23,7 +24,10 @@ import code.figueroa.services.product.ProductServicesImpl;
 @WebServlet({"/Producto/Actualizar","/ActualizarProductoServlet"})
 public class ActualizarProductoServlet extends HttpServlet {
 	private static final long serialVersionUID = 1L;
-       
+    
+	 @Inject 
+	 private ProductServices impl;
+	    
   
     public ActualizarProductoServlet() {
         super();
@@ -51,10 +55,7 @@ public class ActualizarProductoServlet extends HttpServlet {
 		var precio = (request.getParameter("precio") == null || request.getParameter("precio").trim().isEmpty()) ? new BigDecimal(0) : new BigDecimal(request.getParameter("precio"));
 		var stock = (request.getParameter("stock") == null || request.getParameter("stock").trim().isEmpty()) ? 0 : Integer.parseInt(request.getParameter("stock"));
 		var idCategoria = (request.getParameter("categoria") == null ) ? 0 : Integer.parseInt(request.getParameter("categoria"));
-	    
-			
-		ProductServices impl = new ProductServicesImpl();
-		
+
 		Categoria cate = new Categoria();
 		cate.setId(idCategoria);
 		
