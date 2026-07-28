@@ -15,7 +15,6 @@ import code.figueroa.models.carrito.Carrito;
 import code.figueroa.models.carrito.ItemCarrito;
 import code.figueroa.models.producto.Producto;
 import code.figueroa.services.product.ProductServices;
-import code.figueroa.services.product.ProductServicesImpl;
 import code.figueroa.services.shoppingcart.ShoppingCartServices;
 
 
@@ -27,6 +26,10 @@ public class EliminarProductoCarritoServlet extends HttpServlet {
     private Carrito car;
     @Inject 
 	private ShoppingCartServices shopCartImpl;
+    @Inject 
+    private ProductServices prodImpl;
+    
+    
     public EliminarProductoCarritoServlet() {
         super();
      
@@ -40,7 +43,6 @@ public class EliminarProductoCarritoServlet extends HttpServlet {
 			
 			if(err.isEmpty()) {
 				
-			    ProductServices prodImpl = new ProductServicesImpl();
 			    Producto prod = prodImpl.BusquedaPorId(id);
 			    ItemCarrito item =  new ItemCarrito(prod, 1);
 				shopCartImpl.deleteItemSku(item);
