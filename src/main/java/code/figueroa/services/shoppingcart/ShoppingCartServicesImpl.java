@@ -22,7 +22,11 @@ public class ShoppingCartServicesImpl implements ShoppingCartServices {
 
 	public ShoppingCartServicesImpl() {
 	}
-	
+	//Constructor para test
+	public ShoppingCartServicesImpl(Carrito carrito) {
+		this.carrito = carrito;
+	}
+
 	@Override
 	public void addItem(ItemCarrito item) {
 
