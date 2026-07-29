@@ -35,7 +35,7 @@ public class RegistroProductoServlet extends HttpServlet {
 
 	protected void doGet(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
-		//CategoryServices impl = new CategoryServicesImpl();
+		
 		request.setAttribute("listCate", cate.findAll());
 		getServletContext().getRequestDispatcher("/WEB-INF/views/productos/RegistroProducto.jsp").forward(request,response);
 	}
