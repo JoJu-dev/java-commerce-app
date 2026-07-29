@@ -4,6 +4,7 @@ import code.figueroa.validation.EmailValidate;
 import code.figueroa.validation.PassValidate;
 import code.figueroa.validation.stringutils.EncriptPassword;
 import code.figueroa.validation.stringutils.StringUtils;
+import jakarta.enterprise.context.ApplicationScoped;
 
 import java.sql.Connection;
 import java.sql.SQLException;
@@ -21,6 +22,7 @@ import code.figueroa.models.usuario.Usuario;
 import code.figueroa.repository.user.UserRepositoryImpl;
 import code.figueroa.services.rol.RolServicesImpl;
 
+@ApplicationScoped
 public class UserServicesImpl implements UserServices {
 
 	@Override
