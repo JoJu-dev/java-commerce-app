@@ -9,7 +9,9 @@ import code.figueroa.database.DBConnection;
 import code.figueroa.models.producto.Categoria;
 import code.figueroa.repository.category.CategoryRepository;
 import code.figueroa.repository.category.CategoryRepositoryImpl;
+import jakarta.enterprise.context.ApplicationScoped;
 
+@ApplicationScoped
 public class CategoryServicesImpl implements CategoryServices {
 
 	@Override
