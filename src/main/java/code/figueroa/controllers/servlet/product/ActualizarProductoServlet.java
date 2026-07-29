@@ -18,7 +18,6 @@ import code.figueroa.models.producto.Producto;
 import code.figueroa.services.category.CategoryServices;
 import code.figueroa.services.category.CategoryServicesImpl;
 import code.figueroa.services.product.ProductServices;
-import code.figueroa.services.product.ProductServicesImpl;
 
 
 @WebServlet({"/Producto/Actualizar","/ActualizarProductoServlet"})
@@ -33,10 +32,8 @@ public class ActualizarProductoServlet extends HttpServlet {
         super();
     }
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-			var id= Integer.parseInt(request.getParameter("id"));
-			
-			ProductServicesImpl impl = new ProductServicesImpl();
-			
+			var id= Integer.parseInt(request.getParameter("id"));		
+		
 			if(id != 0) {
 				Producto p = impl.BusquedaPorId(id);
 				request.setAttribute("producto", p);
