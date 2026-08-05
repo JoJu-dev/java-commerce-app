@@ -5,6 +5,7 @@ import code.figueroa.validation.PassValidate;
 import code.figueroa.validation.stringutils.EncriptPassword;
 import code.figueroa.validation.stringutils.StringUtils;
 import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.inject.Inject;
 
 import java.sql.Connection;
 import java.sql.SQLException;
@@ -15,7 +16,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
-import code.figueroa.database.DBConnection;
+import javax.sql.DataSource;
+
 import code.figueroa.dto.request.UsuarioDTO;
 import code.figueroa.models.usuario.Rol;
 import code.figueroa.models.usuario.Usuario;
@@ -25,11 +27,18 @@ import code.figueroa.services.rol.RolServicesImpl;
 @ApplicationScoped
 public class UserServicesImpl implements UserServices {
 
+	@Inject
+	private DataSource dataSource;
+	@Inject
+	EmailValidate emailIsValid;
+	@Inject
+	RolServicesImpl rolServices;
+	
 	@Override
 	public List<Usuario> listar() {
 
 		List<Usuario> listUser = new ArrayList<Usuario>();
-		try (Connection conn = DBConnection.getConnection()) {
+		try (Connection conn = dataSource.getConnection()) {
 
 			UserRepositoryImpl userRepositoryImpl = new UserRepositoryImpl(conn);
 			listUser = userRepositoryImpl.findAll();
@@ -44,11 +53,11 @@ public class UserServicesImpl implements UserServices {
 	@Override
 	public Optional<Usuario> buscarPorCorreo(String correo) {
 		Usuario user = null;
-		try (Connection connection = DBConnection.getConnection()) {
+		try (Connection connection = dataSource.getConnection()) {
 
 			UserRepositoryImpl userRepositoryImpl = new UserRepositoryImpl(connection);
 			user = userRepositoryImpl.findByEmail(correo);
-
+       
 		} catch (SQLException e) {
 			e.printStackTrace();
 		}
@@ -58,7 +67,7 @@ public class UserServicesImpl implements UserServices {
 	@Override
 	public Usuario BusquedaPorId(Integer id) {
 		Usuario user = new Usuario();
-		try (Connection conn = DBConnection.getConnection()) {
+		try (Connection conn = dataSource.getConnection()) {
 
 			UserRepositoryImpl userRepo = new UserRepositoryImpl(conn);
 			user = userRepo.findId(id);
@@ -88,7 +97,7 @@ public class UserServicesImpl implements UserServices {
 		usuario.updateNickName(StringUtils.letraInicialMayuscula(usuario.getNickName().trim()));
 		usuario.updateCorreo(usuario.getCorreo().toLowerCase().trim());
 
-		try (Connection conn = DBConnection.getConnection()) {
+		try (Connection conn = dataSource.getConnection()) {
 
 			UserRepositoryImpl userRepo = new UserRepositoryImpl(conn);
 
@@ -102,7 +111,7 @@ public class UserServicesImpl implements UserServices {
 	@Override
 	public void DeleteUser(Integer id) {
 
-		try (Connection conn = DBConnection.getConnection()) {
+		try (Connection conn = dataSource.getConnection()) {
 
 			UserRepositoryImpl userRepo = new UserRepositoryImpl(conn);
 			userRepo.softDeleteById(id);
@@ -129,7 +138,7 @@ public class UserServicesImpl implements UserServices {
 		rolObj.updateIdRol(dto.getRol());
 		user.updateRol(rolObj);
 
-		try (Connection conn = DBConnection.getConnection()) {
+		try (Connection conn = dataSource.getConnection()) {
 
 			UserRepositoryImpl userRepo = new UserRepositoryImpl(conn);
 			userRepo.update(user);
@@ -143,7 +152,7 @@ public class UserServicesImpl implements UserServices {
 	@Override
 	public Map<String, String> userValidation(UsuarioDTO dto) {
 
-		EmailValidate emailIsValid = new EmailValidate();
+		//EmailValidate emailIsValid = new EmailValidate();
 		StringUtils stringUtil = new StringUtils();
 		PassValidate validatePSSW = new PassValidate();
 
@@ -203,7 +212,7 @@ public class UserServicesImpl implements UserServices {
 			errores.put("confirmPassword", confirmPasswordValid);
 		}
 
-		RolServicesImpl rolServices = new RolServicesImpl();
+		
 		if (!rolServices.isExistRol(dto.getRol())) {
 			errores.put("rol", "Agrege un rol correctamente");
 		}
