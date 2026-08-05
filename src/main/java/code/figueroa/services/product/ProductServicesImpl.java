@@ -9,23 +9,28 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import code.figueroa.database.DBConnection;
+import javax.sql.DataSource;
+
 import code.figueroa.dto.request.ProductoDTO;
 import code.figueroa.models.producto.Producto;
 import code.figueroa.repository.product.ProductRepository;
 import code.figueroa.repository.product.ProductRepositoryImpl;
 import code.figueroa.validation.stringutils.StringUtils;
 import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.inject.Inject;
 
 @ApplicationScoped
 public class ProductServicesImpl implements ProductServices {
 
+	@Inject
+	private DataSource dataSource;
+	
 	@Override
 	public List<Producto> listar() {
 
 		List<Producto> listPro = new ArrayList<Producto>();
 
-		try (Connection conn = DBConnection.getConnection()) {
+		try (Connection conn = dataSource.getConnection()) {
 
 			ProductRepository impl = new ProductRepositoryImpl(conn);
 
@@ -47,7 +52,7 @@ public class ProductServicesImpl implements ProductServices {
 			System.out.println("Producto no encontrado");
 		}
 
-		try (Connection conn = DBConnection.getConnection()) {
+		try (Connection conn = dataSource.getConnection()) {
 
 			ProductRepository impl = new ProductRepositoryImpl(conn);
 
@@ -69,7 +74,7 @@ public class ProductServicesImpl implements ProductServices {
 			System.out.println("Producto no encontrado");
 		}
 
-		try (Connection conn = DBConnection.getConnection()) {
+		try (Connection conn = dataSource.getConnection()) {
 
 			ProductRepository impl = new ProductRepositoryImpl(conn);
 
@@ -95,7 +100,7 @@ public class ProductServicesImpl implements ProductServices {
 		product.setStock(p.getStock());
 		product.setCategoria(p.getCategoria());
 		
-		try ( Connection conn = DBConnection.getConnection()){
+		try ( Connection conn = dataSource.getConnection()){
 			
 			ProductRepository Impl = new ProductRepositoryImpl(conn);
 			Impl.save(product);
@@ -110,7 +115,7 @@ public class ProductServicesImpl implements ProductServices {
 	@Override
 	public void DeleteProduct(Integer id) {
 		
-		try(Connection conn = DBConnection.getConnection()){
+		try(Connection conn = dataSource.getConnection()){
 			
 			ProductRepository impl = new ProductRepositoryImpl(conn);
 			
@@ -134,7 +139,8 @@ public class ProductServicesImpl implements ProductServices {
 		product.setStock(p.getStock());
 		product.setCategoria(p.getCategoria());
 	    product.setId(p.getId());
-		try ( Connection conn = DBConnection.getConnection()){
+	    
+		try ( Connection conn = dataSource.getConnection()){
 			
 			ProductRepository Impl = new ProductRepositoryImpl(conn);
 			Impl.update(product);
@@ -152,7 +158,7 @@ public class ProductServicesImpl implements ProductServices {
 		Producto pSku = BusquedaPorSKU(sku);
 		pSku.addStock(nuevoStock);
 		
-		try(Connection conn = DBConnection.getConnection()) {
+		try(Connection conn = dataSource.getConnection()) {
 			
 			ProductRepository Impl = new ProductRepositoryImpl(conn);
 			Impl.addStock(sku, pSku.getStock());
