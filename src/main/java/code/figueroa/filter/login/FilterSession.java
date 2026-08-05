@@ -5,6 +5,7 @@ import java.io.IOException;
 import code.figueroa.dto.request.SessionDTO;
 import code.figueroa.services.login.LoginServices;
 import code.figueroa.services.login.LoginServicesImpl;
+import jakarta.inject.Inject;
 import jakarta.servlet.Filter;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
@@ -18,6 +19,9 @@ import jakarta.servlet.http.HttpServletResponse;
 @WebFilter({ "/Usuario/*","/Producto/*","/Vista/*","/Carrito/*","/DashboardServlet", "/FilterSession" }) // Rutas url donde se aplica el filtro 1 - n
 public class FilterSession extends HttpFilter implements Filter {// El paquete que se importa es del jakarta.servlet
 
+	@Inject
+	LoginServices getSessionLogin;
+	
 	public FilterSession() {
 		super();
 
@@ -26,8 +30,7 @@ public class FilterSession extends HttpFilter implements Filter {// El paquete q
 	@Override
 	public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain)
 			throws IOException, ServletException {
-		LoginServices getSessionLogin = new LoginServicesImpl();
-
+	
 		SessionDTO sesionU = getSessionLogin.getSessionUserName((HttpServletRequest) request, "usuario");
 
 		if (sesionU != null) {
