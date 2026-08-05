@@ -5,6 +5,7 @@ import javax.sql.DataSource;
 import org.apache.commons.dbcp2.BasicDataSource;
 
 import jakarta.annotation.PostConstruct;
+import jakarta.annotation.PreDestroy;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.enterprise.inject.Produces;
 
@@ -37,6 +38,12 @@ public class DBConnection {
 	public DataSource getdataSource() {
 	      return pool;	
 	}
-
+	
+	@PreDestroy
+	 public void cerrarPool() throws Exception {
+        if (pool != null) {
+            pool.close();
+        }
+    }
 	
 }
