@@ -26,7 +26,7 @@ public class ActualizarProductoServlet extends HttpServlet {
 	 @Inject 
 	 private ProductServices impl;
 	 @Inject
-	 CategoryServices cate;
+	 CategoryServices cateImpl;
   
     public ActualizarProductoServlet() {
         super();
@@ -37,7 +37,7 @@ public class ActualizarProductoServlet extends HttpServlet {
 			if(id != 0) {
 				Producto p = impl.BusquedaPorId(id);
 				request.setAttribute("producto", p);
-				request.setAttribute("cate", cate.findAll());
+				request.setAttribute("cate", cateImpl.findAll());
 				request.getRequestDispatcher("/WEB-INF/views/productos/EditarProducto.jsp").forward(request, response);
 			}
 	
