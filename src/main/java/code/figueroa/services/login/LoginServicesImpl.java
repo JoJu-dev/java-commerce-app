@@ -7,16 +7,23 @@ import java.util.Optional;
 import code.figueroa.dto.request.SessionDTO;
 import code.figueroa.models.usuario.Usuario;
 import code.figueroa.services.user.UserServices;
-import code.figueroa.services.user.UserServicesImpl;
 import code.figueroa.validation.stringutils.StringUtils;
+import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.inject.Inject;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
 
+
+@ApplicationScoped
 public class LoginServicesImpl implements LoginServices {
 
+	
+	@Inject
+	UserServices userService;
+	
 	@Override
 	public boolean inicioSession(String correo, String pass) {
-		UserServices userService = new UserServicesImpl();
+		
 		Optional<Usuario> user = userService.buscarPorCorreo(correo);
 		
 		if (user.isPresent()) {
