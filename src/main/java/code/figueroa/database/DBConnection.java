@@ -1,5 +1,7 @@
 package code.figueroa.database;
 
+import java.sql.SQLException;
+
 import javax.sql.DataSource;
 
 import org.apache.commons.dbcp2.BasicDataSource;
@@ -40,9 +42,13 @@ public class DBConnection {
 	}
 	
 	@PreDestroy
-	 public void cerrarPool() throws Exception {
+	 public void cerrarPool() {
         if (pool != null) {
-            pool.close();
+            try {
+				pool.close();
+			} catch (SQLException e) {
+				e.printStackTrace();
+			}
         }
     }
 	
