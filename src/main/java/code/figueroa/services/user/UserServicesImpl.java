@@ -7,8 +7,7 @@ import code.figueroa.validation.stringutils.StringUtils;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 
-import java.sql.Connection;
-import java.sql.SQLException;
+
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -16,36 +15,30 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
-import javax.sql.DataSource;
-
 import code.figueroa.dto.request.UsuarioDTO;
 import code.figueroa.models.usuario.Rol;
 import code.figueroa.models.usuario.Usuario;
-import code.figueroa.repository.user.UserRepositoryImpl;
+import code.figueroa.repository.user.UsuarioRepository;
 import code.figueroa.services.rol.RolServicesImpl;
 
 @ApplicationScoped
 public class UserServicesImpl implements UserServices {
 
-	@Inject
-	private DataSource dataSource;
+	
 	@Inject
 	EmailValidate emailIsValid;
 	@Inject
 	RolServicesImpl rolServices;
 	
+	@Inject
+	UsuarioRepository repo;
+	
 	@Override
 	public List<Usuario> listar() {
 
 		List<Usuario> listUser = new ArrayList<Usuario>();
-		try (Connection conn = dataSource.getConnection()) {
-
-			UserRepositoryImpl userRepositoryImpl = new UserRepositoryImpl(conn);
-			listUser = userRepositoryImpl.findAll();
-
-		} catch (SQLException e) {
-			e.printStackTrace();
-		}
+	
+			listUser = repo.findAll();
 
 		return listUser;
 	}
@@ -53,28 +46,18 @@ public class UserServicesImpl implements UserServices {
 	@Override
 	public Optional<Usuario> buscarPorCorreo(String correo) {
 		Usuario user = null;
-		try (Connection connection = dataSource.getConnection()) {
-
-			UserRepositoryImpl userRepositoryImpl = new UserRepositoryImpl(connection);
-			user = userRepositoryImpl.findByEmail(correo);
-       
-		} catch (SQLException e) {
-			e.printStackTrace();
-		}
+		
+			user = repo.findByEmail(correo);
+      
 		return Optional.ofNullable(user);
 	}
 
 	@Override
 	public Usuario BusquedaPorId(Integer id) {
 		Usuario user = new Usuario();
-		try (Connection conn = dataSource.getConnection()) {
+					
+			user = repo.findId(id);
 
-			UserRepositoryImpl userRepo = new UserRepositoryImpl(conn);
-			user = userRepo.findId(id);
-
-		} catch (SQLException e) {
-			e.printStackTrace();
-		}
 
 		return user;
 
@@ -97,28 +80,19 @@ public class UserServicesImpl implements UserServices {
 		usuario.updateNickName(StringUtils.letraInicialMayuscula(usuario.getNickName().trim()));
 		usuario.updateCorreo(usuario.getCorreo().toLowerCase().trim());
 
-		try (Connection conn = dataSource.getConnection()) {
+		
+			repo.save(usuario);
 
-			UserRepositoryImpl userRepo = new UserRepositoryImpl(conn);
-
-			userRepo.save(usuario);
-
-		} catch (SQLException e) {
-			e.printStackTrace();
-		}
+		
 	}
 
 	@Override
 	public void DeleteUser(Integer id) {
 
-		try (Connection conn = dataSource.getConnection()) {
+		
+			repo.softDeleteById(id);
 
-			UserRepositoryImpl userRepo = new UserRepositoryImpl(conn);
-			userRepo.softDeleteById(id);
-
-		} catch (SQLException e) {
-			e.printStackTrace();
-		}
+		
 	}
 
 	@Override
@@ -138,15 +112,10 @@ public class UserServicesImpl implements UserServices {
 		rolObj.updateIdRol(dto.getRol());
 		user.updateRol(rolObj);
 
-		try (Connection conn = dataSource.getConnection()) {
+		
+		repo.update(user);
 
-			UserRepositoryImpl userRepo = new UserRepositoryImpl(conn);
-			userRepo.update(user);
-
-		} catch (SQLException e) {
-			e.printStackTrace();
-		}
-
+		
 	}
 
 	@Override
