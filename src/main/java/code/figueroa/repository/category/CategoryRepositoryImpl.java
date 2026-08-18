@@ -7,25 +7,25 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-import code.figueroa.models.producto.Categoria;
+import javax.sql.DataSource;
 
+import code.figueroa.models.producto.Categoria;
+import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.inject.Inject;
+
+@ApplicationScoped
 public class CategoryRepositoryImpl implements CategoryRepository{
 	
-	private Connection conn;
-	
+	@Inject
+	private DataSource dataSource;
 	
 	private String findAll = "SELECT id_cate, nombre_cate FROM categoria";
 	
-	public CategoryRepositoryImpl(Connection conn) {
-		this.conn = conn;
-	}
-	
-
 	@Override
 	public List<Categoria> findAll() {
 		List<Categoria> cate = new ArrayList<Categoria>();
 		
-		try(
+		try(Connection conn = dataSource.getConnection();
 			PreparedStatement stmt = conn.prepareStatement(findAll);
 			ResultSet rs = stmt.executeQuery();
 			){
