@@ -8,17 +8,18 @@ import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
 
+import javax.sql.DataSource;
+
 import code.figueroa.models.producto.Categoria;
 import code.figueroa.models.producto.Producto;
+import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.inject.Inject;
 
+@ApplicationScoped
 public class ProductRepositoryImpl implements ProductRepository {
 
-	private Connection connection;
-
-	public ProductRepositoryImpl(Connection conn) {
-		this.connection = conn;
-
-	}
+	@Inject
+	private DataSource dataSource;
 
 	private static String productList = "SELECT id_produ, sku, nombre_produ, p.descripcion as descripcion_produ, p.precio as precio,"
 			+ " p.stock as stock, p.activo as activo, c.id_cate as id_cate ,"
@@ -48,21 +49,20 @@ public class ProductRepositoryImpl implements ProductRepository {
 	@Override
 	public List<Producto> findAll() {
 		List<Producto> listProduct = new ArrayList<Producto>();
-		
-		try(
-		    PreparedStatement stmt = connection.prepareStatement(productList);
-			ResultSet rs = stmt.executeQuery();
-			) {
-			
-			while(rs.next()) {
+
+		try (Connection conn = dataSource.getConnection();
+				PreparedStatement stmt = conn.prepareStatement(productList);
+				ResultSet rs = stmt.executeQuery();) {
+
+			while (rs.next()) {
 				Producto prod = createProduct(rs);
 				listProduct.add(prod);
 			}
-			
+
 		} catch (Exception e) {
 			e.printStackTrace();
 		}
-		
+
 		return listProduct;
 	}
 
@@ -70,102 +70,96 @@ public class ProductRepositoryImpl implements ProductRepository {
 	@Override
 	public Producto findId(Integer id) {
 		Producto p = null;
-		try (
-			PreparedStatement stmt = connection.prepareStatement(productID);
-			){
-			stmt.setInt(1,id);
-			
-			try (ResultSet rs = stmt.executeQuery()){
-				if(rs.next()) {
-					 p = createProduct(rs);
+		try (Connection conn = dataSource.getConnection(); 
+			 PreparedStatement stmt = conn.prepareStatement(productID);) {
+			stmt.setInt(1, id);
+
+			try (ResultSet rs = stmt.executeQuery()) {
+				if (rs.next()) {
+					p = createProduct(rs);
 				}
 			} catch (Exception e) {
 				e.printStackTrace();
 			}
-			
+
 		} catch (Exception e) {
 			e.printStackTrace();
 		}
-		
+
 		return p;
 	}
 
 	@Override
 	public Producto findSKU(String sku) {
 		Producto p = null;
-		
-		try(
-			PreparedStatement stmt = connection.prepareStatement(prodcutSKU)
-			) {
-			stmt.setString(1,sku);
-			
-			try(
-				ResultSet rs = stmt.executeQuery()
-				) {
-				
+
+		try (Connection conn = dataSource.getConnection(); 
+			 PreparedStatement stmt = conn.prepareStatement(prodcutSKU)) {
+			stmt.setString(1, sku);
+
+			try (ResultSet rs = stmt.executeQuery()) {
+
 				if (rs.next()) {
 					p = createProduct(rs);
 				}
-				
+
 			} catch (Exception e) {
 				e.printStackTrace();
 			}
-			
-			
+
 		} catch (Exception e) {
-				e.printStackTrace();
+			e.printStackTrace();
 		}
-		
+
 		return p;
 	}
 
 	@Override
 	public void save(Producto p) {
-	
-		try(
-				PreparedStatement stmt = connection.prepareStatement(productSave,Statement.RETURN_GENERATED_KEYS);
-			){
-		
+
+		try (Connection conn = dataSource.getConnection();
+			 PreparedStatement stmt = conn.prepareStatement(productSave, Statement.RETURN_GENERATED_KEYS);) {
+
 			saveProd(p, stmt);
-			stmt.executeUpdate();			
+			stmt.executeUpdate();
 			returnGenerateID(p, stmt);
-						
-		}catch(SQLException e){
-			
+
+		} catch (SQLException e) {
+
 		}
 
 	}
 	
 	@Override
 	public void update(Producto p) {
-	
-		try(
-			PreparedStatement stmt = connection.prepareStatement(productUpdate)
-			
-			){
+
+		try (Connection conn = dataSource.getConnection(); 
+			 PreparedStatement stmt = conn.prepareStatement(productUpdate)
+
+		) {
 			stmt.setString(1, p.getSku());
 			stmt.setString(2, p.getNombre());
 			stmt.setString(3, p.getDescripcion());
-			stmt.setBigDecimal(4, p.getPrecio());//Se guarda como BigDecimal
-			stmt.setInt(5,p.getStock());
-			stmt.setInt(6,p.getCategoria().getId());
+			stmt.setBigDecimal(4, p.getPrecio());// Se guarda como BigDecimal
+			stmt.setInt(5, p.getStock());
+			stmt.setInt(6, p.getCategoria().getId());
 			stmt.setInt(7, p.getId());
 			stmt.executeUpdate();
-			
+
 		} catch (Exception e) {
 			e.printStackTrace();
 		}
-	
 
 	}
 	
 	@Override
 	public void addStock(String sku, Integer cantidad) {
-		try (PreparedStatement stmt = connection.prepareStatement(addProductStock)){
+		try (Connection conn = dataSource.getConnection();
+			 PreparedStatement stmt = conn.prepareStatement(addProductStock)) {
 			stmt.setInt(1, cantidad);
 			stmt.setString(2, sku);
 			stmt.executeUpdate();
-					
+
 		} catch (Exception e) {
 			e.printStackTrace();
 		}
@@ -175,11 +169,10 @@ public class ProductRepositoryImpl implements ProductRepository {
 
 	@Override
 	public void softDeleteById(Integer id) {
-	
-		try (
-			PreparedStatement stmt = connection.prepareStatement(deleteSoft)
-			) {
-			stmt.setInt(1, id);	
+
+		try (Connection conn = dataSource.getConnection();
+			 PreparedStatement stmt = conn.prepareStatement(deleteSoft)) {
+			stmt.setInt(1, id);
 			stmt.executeUpdate();
 		} catch (Exception e) {
 			e.printStackTrace();
