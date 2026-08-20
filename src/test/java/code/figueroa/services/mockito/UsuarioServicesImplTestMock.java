@@ -12,10 +12,14 @@ import code.figueroa.services.user.UserServicesImpl;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.*;
 
+import java.util.Collection;
+import java.util.Collections;
 import java.util.List;
-
+import java.util.Optional;
 
 @ExtendWith(MockitoExtension.class)
 public class UsuarioServicesImplTestMock {
@@ -48,8 +52,29 @@ public class UsuarioServicesImplTestMock {
 		
 		
 	}
-
 	
-
-
+	
+	@Test
+	@DisplayName("No existen los usuarios")
+	void TestFindAllIsEmpty() {
+		
+		//Given
+		
+		when(userRepository.findAll()).thenReturn(Collections.emptyList());
+		
+		//When
+		List<Usuario> listaUsuarios = service.listar();
+		
+		//Then
+		assertTrue(listaUsuarios.isEmpty(),"La lista debe estar vacía");
+		assertEquals(Collections.emptyList(),listaUsuarios, "Listas deben de ser iguales");
+		
+		
+		//Verify
+		verify(userRepository).findAll();
+		
+		
+	}
+	
+	
 }
