@@ -11,11 +11,11 @@ public class DatosMockeados {
     public final static List<Rol> listRol= Arrays.asList (new Rol(1,"Admin","Usuario Administrador"),new Rol(1,"Usuario","Usuario cliente"));
     
 	public final static List<Usuario> listUser = Arrays.asList(
-			new Usuario(1,"juanita","felix", LocalDate.of(1999,8,14),"juana","juana@gmai.com","Ju123456",listRol.get(0)),
-			new Usuario(2,"junito","limon", LocalDate.of(1995,8,26),"juanin","juan@gmai.com","Ju123456",listRol.get(0)),
-			new Usuario(3,"juanita","felix", LocalDate.of(1999,8,14),"juana","juana@gmai.com","Ju123456",listRol.get(0)),
-			new Usuario(4,"junito","limon", LocalDate.of(1995,8,26),"juanin","juan@gmai.com","Ju123456",listRol.get(0)),
-			new Usuario(5,"juanita","felix", LocalDate.of(1999,8,14),"juana","juana@gmai.com","Ju123456",listRol.get(0))
+			new Usuario(1,"juanita","felix", LocalDate.of(1999,8,14),"juana","juana@gmail.com","Ju123456",listRol.get(0)),
+			new Usuario(2,"junito","limon", LocalDate.of(1995,8,26),"juanin","juan@gmail.com","Ju123456",listRol.get(0)),
+			new Usuario(3,"juanita","felix", LocalDate.of(1999,8,14),"juana","felix@gmail.com","Ju123456",listRol.get(0)),
+			new Usuario(4,"limon","limon", LocalDate.of(1995,8,26),"limon","limon@gmail.com","Ju123456",listRol.get(0)),
+			new Usuario(5,"nita","felix", LocalDate.of(1999,8,14),"nita","nita@gmail.com","Ju123456",listRol.get(0))
 			);
 	
 }
