@@ -2,6 +2,7 @@ package code.figueroa.models.usuario;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.jar.Attributes.Name;
 
 import code.figueroa.validation.stringutils.EncriptPassword;
 
@@ -120,7 +121,7 @@ public class Usuario extends Persona {
 
 	@Override
 	public String toString() {
-		return "Usuario [id=" + id + ", nickName=" + nickName + ", horaRegistroUsiario=" + horaRegistroUsiario
+		return "Usuario [id=" + id + ", Nombre=" + getNombre() + ", nickName=" + nickName + ", horaRegistroUsuario=" + horaRegistroUsiario
 				+ ", correo=" + correo + ",  activo=" + activo + ", rol=" + rol + "]";
 	}
 
