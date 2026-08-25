@@ -3,10 +3,13 @@ package code.figueroa.services.mockito;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.ArgumentCaptor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import code.figueroa.dto.request.PersonaDTO;
+import code.figueroa.dto.request.UsuarioDTO;
 import code.figueroa.models.usuario.Usuario;
 import code.figueroa.repository.user.UsuarioRepository;
 import code.figueroa.services.user.UserServicesImpl;
@@ -161,6 +164,45 @@ public class UsuarioServicesImplTestMock {
 	    // Verify
 	    verify(userRepository).findByEmail(usuarioEmail);
 	}
+	
+	@Test
+	@DisplayName("Debe de guardar usuario correctamente")
+	void testGuardarUsuario() {
+	 
+	   //Given
+	   
+	   PersonaDTO persona = new PersonaDTO("nuevo", "nuevo apellido", "2026-08-20"); 
+	 
+	   UsuarioDTO dto = new UsuarioDTO("nuevo nickname1", "nuevo@gmail.com","11111111","11111111", 1,persona);
+	
+	   doNothing().when(userRepository).save(any(Usuario.class));
+
+	   
+	    // When
+	    service.addUsuario(dto);
+
+	    
+	    // Then
+	    ArgumentCaptor<Usuario> captor = ArgumentCaptor.forClass(Usuario.class);
+
+	    //Verify
+	    verify(userRepository).save(captor.capture());
+	    
+	    Usuario usuarioGuardado = captor.getValue();
+
+	    assertNotNull(usuarioGuardado);
+	    assertEquals("Nuevo nickname1", usuarioGuardado.getNickName(), "Se espera que el nickname coincida");
+	    assertEquals("nuevo@gmail.com", usuarioGuardado.getCorreo(),"Se espera que email coincida");
+
+	    assertNotNull(usuarioGuardado.getHoraRegistroUsiario(),"Si usuario se registra correctamente debe de generarse una hora de registro");
+
+	    assertEquals(1, usuarioGuardado.getRol().IdRol(), "Se espera que el rol coincida con el rol que se guardo el usuario");
+	   
+	   
+		   
+	}
+
+	
 
 
 }
