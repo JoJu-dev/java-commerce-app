@@ -6,20 +6,20 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+
 import code.figueroa.models.usuario.Usuario;
 import code.figueroa.repository.user.UsuarioRepository;
 import code.figueroa.services.user.UserServicesImpl;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.*;
 
-import java.util.Collection;
+
 import java.util.Collections;
 import java.util.List;
-import java.util.Optional;
+
 
 @ExtendWith(MockitoExtension.class)
 public class UsuarioServicesImplTestMock {
@@ -75,6 +75,30 @@ public class UsuarioServicesImplTestMock {
 		
 		
 	}
+	
+	@Test
+	@DisplayName("Debe buscar un usuario por ID")
+	void testBuscarPorId() {
+		
+		//Given
+		Usuario userJuanita = DatosMockeados.listUser.get(0);
+		var usuarioId = 1;
+		
+		
+		when(userRepository.findId(usuarioId)).thenReturn(userJuanita);
+		
+		//When
+		Usuario resultado = service.BusquedaPorId(usuarioId);
+		
+		//Then
+		assertNotNull(resultado, "El resultado debe de mostrar un objeto usuario");
+		assertEquals(userJuanita, resultado);	
+		
+		// Verify
+	    verify(userRepository).findId(usuarioId);
+	}
+	
+	
 	
 	
 }
