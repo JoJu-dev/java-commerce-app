@@ -142,5 +142,25 @@ public class UsuarioServicesImplTestMock {
 		// Verify
 	    verify(userRepository).findByEmail(usuarioEmail);
 	}
+	
+	@Test
+	@DisplayName("Buscando un email cuando no existe en la Base de datos")
+	void testBuscarPorEmailNoExiste() {
+	    // Given
+	    var usuarioEmail = "noexiste@gmail.com";
+
+	    when(userRepository.findByEmail(usuarioEmail)).thenReturn(null);
+
+	    // When
+	    Optional<Usuario> resultado = service.buscarPorCorreo(usuarioEmail);
+
+	    // Then
+	    assertNotNull(resultado, "El resultado debe de ser vacio, no null");
+	    assertTrue(resultado.isEmpty(), "El resultado debe de ser vacio");
+
+	    // Verify
+	    verify(userRepository).findByEmail(usuarioEmail);
+	}
+
 
 }
