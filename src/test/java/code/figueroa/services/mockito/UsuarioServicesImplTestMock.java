@@ -15,6 +15,7 @@ import code.figueroa.repository.user.UsuarioRepository;
 import code.figueroa.services.user.UserServicesImpl;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -202,7 +203,40 @@ public class UsuarioServicesImplTestMock {
 		   
 	}
 
+	@Test
+	@DisplayName("Debe de modificar un usuario correctamente")
+	void testModificarUsuario() {
+	 
+	   //Given
+	   
+	   PersonaDTO persona = new PersonaDTO("nuevo", "nuevo apellido", "2026-08-20"); 
+	 
+	   UsuarioDTO dto = new UsuarioDTO("nuevo nickname1", "nuevo@gmail.com","11111111","11111111", 1,persona);
 	
+	   doNothing().when(userRepository).update(any(Usuario.class));
+	   
+	    // When
+	    service.UpdeteUser(dto);
+
+	    
+	    // Then
+	    ArgumentCaptor<Usuario> captor =
+	            ArgumentCaptor.forClass(Usuario.class);
+
+	    //Verify
+	    verify(userRepository).update(captor.capture());
+	    
+	    Usuario usuarioModificado = captor.getValue();
+
+	    assertNotNull(usuarioModificado);
+	    assertNotEquals("nuevo nickname1", usuarioModificado.getNickName(), "Se espera que Nuevo inicie con mayúsculas");
+	    assertEquals("Nuevo nickname1", usuarioModificado.getNickName(), "Se espera quecoincidan el Nigckname");
+	    assertEquals("nuevo@gmail.com", usuarioModificado.getCorreo());
+	   
+	   
+		   
+	}
+
 
 
 }
