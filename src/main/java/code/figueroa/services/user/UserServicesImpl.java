@@ -112,7 +112,10 @@ public class UserServicesImpl implements UserServices {
 		rolObj.updateIdRol(dto.getRol());
 		user.updateRol(rolObj);
 
-		
+
+		user.updateNombre(StringUtils.letraInicialMayuscula(user.getNombre()).trim());
+		user.updateApellido(StringUtils.letraInicialMayuscula(user.getApellido()).trim());
+		user.updateNickName(StringUtils.letraInicialMayuscula(user.getNickName().trim()));
 		repo.update(user);
 
 		
