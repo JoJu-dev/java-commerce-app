@@ -50,6 +50,23 @@ public class ProductoServicesImplTestMock {
 		 verify(repo).findAll();
 	}
 	
-
+	@Test
+	@DisplayName("Lista vacia de Productos")
+	void testFindAllIsEmpty() {
+		
+		//Given
+		 when(repo.findAll()).thenReturn(Collections.emptyList());
+		
+		 //When
+		
+		   List<Producto> listaCategoria = productServices.listar();
+		   
+		//Then
+		
+		   assertTrue(listaCategoria.isEmpty(), "La lista esta vacia");
+		   
+		//Verify
+		 verify(repo).findAll();
+	}
 	
 }
