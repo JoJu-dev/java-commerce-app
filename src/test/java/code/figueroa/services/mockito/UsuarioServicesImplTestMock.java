@@ -13,6 +13,7 @@ import code.figueroa.services.user.UserServicesImpl;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.*;
 
@@ -99,6 +100,23 @@ public class UsuarioServicesImplTestMock {
 	}
 	
 	
-	
+	@Test
+	@DisplayName("Debe retornar null cuando el ID no existe")
+	void testBuscarPorIDNoExiste() {
+	    // Given
+	    var usuarioID = 100;
+ 
+	    when(userRepository.findId(usuarioID)).thenReturn(null);
+
+	    // When
+	    Usuario resultado = service.BusquedaPorId(usuarioID);
+
+	    // Then
+	    assertNull(resultado,"debe de ser cierto porque usuario no existe");
+	 
+
+	    // Verify
+	    verify(userRepository).findId(usuarioID);
+	}
 	
 }
