@@ -20,6 +20,7 @@ import static org.mockito.Mockito.*;
 
 import java.util.Collections;
 import java.util.List;
+import java.util.Optional;
 
 
 @ExtendWith(MockitoExtension.class)
@@ -119,4 +120,27 @@ public class UsuarioServicesImplTestMock {
 	    verify(userRepository).findId(usuarioID);
 	}
 	
+
+	@Test
+	@DisplayName("Debe buscar un usuario por Email")
+	void testBuscarPorEmail() {
+		
+		//Given
+		Usuario userJuanita = DatosMockeados.listUser.get(0);
+		var usuarioEmail = "juana@gmail.com";
+		
+		
+		when(userRepository.findByEmail(usuarioEmail)).thenReturn(userJuanita);
+		
+		//When
+		Optional<Usuario> usuarioEncontradoPorMail = service.buscarPorCorreo(usuarioEmail);
+		
+		//Then
+		assertTrue(usuarioEncontradoPorMail.isPresent(), "El resultado debe de mostrar un objeto usuario");
+		assertEquals(userJuanita.getCorreo(), usuarioEncontradoPorMail.get().getCorreo(), "Los correos deben de ser iguales");	
+		
+		// Verify
+	    verify(userRepository).findByEmail(usuarioEmail);
+	}
+
 }
