@@ -237,6 +237,28 @@ public class UsuarioServicesImplTestMock {
 		   
 	}
 
-
+	@Test
+	@DisplayName("Debe eliminar correctamente a usuario")
+	void testEliminarUsuario() {
+		//Given
+		
+		Usuario usuarioQueSeraEliminado = DatosMockeados.listUser.get(0);
+		var eliminaId = 1;
+		
+		doNothing().when(userRepository).softDeleteById(eliminaId);
+		
+		//When
+		service.DeleteUser(eliminaId);
+		
+		//Then
+	 
+		assertEquals(usuarioQueSeraEliminado.getId(), eliminaId, "El id de usuario eliminado debe coincidir con el id obtenido");
+		
+		//Verify
+		verify(userRepository).softDeleteById(eliminaId);
+		
+		
+	
+	}
 
 }
