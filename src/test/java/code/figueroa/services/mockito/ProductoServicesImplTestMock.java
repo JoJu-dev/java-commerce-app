@@ -1,5 +1,6 @@
 package code.figueroa.services.mockito;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -68,5 +69,30 @@ public class ProductoServicesImplTestMock {
 		//Verify
 		 verify(repo).findAll();
 	}
+	
+	
+	@Test
+	@DisplayName("Busca producto por ID")
+	void testBuscarPorId() {
+		
+		//Given
+		Producto productoEsperado = DatosMockeados.listProduct.get(0);
+		var idProductoABuscar = 1;
+		
+		when(repo.findId(idProductoABuscar)).thenReturn(productoEsperado);
+		
+		//When
+		
+		Producto productoEncontrado = productServices.BusquedaPorId(idProductoABuscar);
+		
+		//Then
+		
+		assertEquals(productoEsperado, productoEncontrado, "El producto esperado debe de ser igual a producto encontrado");
+		
+		//Verify
+		verify(repo).findId(idProductoABuscar);
+		
+	}
+	
 	
 }
