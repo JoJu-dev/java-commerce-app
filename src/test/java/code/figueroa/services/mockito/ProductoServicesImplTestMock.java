@@ -220,4 +220,27 @@ public class ProductoServicesImplTestMock {
 		 assertEquals(productoActualizado.getNombre(), nuevoNombreProdcuto,"el nuevo nombre coincide con el nombre del producto almacenado");
 	 }
 	
+	 
+	 @Test
+	 @DisplayName("Eliminando producto")
+	 void testEliminarProducto() {
+		 
+		 //Given
+		   var productoAEliminado = DatosMockeados.listProduct.get(5); 
+		   var idProductoEleminado =productoAEliminado.getId() ;
+		   doNothing().when(repo).softDeleteById(idProductoEleminado);
+		   
+		 //When
+		   productServices.DeleteProduct(idProductoEleminado);
+		 
+		 //Then
+		    var nombreProdcutoEliminado = "Mouse Inalámbrico";
+		   assertEquals(productoAEliminado.getNombre(), nombreProdcutoEliminado, "El nombre de un producto eliminado coincide");
+		   
+		  //Verify
+		  verify(repo).softDeleteById(idProductoEleminado);
+	 
+	 }
+	 
+	
 }
