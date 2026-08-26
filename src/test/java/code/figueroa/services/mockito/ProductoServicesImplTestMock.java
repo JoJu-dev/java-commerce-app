@@ -3,6 +3,7 @@ package code.figueroa.services.mockito;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -94,5 +95,27 @@ public class ProductoServicesImplTestMock {
 		
 	}
 	
+
+	@Test
+	@DisplayName("Busca producto que no existe en inventario por ID")
+	void testBuscarPorIdNoExiste() {
+		
+		//Given
+		var idProductoABuscar = 100;
+		
+		when(repo.findId(idProductoABuscar)).thenReturn(null);
+		
+		//When
+		
+		Producto productoEncontrado = productServices.BusquedaPorId(idProductoABuscar);
+		
+		//Then
+		
+		assertNull(productoEncontrado, "Al no existir producto en inventario el resultado debe de ser null");
+		
+		//Verify
+		verify(repo).findId(idProductoABuscar);
+		
+	}
 	
 }
