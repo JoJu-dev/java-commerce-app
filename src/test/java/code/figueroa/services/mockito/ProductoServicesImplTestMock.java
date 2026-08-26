@@ -166,7 +166,7 @@ public class ProductoServicesImplTestMock {
 	
 	 @Test
 	 @DisplayName("Guardando producto correctamene")
-	 void agregarProducto() {
+	 void testAgregarProducto() {
 		 //Given
 		 	 
 		 ProductoDTO productoNuevo = new ProductoDTO("A1234", "Impermeables", "Producto para protección contra lluvia", 
@@ -188,6 +188,36 @@ public class ProductoServicesImplTestMock {
 		 
 		 assertEquals(productoNuevo.getSku(),productoGuardado.getSku(),"Prodcuto nuevo es igal al producto guardadp");
 		 
+	 }
+	 
+	 @Test
+	 @DisplayName("Modificar prodcuto correctamente")
+	 void tesModificarUsuario() {
+		 
+		 //Given
+		 ProductoDTO productoAlmacenado = new ProductoDTO("A1234", "Impermeables", "Producto para protección contra lluvia", 
+					new BigDecimal(150.00), 10, DatosMockeados.listCategory.get(2));
+		 
+		 var nuevoNombreProdcuto = "Carpas impermeables";
+		 
+		 doNothing().when(repo).update(any(Producto.class));
+		 
+		 //editarNombreProducto
+		 productoAlmacenado.setNombre(nuevoNombreProdcuto);
+		 
+		 //When
+		 
+		  productServices.UpdeteProduct(productoAlmacenado);
+		  
+		 //Then
+		  ArgumentCaptor<Producto> captor = ArgumentCaptor.forClass(Producto.class);
+		 
+		 
+		  //Verify
+		 verify(repo).update(captor.capture());
+		 Producto productoActualizado = captor.getValue();
+		 
+		 assertEquals(productoActualizado.getNombre(), nuevoNombreProdcuto,"el nuevo nombre coinde con el nombre del producto almacenado");
 	 }
 	
 }
