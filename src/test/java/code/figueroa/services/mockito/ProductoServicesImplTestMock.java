@@ -118,4 +118,25 @@ public class ProductoServicesImplTestMock {
 		
 	}
 	
+	@Test
+	@DisplayName("Busqueda de producto por sku")
+	void testBuscarProductoPorSKU() {
+		
+		//Given
+		Producto productoEsperado = DatosMockeados.listProduct.get(3);
+		var skuProductoABuscar = "ALI01";
+		
+		when(repo.findSKU(skuProductoABuscar)).thenReturn(productoEsperado);
+		
+		//When
+		
+		Producto productoEncontrado = productServices.BusquedaPorSKU(skuProductoABuscar);
+		
+		//Then
+		assertEquals(productoEncontrado,productoEsperado);
+		
+		//Verify
+		verify(repo).findSKU(skuProductoABuscar);
+	}
+	
 }
