@@ -217,7 +217,7 @@ public class ProductoServicesImplTestMock {
 		 verify(repo).update(captor.capture());
 		 Producto productoActualizado = captor.getValue();
 		 
-		 assertEquals(productoActualizado.getNombre(), nuevoNombreProdcuto,"el nuevo nombre coinde con el nombre del producto almacenado");
+		 assertEquals(productoActualizado.getNombre(), nuevoNombreProdcuto,"el nuevo nombre coincide con el nombre del producto almacenado");
 	 }
 	
 }
