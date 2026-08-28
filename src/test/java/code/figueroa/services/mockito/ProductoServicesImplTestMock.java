@@ -249,21 +249,21 @@ public class ProductoServicesImplTestMock {
 		 
 		 //Given
 		 var productoActual = DatosMockeados.listProduct.get(4);
-		 var stockSeleccionado = productoActual.getStock();
-		 var skuSeleccionado = "TEC01";
-		 var agregarStock = 5;
+		 var stockProductoAltual = productoActual.getStock();
+		 var skuProdcutoActual = "TEC01";
+		 var agregarStockAProdcutoActual = 5;
 		 
-		 var nuevoStockEsperado = stockSeleccionado + agregarStock;
+		 var nuevoStockEsperado = stockProductoAltual + agregarStockAProdcutoActual;
 		
-		 when(repo.findSKU(skuSeleccionado)).thenReturn(productoActual);
+		 when(repo.findSKU(skuProdcutoActual)).thenReturn(productoActual);
 	
 		 //Then
-		 productServices.AddStock(skuSeleccionado, agregarStock);
+		 productServices.AddStock(skuProdcutoActual, agregarStockAProdcutoActual);
 		
 		 //When
 	
 		assertEquals(nuevoStockEsperado, productoActual.getStock());
 		 
-		verify(repo).addStock(skuSeleccionado,nuevoStockEsperado);		 
+		verify(repo).addStock(skuProdcutoActual,nuevoStockEsperado);		 
 	 }
 }
