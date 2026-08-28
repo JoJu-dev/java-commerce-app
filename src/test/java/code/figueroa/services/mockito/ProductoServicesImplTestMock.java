@@ -248,21 +248,21 @@ public class ProductoServicesImplTestMock {
 	 void testAgregarStockAproducto(){
 		 
 		 //Given
-		 var stockActual = DatosMockeados.listProduct.get(4);
-		 var stockSeleccionado = stockActual.getStock();
+		 var productoActual = DatosMockeados.listProduct.get(4);
+		 var stockSeleccionado = productoActual.getStock();
 		 var skuSeleccionado = "TEC01";
 		 var agregarStock = 5;
 		 
 		 var nuevoStockEsperado = stockSeleccionado + agregarStock;
 		
-		 when(repo.findSKU(skuSeleccionado)).thenReturn(stockActual);
+		 when(repo.findSKU(skuSeleccionado)).thenReturn(productoActual);
 	
 		 //Then
 		 productServices.AddStock(skuSeleccionado, agregarStock);
 		
 		 //When
 	
-		assertEquals(nuevoStockEsperado, stockActual.getStock());
+		assertEquals(nuevoStockEsperado, productoActual.getStock());
 		 
 		verify(repo).addStock(skuSeleccionado,nuevoStockEsperado);		 
 	 }
