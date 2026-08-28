@@ -228,6 +228,7 @@ public class ProductoServicesImplTestMock {
 		 //Given
 		   var productoAEliminado = DatosMockeados.listProduct.get(5); 
 		   var idProductoEleminado =productoAEliminado.getId() ;
+		   
 		   doNothing().when(repo).softDeleteById(idProductoEleminado);
 		   
 		 //When
@@ -242,5 +243,27 @@ public class ProductoServicesImplTestMock {
 	 
 	 }
 	 
+	 @Test
+	 @DisplayName("Sumar stock a un producto")
+	 void testAgregarStockAproducto(){
+		 
+		 //Given
+		 var stockActual = DatosMockeados.listProduct.get(4);
+		 var stockSeleccionado = stockActual.getStock();
+		 var skuSeleccionado = "TEC01";
+		 var agregarStock = 5;
+		 
+		 var nuevoStockEsperado = stockSeleccionado + agregarStock;
+		
+		 when(repo.findSKU(skuSeleccionado)).thenReturn(stockActual);
 	
+		 //Then
+		 productServices.AddStock(skuSeleccionado, agregarStock);
+		
+		 //When
+	
+		assertEquals(nuevoStockEsperado, stockActual.getStock());
+		 
+		verify(repo).addStock(skuSeleccionado,nuevoStockEsperado);		 
+	 }
 }
