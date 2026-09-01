@@ -3,7 +3,7 @@ package code.figueroa.services.product;
 import java.math.BigDecimal;
 
 
-import java.util.ArrayList;
+
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -25,40 +25,33 @@ public class ProductServicesImpl implements ProductServices {
 	@Override
 	public List<Producto> listar() {
 
-		List<Producto> listPro = new ArrayList<Producto>();
-
-			listPro = repo.findAll();
-
-			return listPro;
+			return repo.findAll();
 	}
 
 	@Override
 	public Producto BusquedaPorId(Integer id) {
 
-		Producto p = new Producto();
+		//Producto p = new Producto();
 
 		if (id < 0 && id > listar().size()) {
 			System.out.println("Producto no encontrado");
 		}
 
-			p = repo.findId(id);
+			//p = repo.findId(id);
 
-		return p;
+		return repo.findId(id);
 	}
 	
 	
 	public Producto BusquedaPorSKU(String sku) {
 
-		Producto p = new Producto();
 
 		if (sku == null || sku.isBlank()) {
 			System.out.println("Producto no encontrado");
 		}
 		
-		
-			p = repo.findSKU(sku);
 
-		return p;
+		return  repo.findSKU(sku);
 	}
 	
 
@@ -105,7 +98,6 @@ public class ProductServicesImpl implements ProductServices {
 	
 	@Override
 	public void AddStock(String sku, Integer nuevoStock) {
-
 		Producto pSku = BusquedaPorSKU(sku);
 		pSku.addStock(nuevoStock);
 
