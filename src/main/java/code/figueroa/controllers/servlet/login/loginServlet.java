@@ -8,7 +8,7 @@ import code.figueroa.dto.request.SessionDTO;
 import code.figueroa.models.usuario.Usuario;
 import code.figueroa.services.login.LoginServicesImpl;
 import code.figueroa.services.user.UserServices;
-import code.figueroa.services.user.UserServicesImpl;
+import jakarta.inject.Inject;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -23,6 +23,10 @@ import jakarta.servlet.http.HttpSession;
 public class loginServlet extends HttpServlet {
 	private static final long serialVersionUID = 1L;
 
+	@Inject
+	LoginServicesImpl credenciales;
+	@Inject
+	UserServices usuarioServices;
 	@Override
 	protected void doPost(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
@@ -30,12 +34,12 @@ public class loginServlet extends HttpServlet {
 		var user = request.getParameter("email");
 		var password = request.getParameter("password");
 
-		LoginServicesImpl credenciales = new LoginServicesImpl();
+		
 		Map<String, String> errores = credenciales.ValidacionCredencialesParaLogin(user, password);
 
 		if (errores.isEmpty()) {
 
-			UserServices usuarioServices = new UserServicesImpl();
+			
 			Optional<Usuario> usuarioCapturado = usuarioServices.buscarPorCorreo(user);
 
 			if (usuarioCapturado.isPresent()) {

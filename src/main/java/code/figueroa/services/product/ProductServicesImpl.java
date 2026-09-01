@@ -1,82 +1,57 @@
 package code.figueroa.services.product;
 
 import java.math.BigDecimal;
-import java.sql.Connection;
-import java.sql.SQLException;
-import java.util.ArrayList;
+
+
+
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import code.figueroa.database.DBConnection;
+
 import code.figueroa.dto.request.ProductoDTO;
 import code.figueroa.models.producto.Producto;
 import code.figueroa.repository.product.ProductRepository;
-import code.figueroa.repository.product.ProductRepositoryImpl;
 import code.figueroa.validation.stringutils.StringUtils;
+import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.inject.Inject;
 
+@ApplicationScoped
 public class ProductServicesImpl implements ProductServices {
 
+	@Inject
+	private ProductRepository repo;
+	
 	@Override
 	public List<Producto> listar() {
 
-		List<Producto> listPro = new ArrayList<Producto>();
-
-		try (Connection conn = DBConnection.getConnection()) {
-
-			ProductRepository impl = new ProductRepositoryImpl(conn);
-
-			listPro = impl.findAll();
-
-		} catch (Exception e) {
-			e.printStackTrace();
-		}
-
-		return listPro;
+			return repo.findAll();
 	}
 
 	@Override
 	public Producto BusquedaPorId(Integer id) {
 
-		Producto p = new Producto();
+		//Producto p = new Producto();
 
 		if (id < 0 && id > listar().size()) {
 			System.out.println("Producto no encontrado");
 		}
 
-		try (Connection conn = DBConnection.getConnection()) {
+			//p = repo.findId(id);
 
-			ProductRepository impl = new ProductRepositoryImpl(conn);
-
-			p = impl.findId(id);
-
-		} catch (Exception e) {
-			e.printStackTrace();
-		}
-
-		return p;
+		return repo.findId(id);
 	}
 	
 	
 	public Producto BusquedaPorSKU(String sku) {
 
-		Producto p = new Producto();
 
 		if (sku == null || sku.isBlank()) {
 			System.out.println("Producto no encontrado");
 		}
+		
 
-		try (Connection conn = DBConnection.getConnection()) {
-
-			ProductRepository impl = new ProductRepositoryImpl(conn);
-
-			p = impl.findSKU(sku);
-
-		} catch (Exception e) {
-			e.printStackTrace();
-		}
-
-		return p;
+		return  repo.findSKU(sku);
 	}
 	
 
@@ -92,31 +67,15 @@ public class ProductServicesImpl implements ProductServices {
 		product.setStock(p.getStock());
 		product.setCategoria(p.getCategoria());
 		
-		try ( Connection conn = DBConnection.getConnection()){
-			
-			ProductRepository Impl = new ProductRepositoryImpl(conn);
-			Impl.save(product);
-			
-		} catch (Exception e) {
-			e.printStackTrace();
-		}
-		
+			repo.save(product);
 
 	}
 
 	@Override
 	public void DeleteProduct(Integer id) {
-		
-		try(Connection conn = DBConnection.getConnection()){
 			
-			ProductRepository impl = new ProductRepositoryImpl(conn);
+			repo.softDeleteById(id);
 			
-			impl.softDeleteById(id);
-			
-		}catch(SQLException e) {
-			e.printStackTrace();
-		}
-
 	}
 
 	@Override
@@ -131,36 +90,19 @@ public class ProductServicesImpl implements ProductServices {
 		product.setStock(p.getStock());
 		product.setCategoria(p.getCategoria());
 	    product.setId(p.getId());
-		try ( Connection conn = DBConnection.getConnection()){
+	    
 			
-			ProductRepository Impl = new ProductRepositoryImpl(conn);
-			Impl.update(product);
+			repo.update(product);
 			
-		} catch (Exception e) {
-			e.printStackTrace();
-		}
-	
-
 	}
 	
 	@Override
 	public void AddStock(String sku, Integer nuevoStock) {
-
 		Producto pSku = BusquedaPorSKU(sku);
 		pSku.addStock(nuevoStock);
-		
-		try(Connection conn = DBConnection.getConnection()) {
-			
-			ProductRepository Impl = new ProductRepositoryImpl(conn);
-			Impl.addStock(sku, pSku.getStock());
-		} catch (Exception e) {
-			e.printStackTrace();
-		}
-		
-		
-		
 
-		
+		repo.addStock(sku, pSku.getStock());
+
 	}
 
 
@@ -183,7 +125,7 @@ public class ProductServicesImpl implements ProductServices {
 		
 		}
 
-		// Producto descriopción si puede estar vacio (null)
+		// Producto descripción sí puede estar vacio (null)
 
 		ValidacionesSimples(p, errores, utils);		
 

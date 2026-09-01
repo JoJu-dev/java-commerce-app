@@ -8,7 +8,7 @@ import code.figueroa.dto.request.PersonaDTO;
 import code.figueroa.dto.request.UsuarioDTO;
 import code.figueroa.models.usuario.Usuario;
 import code.figueroa.services.user.UserServices;
-import code.figueroa.services.user.UserServicesImpl;
+import jakarta.inject.Inject;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -18,8 +18,12 @@ import jakarta.servlet.http.HttpServletResponse;
 @WebServlet({ "/Usuario/Actualizar", "/UpdateUserServlet" })
 public class UpdateUserServlet extends HttpServlet {
 	private static final long serialVersionUID = 1L;
-	private static final UserServices userImpl = new UserServicesImpl();
-
+	
+	
+	@Inject
+	UserServices userImpl;
+	
+	
 	public UpdateUserServlet() {
 		super();
 	}
@@ -55,12 +59,11 @@ public class UpdateUserServlet extends HttpServlet {
 		PersonaDTO perDTO = new PersonaDTO(name,lastName,dateOfBirth);
 		UsuarioDTO userDTO = new UsuarioDTO(id, nickName, email, password, confirmPassword, rol,perDTO ); 
 		
-		UserServices userServices = new UserServicesImpl();
-		Map<String, String> errores = userServices.userValidation(userDTO);
+		Map<String, String> errores = userImpl.userValidation(userDTO);
 		
 	if (errores.isEmpty()) {
 		
-		    userServices.UpdeteUser(userDTO);
+			userImpl.UpdeteUser(userDTO);
 			response.sendRedirect(request.getContextPath() + "/Usuario/DatosUsuario");
 			
 

@@ -6,7 +6,7 @@ import java.util.Map;
 import code.figueroa.dto.request.PersonaDTO;
 import code.figueroa.dto.request.UsuarioDTO;
 import code.figueroa.services.user.UserServices;
-import code.figueroa.services.user.UserServicesImpl;
+import jakarta.inject.Inject;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -17,6 +17,10 @@ import jakarta.servlet.http.HttpServletResponse;
 public class RegistroServlet extends HttpServlet {
 	private static final long serialVersionUID = 1L;
 
+	@Inject
+	UserServices userImpl;
+	
+	
 	public RegistroServlet() {
 		super();
 
@@ -46,15 +50,13 @@ public class RegistroServlet extends HttpServlet {
 				? Integer.parseInt(request.getParameter("rol"))
 				: 0;
 		
-	   UserServices servicesImpl = new UserServicesImpl();
-	   
 	   PersonaDTO perDTO = new PersonaDTO(name,lastName, dateOfBirth);
 	   UsuarioDTO userDTO = new UsuarioDTO(nickName,email , password, confirmPassword, rol,perDTO);
 	   
-		Map<String, String> errores = servicesImpl.userValidation(userDTO);
+		Map<String, String> errores = userImpl.userValidation(userDTO);
 		if (errores.isEmpty()) {
 			
-			servicesImpl.addUsuario(userDTO);
+			userImpl.addUsuario(userDTO);
 			response.sendRedirect(request.getContextPath() + "/Usuario/DatosUsuario");
 		
 		} else {

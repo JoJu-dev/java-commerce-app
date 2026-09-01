@@ -3,7 +3,7 @@ package code.figueroa.controllers.servlet.user;
 import java.io.IOException;
 
 import code.figueroa.services.user.UserServices;
-import code.figueroa.services.user.UserServicesImpl;
+import jakarta.inject.Inject;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -15,6 +15,9 @@ public class DatosUsusarioServlet extends HttpServlet {
 	private static final long serialVersionUID = 1L;
 
 
+	@Inject
+	UserServices usuarioList;
+	
     public DatosUsusarioServlet() {
         super();
 
@@ -25,7 +28,6 @@ public class DatosUsusarioServlet extends HttpServlet {
 	protected void doGet(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
 
-		UserServices usuarioList = new UserServicesImpl();
 		request.setAttribute("listaUsuarios",  usuarioList.listar());
 
 		getServletContext().getRequestDispatcher("/WEB-INF/views/usuarios/DatosUsuario.jsp").forward(request, response);

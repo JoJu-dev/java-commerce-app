@@ -11,10 +11,15 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
+import javax.sql.DataSource;
+
 import code.figueroa.models.usuario.Rol;
 import code.figueroa.models.usuario.Usuario;
+import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.inject.Inject;
 
 
+@ApplicationScoped
 public class UserRepositoryImpl implements UsuarioRepository {
 
 	private static String listarUsuariosSQL = "\r\n"
@@ -37,20 +42,17 @@ public class UserRepositoryImpl implements UsuarioRepository {
 	
 	private static String softDelete = "UPDATE usuario SET activo = 0  WHERE id_user = ?";
 	
-
-	private Connection connection;
-
-	public UserRepositoryImpl(Connection conn) {
-		this.connection = conn;
-	}
-
+	
+	@Inject
+	private DataSource dataSource;
 
 	@Override
 	public List<Usuario> findAll() {
 
 		List<Usuario> userList = new ArrayList<Usuario>();
 
-		try (PreparedStatement stmt = connection.prepareStatement(listarUsuariosSQL);
+		try (Connection conn = dataSource.getConnection();
+				PreparedStatement stmt = conn.prepareStatement(listarUsuariosSQL);
 				ResultSet rs = stmt.executeQuery();) {
 
 			while (rs.next()) {
@@ -70,7 +72,8 @@ public class UserRepositoryImpl implements UsuarioRepository {
 	public Usuario findId(Integer id) {
 		Usuario user = new Usuario();
 
-		try (PreparedStatement stmt = connection.prepareStatement(BuscarUsuarioPorId)) {
+		try (Connection conn = dataSource.getConnection();
+				PreparedStatement stmt = conn.prepareStatement(BuscarUsuarioPorId)) {
 			stmt.setInt(1, id);
 			try (ResultSet rs = stmt.executeQuery()) {
 
@@ -92,7 +95,8 @@ public class UserRepositoryImpl implements UsuarioRepository {
 	@Override
 	public void save(Usuario u) {
 
-		try (PreparedStatement stmt = connection.prepareStatement(InsertarUsuario, Statement.RETURN_GENERATED_KEYS)) {
+		try (Connection conn = dataSource.getConnection();
+				PreparedStatement stmt = conn.prepareStatement(InsertarUsuario, Statement.RETURN_GENERATED_KEYS)) {
 			stmt.setString(1, u.getNombre());
 			stmt.setString(2, u.getApellido());
 			Date getFechaNacimientoSQLDate = Date.valueOf(u.getFechaNacimiento()); // Convertir tipo localDate -> tipo
@@ -120,7 +124,8 @@ public class UserRepositoryImpl implements UsuarioRepository {
 	@Override
 	public void update(Usuario u) {
 
-		try (PreparedStatement stmt = connection.prepareStatement(UpdateUsuario);) {
+		try (Connection conn = dataSource.getConnection();
+				PreparedStatement stmt = conn.prepareStatement(UpdateUsuario);) {
 
 			stmt.setString(1, u.getNombre());
 			stmt.setString(2, u.getApellido());
@@ -145,12 +150,10 @@ public class UserRepositoryImpl implements UsuarioRepository {
 
 	@Override
 	public void softDeleteById(Integer id) {
-		 try (
-			PreparedStatement stmt = connection.prepareStatement(softDelete)	
-			){
+		try (Connection conn = dataSource.getConnection(); PreparedStatement stmt = conn.prepareStatement(softDelete)) {
 			stmt.setInt(1, id);
 			stmt.executeUpdate();
-			
+
 		} catch (SQLException e) {
 			e.printStackTrace();
 		}
@@ -159,16 +162,17 @@ public class UserRepositoryImpl implements UsuarioRepository {
 	@Override
 	public Usuario findByEmail(String email) {
 		Usuario user = null;
-		
-		try (PreparedStatement stmt = connection.prepareStatement(BuscarUsuarioPorEmail);) {
+
+		try (Connection conn = dataSource.getConnection();
+				PreparedStatement stmt = conn.prepareStatement(BuscarUsuarioPorEmail);) {
 			stmt.setString(1, email);
 
 			try (ResultSet rs = stmt.executeQuery();) {
 
-				if(rs.next()) {
-				    user = createUserObject(rs);	
+				if (rs.next()) {
+					user = createUserObject(rs);
 				}
-				
+
 			} catch (SQLException e) {
 				e.printStackTrace();
 			}
@@ -177,7 +181,7 @@ public class UserRepositoryImpl implements UsuarioRepository {
 
 			e.printStackTrace();
 		}
-		
+
 		return user;
 	}
 

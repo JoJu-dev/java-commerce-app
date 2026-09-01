@@ -6,9 +6,14 @@ import org.apache.commons.validator.routines.EmailValidator;
 
 import code.figueroa.models.usuario.Usuario;
 import code.figueroa.services.user.UserServices;
-import code.figueroa.services.user.UserServicesImpl;
+import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.inject.Inject;
 
+@ApplicationScoped
 public class EmailValidate {
+	
+	@Inject
+	UserServices userImpl;
 
 	private static String dominiosGmail[] = { "@gmail.com", "@hotmail.com", "@outlook.com", ".com.gt", ".gt" };
 
@@ -49,7 +54,7 @@ public class EmailValidate {
 	}
 	
 	public String existEmail(String email) {
-		UserServices userImpl = new UserServicesImpl();
+		//UserServices userImpl = new UserServicesImpl();
 		
 		Optional<Usuario> getEmail = userImpl.buscarPorCorreo(email);
 		
@@ -64,7 +69,7 @@ public class EmailValidate {
 	
 	public boolean isExistEmail(String email) {
 		
-		UserServices userImpl = new UserServicesImpl();
+		//UserServices userImpl = new UserServicesImpl();
 		
 		Optional<Usuario> getEmail = userImpl.buscarPorCorreo(email);
 		

@@ -1,5 +1,6 @@
 package code.figueroa.controllers.servlet.product;
 
+import jakarta.inject.Inject;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -15,29 +16,28 @@ import code.figueroa.dto.request.ProductoDTO;
 import code.figueroa.models.producto.Categoria;
 import code.figueroa.models.producto.Producto;
 import code.figueroa.services.category.CategoryServices;
-import code.figueroa.services.category.CategoryServicesImpl;
 import code.figueroa.services.product.ProductServices;
-import code.figueroa.services.product.ProductServicesImpl;
 
 
 @WebServlet({"/Producto/Actualizar","/ActualizarProductoServlet"})
 public class ActualizarProductoServlet extends HttpServlet {
 	private static final long serialVersionUID = 1L;
-       
+    
+	 @Inject 
+	 private ProductServices impl;
+	 @Inject
+	 CategoryServices cateImpl;
   
     public ActualizarProductoServlet() {
         super();
     }
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-			var id= Integer.parseInt(request.getParameter("id"));
-			
-			ProductServicesImpl impl = new ProductServicesImpl();
-			
+			var id= Integer.parseInt(request.getParameter("id"));		
+		
 			if(id != 0) {
 				Producto p = impl.BusquedaPorId(id);
 				request.setAttribute("producto", p);
-				CategoryServices cate = new CategoryServicesImpl();
-				request.setAttribute("cate", cate.findAll());
+				request.setAttribute("cate", cateImpl.findAll());
 				request.getRequestDispatcher("/WEB-INF/views/productos/EditarProducto.jsp").forward(request, response);
 			}
 	
@@ -51,10 +51,7 @@ public class ActualizarProductoServlet extends HttpServlet {
 		var precio = (request.getParameter("precio") == null || request.getParameter("precio").trim().isEmpty()) ? new BigDecimal(0) : new BigDecimal(request.getParameter("precio"));
 		var stock = (request.getParameter("stock") == null || request.getParameter("stock").trim().isEmpty()) ? 0 : Integer.parseInt(request.getParameter("stock"));
 		var idCategoria = (request.getParameter("categoria") == null ) ? 0 : Integer.parseInt(request.getParameter("categoria"));
-	    
-			
-		ProductServices impl = new ProductServicesImpl();
-		
+
 		Categoria cate = new Categoria();
 		cate.setId(idCategoria);
 		

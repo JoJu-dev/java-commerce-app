@@ -1,6 +1,7 @@
 package code.figueroa.services.shoppingcart;
 
 import java.util.HashMap;
+
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -10,11 +11,18 @@ import code.figueroa.models.carrito.ItemCarrito;
 import code.figueroa.models.producto.Producto;
 import code.figueroa.services.product.ProductServices;
 import code.figueroa.services.product.ProductServicesImpl;
+import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.inject.Inject;
 
+@ApplicationScoped
 public class ShoppingCartServicesImpl implements ShoppingCartServices {
 
+	@Inject
 	private Carrito carrito;
 
+	public ShoppingCartServicesImpl() {
+	}
+	//Constructor para test
 	public ShoppingCartServicesImpl(Carrito carrito) {
 		this.carrito = carrito;
 	}
@@ -22,9 +30,9 @@ public class ShoppingCartServicesImpl implements ShoppingCartServices {
 	@Override
 	public void addItem(ItemCarrito item) {
 
-		List<ItemCarrito> carritoList = this.carrito.listarCarrito();
-		if (carritoList.contains(item)) {
-			Optional<ItemCarrito> nuevoItem = carritoList.stream()
+		if (this.carrito.listarCarrito().contains(item)) {
+			
+			Optional<ItemCarrito> nuevoItem = this.carrito.getCarrito().stream()
 					.filter(c -> c.getProducto().getSku().equals(item.getProducto().getSku())).findAny();
 			if (nuevoItem.isPresent()) {
 				ItemCarrito itemCar = nuevoItem.get();
@@ -32,7 +40,7 @@ public class ShoppingCartServicesImpl implements ShoppingCartServices {
 			}
 		} else {
 
-			carritoList.add(item);
+			this.carrito.listarCarrito().add(item);
 		}
 	}
 

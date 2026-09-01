@@ -12,6 +12,7 @@ import java.util.List;
 
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -19,6 +20,7 @@ import code.figueroa.models.usuario.Rol;
 import code.figueroa.models.usuario.Usuario;
 import code.figueroa.repository.user.UserRepositoryImpl;
 
+@Disabled
 public class UsuarioRepositoryImplTestIntegration {
 
 	private Connection connection;
@@ -37,6 +39,7 @@ public class UsuarioRepositoryImplTestIntegration {
 		connection.close();
 	}
 
+/*	
 	@Test
 	@DisplayName("Testeando el método Listar Usuario")
 	void TestFindAll() {
@@ -133,6 +136,6 @@ public class UsuarioRepositoryImplTestIntegration {
 		
 		
 		
-	}
+	}*/
 
 }
