@@ -140,16 +140,15 @@ Encargada de:
 
 ---
 
-# 🔐 Módulo actual: Migración de scriptles a JSTL
-
-Actualmente, el sistema ha sustituido el uso de Scriptlets por JSTL y Expression Language (EL) en las vistas JSP.
-
-- Uso de etiquetas JSTL como:
-- `<c:forEach>`
-- `<c:if>`
-- `<c:out>`
-- Uso de Expression Language (`${}`) para acceder a los datos enviados desde los servlets.
-
+# 🔐 Módulo actual: Integracion de Context Dependenci Injection
+Se implemento CDI para gestionar automáticamente las dependencias entre los diferentes componentes de la aplicación.e- Características implementadas
+- Inyección de dependencias entre componentes.
+- Gestión del ciclo de vida de los objetos mediante CDI.
+- Desacoplamiento entre las diferentes capas de la aplicación.
+- Inyección de servicios y componentes en los Servlets.
+- Uso de anotaciones CDI para declarar componentes administrados por el contenedor.
+- Reducción de la creación manual de instancias mediante new.
+- Preparación de la arquitectura para una futura migración hacia frameworks como Spring y Spring Boot.
 
 ---
 
@@ -208,6 +207,16 @@ Actualmente, el sistema ha sustituido el uso de Scriptlets por JSTL y Expression
 - Calcular subtotales y total general.
 - Validar datos ingresados mediante formularios.
 - Mantener control de cantidades y costos asociados.
+
+## 🔵 Fase 6 -  Migración de scriptles a JSTL
+
+Actualmente, el sistema ha sustituido el uso de Scriptlets por JSTL y Expression Language (EL) en las vistas JSP.
+
+- Uso de etiquetas JSTL como:
+- `<c:forEach>`
+- `<c:if>`
+- `<c:out>`
+- Uso de Expression Language (`${}`) para acceder a los datos enviados desde los servlets.
 
 ---
 
