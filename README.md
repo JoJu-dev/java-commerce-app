@@ -141,7 +141,8 @@ Encargada de:
 ---
 
 # 🔐 Módulo actual: Integracion de Context Dependenci Injection
-Se implemento CDI para gestionar automáticamente las dependencias entre los diferentes componentes de la aplicación.e- Características implementadas
+Se implemento CDI para gestionar automáticamente las dependencias entre los diferentes componentes de la aplicación.e
+- Características implementadas
 - Inyección de dependencias entre componentes.
 - Gestión del ciclo de vida de los objetos mediante CDI.
 - Desacoplamiento entre las diferentes capas de la aplicación.
@@ -149,6 +150,13 @@ Se implemento CDI para gestionar automáticamente las dependencias entre los dif
 - Uso de anotaciones CDI para declarar componentes administrados por el contenedor.
 - Reducción de la creación manual de instancias mediante new.
 - Preparación de la arquitectura para una futura migración hacia frameworks como Spring y Spring Boot.
+
+Testing
+- Implementación de Unit test utilizando Mockito para crear y configurar objetos simulados.
+- Utiliza la estructura de las pruebas:
+    - `Given:` se prepara el escenario de prueba, configurando los datos necesarios y los comportamientos de los mocks.
+    - `When:` se ejecuta el método o funcionalidad que se desea probar.
+    - `Then:` se verifican los resultados obtenidos y el comportamiento esperado de la aplicación.
 
 ---
 
