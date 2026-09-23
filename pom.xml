@@ -137,6 +137,14 @@
 			<scope>compile</scope>
 		</dependency>
 
+		<!-- Hibernate ORM -->
+		<dependency>
+			<groupId>org.hibernate.orm</groupId>
+			<artifactId>hibernate-core</artifactId>
+			<version>7.4.10.Final</version>
+		</dependency>
+
+
 	</dependencies>
 
 	<!-- Paso Dos: Agrgamos plugins -->
