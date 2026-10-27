@@ -9,10 +9,12 @@ import java.util.List;
 
 import javax.sql.DataSource;
 
+import code.figueroa.config.qualifier.RepositoryJdbc;
+import code.figueroa.config.qualifier.RepositoryJpa;
 import code.figueroa.models.usuario.Rol;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
-
+@RepositoryJdbc
 @ApplicationScoped
 public class RolRepositoryImpl implements RolRepository{
 	
