@@ -2,17 +2,38 @@ package code.figueroa.models.usuario;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.util.jar.Attributes.Name;
+
+import org.hibernate.annotations.CreationTimestamp;
 
 import code.figueroa.validation.stringutils.EncriptPassword;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
 
+@Entity
+@Table(name="usuario")
 public class Usuario extends Persona {
+	
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	@Column(name = "id_user")
 	private Integer id;
 	private String nickName;
+	@CreationTimestamp
+	@Column(name="fechaRegistro")
 	private LocalDateTime horaRegistroUsiario;
 	private String correo;
+	@Column(name="pass_word")
 	private String password;
 	private boolean activo; // 1:(true) Activo, 0 (false)inactivo
+	@ManyToOne(fetch = FetchType.LAZY)
+	@JoinColumn(name="id_rol") //join establece el campo donde se concreta la relacion entre rol y usuario
 	private Rol rol;
 
 	public Usuario() {
@@ -37,7 +58,7 @@ public class Usuario extends Persona {
 		this.nickName = nickName;
 		this.correo = correo;
 		this.password = password;
-		this.horaRegistroUsiario = LocalDateTime.now();
+	    this.horaRegistroUsiario = LocalDateTime.now();
 		this.activo = true;
 		this.rol = rol;
 
@@ -105,7 +126,7 @@ public class Usuario extends Persona {
 	}
 
 	public boolean acceso(String correo, String password) {
-		boolean passwordEquals = EncriptPassword.matches(password,this.getPassword());;
+		boolean passwordEquals = EncriptPassword.matches(password,this.getPassword());
 		return this.getCorreo().equals(correo) &&  passwordEquals;
 	}
 
