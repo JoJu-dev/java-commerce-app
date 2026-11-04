@@ -2,10 +2,25 @@ package code.figueroa.models.producto;
 
 import java.util.Objects;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jdk.jfr.Name;
+
+@Entity
+@Table(name="categoria")
 public class Categoria {
 
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	@Column(name="id_cate")
 	private Integer id;
+	@Column(name="nombre_cate")
 	private String nombre;
+	@Column(name="descripcion_cate")
 	private String descripcion;
 	
 	public Categoria() {}
