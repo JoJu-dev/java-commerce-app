@@ -3,6 +3,8 @@
 <persistence-unit name="ecomerceJPA" transaction-type="RESOURCE_LOCAL">>
 <class>code.figueroa.models.usuario.Rol</class>
 <class>code.figueroa.models.usuario.Usuario</class>
+<class>code.figueroa.models.producto.Categoria</class>
+
  <properties>
 
 	<property name="jakarta.persistence.jdbc.driver"
