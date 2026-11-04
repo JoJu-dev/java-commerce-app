@@ -52,7 +52,6 @@ public class UserRepositoryJpaImpl implements UsuarioRepository {
 
 	@Override
 	public void update(Usuario t) {
-		System.out.println("Método Update");
 		EntityManager em = util.getEntityManager();
 		
 		Usuario us = em.find(Usuario.class, t.getId());
@@ -71,7 +70,6 @@ public class UserRepositoryJpaImpl implements UsuarioRepository {
 
 	@Override
 	public void softDeleteById(Integer id) {
-		System.out.println("MÉTODO SOFTDELETE");
 		EntityManager em = util.getEntityManager();
 		
 		Usuario user = findId(id);
