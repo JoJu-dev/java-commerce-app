@@ -13,6 +13,7 @@ import java.util.List;
 
 import javax.sql.DataSource;
 
+import code.figueroa.config.qualifier.RepositoryJdbc;
 import code.figueroa.models.usuario.Rol;
 import code.figueroa.models.usuario.Usuario;
 import jakarta.enterprise.context.ApplicationScoped;
@@ -20,6 +21,7 @@ import jakarta.inject.Inject;
 
 
 @ApplicationScoped
+@RepositoryJdbc
 public class UserRepositoryImpl implements UsuarioRepository {
 
 	private static String listarUsuariosSQL = "\r\n"
