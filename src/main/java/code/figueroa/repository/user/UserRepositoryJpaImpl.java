@@ -37,7 +37,9 @@ public class UserRepositoryJpaImpl implements UsuarioRepository {
 
 	@Override
 	public void save(Usuario t) {
-		// TODO Auto-generated method stub
+		EntityManager em = util.getEntityManager();
+
+		em.persist(t);
 
 	}
 
