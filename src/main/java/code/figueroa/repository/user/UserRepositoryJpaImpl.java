@@ -2,14 +2,29 @@ package code.figueroa.repository.user;
 
 import java.util.List;
 
+import code.figueroa.config.qualifier.RepositoryJpa;
+import code.figueroa.database.JpaUtil;
 import code.figueroa.models.usuario.Usuario;
+import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.inject.Inject;
+import jakarta.persistence.EntityManager;
 
+@RepositoryJpa
+@ApplicationScoped
 public class UserRepositoryJpaImpl implements UsuarioRepository {
 
+	@Inject 
+	private JpaUtil util;
+	
 	@Override
 	public List<Usuario> findAll() {
-		// TODO Auto-generated method stub
-		return null;
+		EntityManager em = util.getEntityManager();
+		
+		List<Usuario> list = em.createQuery("SELECT u FROM Usuario u JOIN FETCH u.rol WHERE u.activo=:activo",Usuario.class).
+				setParameter("activo", true)
+				.getResultList();
+		
+		return list;
 	}
 
 	@Override
