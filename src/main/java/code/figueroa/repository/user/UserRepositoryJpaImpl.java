@@ -13,42 +13,44 @@ import jakarta.persistence.EntityManager;
 @ApplicationScoped
 public class UserRepositoryJpaImpl implements UsuarioRepository {
 
-	@Inject 
+	@Inject
 	private JpaUtil util;
+
 	
 	@Override
 	public List<Usuario> findAll() {
 		EntityManager em = util.getEntityManager();
-		
-		List<Usuario> list = em.createQuery("SELECT u FROM Usuario u JOIN FETCH u.rol WHERE u.activo=:activo",Usuario.class).
-				setParameter("activo", true)
-				.getResultList();
-		
+
+		List<Usuario> list = em
+				.createQuery("SELECT u FROM Usuario u JOIN FETCH u.rol WHERE u.activo=:activo", Usuario.class)
+				.setParameter("activo", true).getResultList();
+
 		return list;
 	}
 
 	@Override
 	public Usuario findId(Integer id) {
-		// TODO Auto-generated method stub
-		return null;
+		EntityManager em = util.getEntityManager();
+		Usuario usuarioId = em.find(Usuario.class, id);
+		return usuarioId;
 	}
 
 	@Override
 	public void save(Usuario t) {
 		// TODO Auto-generated method stub
-		
+
 	}
 
 	@Override
 	public void update(Usuario t) {
 		// TODO Auto-generated method stub
-		
+
 	}
 
 	@Override
 	public void softDeleteById(Integer id) {
 		// TODO Auto-generated method stub
-		
+
 	}
 
 	@Override
