@@ -4,6 +4,7 @@
 <class>code.figueroa.models.usuario.Rol</class>
 <class>code.figueroa.models.usuario.Usuario</class>
 <class>code.figueroa.models.producto.Categoria</class>
+<class>code.figueroa.models.producto.Producto</class>
 
  <properties>
 
