@@ -8,6 +8,7 @@ import code.figueroa.models.usuario.Usuario;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.NoResultException;
 
 @RepositoryJpa
 @ApplicationScoped
@@ -51,8 +52,11 @@ public class UserRepositoryJpaImpl implements UsuarioRepository {
 
 	@Override
 	public void update(Usuario t) {
+		System.out.println("Método Update");
 		EntityManager em = util.getEntityManager();
-
+		
+		Usuario us = em.find(Usuario.class, t.getId());
+        t.updateActivo(us.getActivo());
 		try {
 			
 			em.getTransaction().begin();
@@ -67,7 +71,7 @@ public class UserRepositoryJpaImpl implements UsuarioRepository {
 
 	@Override
 	public void softDeleteById(Integer id) {
-
+		System.out.println("MÉTODO SOFTDELETE");
 		EntityManager em = util.getEntityManager();
 		
 		Usuario user = findId(id);
@@ -91,10 +95,17 @@ public class UserRepositoryJpaImpl implements UsuarioRepository {
 	@Override
 	public Usuario findByEmail(String email) {
 		EntityManager em = util.getEntityManager();
-		Usuario gmailUser = em
-				.createQuery("SELECT u FROM Usuario u JOIN FETCH u.rol WHERE u.activo =:activo AND  u.correo =:correo",
-						Usuario.class)
-				.setParameter("activo", true).setParameter("correo", email).getSingleResult();
+		Usuario gmailUser = null;
+				
+		try {
+			gmailUser = em
+					.createQuery("SELECT u FROM Usuario u JOIN FETCH u.rol WHERE u.activo =:activo AND  u.correo =:correo",
+							Usuario.class)
+					.setParameter("activo", true).setParameter("correo", email).getSingleResult();
+			
+		} catch (NoResultException e) {
+			gmailUser = null;
+		}
 		return gmailUser;
 	}
 
