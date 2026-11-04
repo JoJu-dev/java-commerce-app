@@ -67,8 +67,12 @@ public class UserRepositoryJpaImpl implements UsuarioRepository {
 
 	@Override
 	public Usuario findByEmail(String email) {
-		// TODO Auto-generated method stub
-		return null;
+		EntityManager em = util.getEntityManager();
+		Usuario gmailUser = em
+				.createQuery("SELECT u FROM Usuario u JOIN FETCH u.rol WHERE u.activo =:activo AND  u.correo =:correo",
+						Usuario.class)
+				.setParameter("activo", true).setParameter("correo", email).getSingleResult();
+		return gmailUser;
 	}
 
 }
