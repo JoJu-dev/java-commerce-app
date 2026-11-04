@@ -53,7 +53,15 @@ public class UserRepositoryJpaImpl implements UsuarioRepository {
 
 	@Override
 	public void softDeleteById(Integer id) {
-		// TODO Auto-generated method stub
+
+		EntityManager em = util.getEntityManager();
+		
+		Usuario user = findId(id);
+		if(user != null) {
+			user.updateActivo(false);
+			em.merge(user);
+		}
+
 
 	}
 
