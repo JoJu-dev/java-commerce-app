@@ -45,7 +45,9 @@ public class UserRepositoryJpaImpl implements UsuarioRepository {
 
 	@Override
 	public void update(Usuario t) {
-		// TODO Auto-generated method stub
+		EntityManager em = util.getEntityManager();
+
+		em.merge(t);
 
 	}
 
