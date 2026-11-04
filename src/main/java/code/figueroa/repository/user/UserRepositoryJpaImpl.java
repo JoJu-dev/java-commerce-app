@@ -39,16 +39,30 @@ public class UserRepositoryJpaImpl implements UsuarioRepository {
 	public void save(Usuario t) {
 		EntityManager em = util.getEntityManager();
 
-		em.persist(t);
-
+		try {
+            em.getTransaction().begin();
+			em.persist(t);
+            em.getTransaction().commit();
+		} catch (Exception e) {
+			em.getTransaction().rollback();
+			e.printStackTrace();
+		}
 	}
 
 	@Override
 	public void update(Usuario t) {
 		EntityManager em = util.getEntityManager();
 
-		em.merge(t);
-
+		try {
+			
+			em.getTransaction().begin();
+			em.merge(t);
+			em.getTransaction().commit();
+			
+		} catch (Exception e) {
+			em.getTransaction().rollback();
+			e.printStackTrace();
+		}
 	}
 
 	@Override
@@ -59,7 +73,16 @@ public class UserRepositoryJpaImpl implements UsuarioRepository {
 		Usuario user = findId(id);
 		if(user != null) {
 			user.updateActivo(false);
-			em.merge(user);
+			
+			try {
+				em.getTransaction().begin();
+				em.merge(user);
+				em.getTransaction().commit();
+			} catch (Exception e) {
+				em.getTransaction().rollback();
+				e.printStackTrace();
+			}
+			
 		}
 
 
