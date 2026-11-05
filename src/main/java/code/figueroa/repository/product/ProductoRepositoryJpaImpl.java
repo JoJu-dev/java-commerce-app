@@ -50,7 +50,7 @@ public class ProductoRepositoryJpaImpl implements ProductRepository{
 	
 		EntityManager em = util.beanEntity();
 		
-		Producto p = em.find(Producto.class, t);
+		Producto p = em.find(Producto.class, t.getId());
 		
 		t.setActivo(p.getActivo());
 		try {
