@@ -47,26 +47,43 @@ public class ProductoRepositoryJpaImpl implements ProductRepository{
 
 	@Override
 	public void update(Producto t) {
-	
+
 		EntityManager em = util.beanEntity();
-		
+
 		Producto p = em.find(Producto.class, t.getId());
-		
-		t.setActivo(p.getActivo());
-		try {
-			em.getTransaction().begin();
-			em.merge(t);
-			em.getTransaction().commit();
-		} catch (Exception e) {
-			em.getTransaction().rollback();
-			e.printStackTrace();
+
+		if (p != null) {
+			t.setActivo(p.getActivo());
+			try {
+				em.getTransaction().begin();
+				em.merge(t);
+				em.getTransaction().commit();
+			} catch (Exception e) {
+				em.getTransaction().rollback();
+				e.printStackTrace();
+			}
 		}
 	}
 
 	@Override
 	public void softDeleteById(Integer id) {
-		// TODO Auto-generated method stub
 		
+
+		EntityManager em = util.beanEntity();
+
+		Producto p = em.find(Producto.class,id);
+
+		if (p != null) {
+			p.setActivo(false);
+			try {
+				em.getTransaction().begin();
+				em.merge(p);
+				em.getTransaction().commit();
+			} catch (Exception e) {
+				em.getTransaction().rollback();
+				e.printStackTrace();
+			}
+		}
 	}
 
 	@Override
