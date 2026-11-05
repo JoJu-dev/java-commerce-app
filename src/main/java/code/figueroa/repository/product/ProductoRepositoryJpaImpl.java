@@ -27,8 +27,9 @@ public class ProductoRepositoryJpaImpl implements ProductRepository{
 
 	@Override
 	public Producto findId(Integer id) {
-		// TODO Auto-generated method stub
-		return null;
+		EntityManager em = util.beanEntity();
+		Producto p = em.find(Producto.class, id);
+		return p;
 	}
 
 	@Override
