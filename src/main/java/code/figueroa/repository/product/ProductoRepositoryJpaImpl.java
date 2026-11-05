@@ -34,14 +34,33 @@ public class ProductoRepositoryJpaImpl implements ProductRepository{
 
 	@Override
 	public void save(Producto t) {
-		// TODO Auto-generated method stub
-		
+		EntityManager em = util.beanEntity();
+		try {
+			em.getTransaction().begin();
+			em.persist(t);
+			em.getTransaction().commit();
+		} catch (Exception e) {
+			em.getTransaction().rollback();
+			e.printStackTrace();
+		}
 	}
 
 	@Override
 	public void update(Producto t) {
-		// TODO Auto-generated method stub
+	
+		EntityManager em = util.beanEntity();
 		
+		Producto p = em.find(Producto.class, t);
+		
+		t.setActivo(p.getActivo());
+		try {
+			em.getTransaction().begin();
+			em.merge(t);
+			em.getTransaction().commit();
+		} catch (Exception e) {
+			em.getTransaction().rollback();
+			e.printStackTrace();
+		}
 	}
 
 	@Override
