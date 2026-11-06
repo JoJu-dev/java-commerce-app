@@ -20,7 +20,8 @@ public class ProductoRepositoryJpaImpl implements ProductRepository{
 	public List<Producto> findAll() {
 		EntityManager em = util.beanEntity();
 		
-		List<Producto> lista = em.createQuery("SELECT p FROM Producto p JOIN FETCH p.categoria",Producto.class).getResultList();
+		List<Producto> lista = em.createQuery("SELECT p FROM Producto p JOIN FETCH p.categoria WHERE p.activo=:activo",Producto.class)
+				.setParameter("activo", true).getResultList();
 		
 		return lista;
 	}
