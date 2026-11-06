@@ -100,8 +100,23 @@ public class ProductoRepositoryJpaImpl implements ProductRepository{
 
 	@Override
 	public void addStock(String sku, Integer cantidad) {
-		// TODO Auto-generated method stub
-		
+		EntityManager em = util.beanEntity();
+		Producto p = findSKU(sku);
+
+		if (p != null) {
+			p.setActivo(true);
+			p.addStock(cantidad);
+
+			try {
+				em.getTransaction().begin();
+				em.persist(p);
+				em.getTransaction().commit();
+			} catch (Exception e) {
+				em.getTransaction().rollback();
+				e.printStackTrace();
+			}
+
+		}
 	}
 
 }
