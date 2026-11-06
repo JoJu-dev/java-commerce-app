@@ -88,8 +88,14 @@ public class ProductoRepositoryJpaImpl implements ProductRepository{
 
 	@Override
 	public Producto findSKU(String sku) {
-		// TODO Auto-generated method stub
-		return null;
+		EntityManager em = util.beanEntity();
+		Producto p = em
+				.createQuery(
+						"SELECT p FROM Producto JOIN FETCH p.categoria WHERE p.activo=:activo p.categoria=:categoria",
+						Producto.class)
+				.setParameter("activo", true).setParameter("categoria", sku).getSingleResultOrNull();
+
+		return p;
 	}
 
 	@Override
