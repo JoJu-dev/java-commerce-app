@@ -91,9 +91,9 @@ public class ProductoRepositoryJpaImpl implements ProductRepository{
 		EntityManager em = util.beanEntity();
 		Producto p = em
 				.createQuery(
-						"SELECT p FROM Producto JOIN FETCH p.categoria WHERE p.activo=:activo p.categoria=:categoria",
+						"SELECT p FROM Producto p JOIN FETCH p.categoria WHERE p.activo=:activo AND p.sku=:sku",
 						Producto.class)
-				.setParameter("activo", true).setParameter("categoria", sku).getSingleResultOrNull();
+				.setParameter("activo", true).setParameter("sku", sku).getSingleResultOrNull();
 
 		return p;
 	}
@@ -105,11 +105,11 @@ public class ProductoRepositoryJpaImpl implements ProductRepository{
 
 		if (p != null) {
 			p.setActivo(true);
-			p.addStock(cantidad);
+			p.setStock(cantidad);;
 
 			try {
 				em.getTransaction().begin();
-				em.persist(p);
+				em.merge(p);
 				em.getTransaction().commit();
 			} catch (Exception e) {
 				em.getTransaction().rollback();
