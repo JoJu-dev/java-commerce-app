@@ -1,300 +1,269 @@
-﻿# 🛒 Sistema Web Java MVC — Carrito de Compras en Evolución
+﻿# 🛒 Sistema Web Java MVC — Carrito de Compras
 
-![Java](https://img.shields.io/badge/Java-JavaEE-orange)
-![Arquitectura](https://img.shields.io/badge/Arquitectura-MVC-blue)
-![SQL Server](https://img.shields.io/badge/Base%20de%20Datos-SQLServer-red)
-![Testing](https://img.shields.io/badge/Testing-JUnit-green)
-![Estado](https://img.shields.io/badge/estado-en%20desarrollo-success)
+**Java EE / Jakarta EE · Servlets · JSP · JSTL · CDI · JDBC · JPA/Hibernate · SQL Server · JUnit 5 · Mockito**
 
----
+## 🚀 Sobre el proyecto
 
-# 🚀 Sobre este proyecto
+Sistema web de carrito de compras desarrollado con Java EE / Jakarta EE, enfocado en la construcción de una aplicación backend mediante tecnologías Java.
 
-Este proyecto es un sistema web desarrollado desde cero en JavaEE con el objetivo de construir un `carrito de compras`, aplicando una arquitectura backend escalable antes de migrar a frameworks como Spring Boot.
+Implementa una arquitectura MVC en capas, aplicando separación de responsabilidades, patrones de diseño, inyección de dependencias y persistencia relacional.
 
-El sistema no se enfoca en funcionalidades aisladas, sino en la construcción progresiva de una aplicación real, simulando un entorno de desarrollo empresarial.
+El objetivo es comprender los fundamentos del desarrollo backend antes de utilizar frameworks como Spring Boot, trabajando directamente con componentes como Servlets, sesiones HTTP, transacciones, JDBC y JPA.
 
-Actualmente el proyecto se encuentra en una fase inicial centrada en el módulo de usuarios, pero está diseñado para evolucionar hacia productos, carrito de compras.
+## 🔄 Desarrollo y documentación continua
 
----
+El proyecto se encuentra en desarrollo y mantenimiento continuo. Se realizan mejoras progresivas tanto en la implementación como en su documentación técnica.
 
-# 🎯 Objetivo del proyecto
+La documentación se ampliará gradualmente para ofrecer mayor detalle sobre la arquitectura, las funcionalidades, las configuraciones y los procedimientos de instalación, manteniendo actualizada la información conforme evoluciona el proyecto.
 
-El objetivo principal es comprender en profundidad cómo se construye un backend real en Java, incluyendo:
+## 📌 Estado actual
 
-- Flujo completo de peticiones HTTP
-- Manejo de sesiones
-- Arquitectura en capas (MVC)
-- Separación de responsabilidades
-- Persistencia en base de datos
-- Patrones de diseño backend
-- Testing unitario e integración
-- Escalabilidad del sistema
+El proyecto cuenta con los siguientes módulos y componentes:
 
-Todo esto antes de adoptar tecnologías como:
+-   **Usuarios y roles:** registro, consulta, edición, eliminación y asignación de roles.
+-   **Productos:** operaciones CRUD y persistencia en SQL Server.
+-   **Carrito de compras:** gestión de productos, cantidades y cálculo de subtotales y total mediante sesión HTTP.
+-   **Presentación:** vistas dinámicas con JSP, JSTL y Expression Language.
+-   **Seguridad:** hashing de contraseñas con BCrypt, filtros de autenticación y gestión de sesiones.
+-   **Persistencia:** implementaciones JDBC y JPA/Hibernate.
+-   **Testing:** pruebas unitarias de servicios con JUnit 5 y Mockito.
 
-- Spring Framework
-- Spring Boot
-- JPA / Hibernate
-- APIs REST
+## 🧱 Arquitectura
 
----
+El sistema utiliza una arquitectura MVC en capas, separando las responsabilidades de presentación, lógica de negocio y persistencia.
 
-# 🧱 Arquitectura 
+### 🔹 Flujo general
 
-El sistema sigue una arquitectura en capas inspirada en aplicaciones empresariales reales.
+text
 
-## 🔹 Flujo general
+```
+Usuario
+   ↓
+Vista (JSP / JSTL)
+   ↓
+Controlador (Servlet)
+   ↓
+DTO
+   ↓
+Service
+   ↓
+Repository / DAO
+   ↓
+SQL Server
 
-Usuario → Vista → Servlet → DTO → Service → DAO → SQL Server
+```
 
----
+### 🎨 Presentation — Capa de presentación
 
-## 🧠 Capa Modelo
-Representa el dominio del sistema:
+Responsable de generar las vistas dinámicas y presentar la información proporcionada por los controladores.
 
-- Usuario
-- Rol
-- Persona
+**Tecnologías y características:**
 
-Incluye:
-- Herencia
-- Encapsulamiento
-- Reglas de negocio
+-   JSP para la construcción de vistas dinámicas.
+-   JSTL para estructuras de control e iteraciones.
+-   Expression Language (EL) para acceder a los datos enviados desde los Servlets.
+-   HTML5, CSS3 y JavaScript para la interfaz de usuario.
+-   Sustitución de Scriptlets por JSTL y EL, evitando incorporar código Java directamente en las vistas.
 
----
+**Etiquetas utilizadas:**
 
-## 🎨 Capa Vista
-Interfaz de usuario:
+-   `<c:forEach>`: iteración sobre colecciones.
+-   `<c:if>`: evaluación de condiciones.
+-   `<c:out>`: presentación de datos.
 
-- HTML5
-- CSS3
-- JavaScript
-- JSP
+### 🎮 Controller — Capa de controladores
 
----
+Gestiona las peticiones HTTP mediante Servlets y coordina la comunicación entre las vistas y los servicios.
 
-## 🎮 Capa Controlador (Servlets)
-Responsable de:
+**Responsabilidades:**
 
-- Manejo de peticiones HTTP
-- Control de flujo
-- Gestión de sesiones
-- Coordinación entre capas
+-   Recepción y procesamiento de peticiones HTTP.
+-   Gestión de sesiones.
+-   Coordinación con la capa de servicios.
+-   Preparación de datos para las vistas.
+-   Redirección y navegación entre módulos.
 
----
+### 📦 DTO — Data Transfer Objects
 
-## 📦 DTO (Data Transfer Object)
+Se utilizan objetos de transferencia de datos para comunicar información entre controladores y servicios.
 
-El sistema utiliza DTOs para transferir datos entre la capa de controladores (Servlets) y la capa de servicios.
+**Características:**
 
-Responsable de:
+-   Encapsulamiento de datos de entrada y salida.
+-   Separación entre el transporte de información y el modelo de dominio.
+-   Evitar la exposición directa de entidades.
 
-- Encapsular datos de entrada y salida
-- Desacoplar el flujo HTTP del modelo de dominio
-- Evitar exponer entidades directamente
-- Facilitar validaciones y escalabilidad futura
+### ⚙️ Service — Capa de servicios
 
-Ejemplos:
-- UserDTO
-- PersonaDTO
+Contiene la lógica de negocio y las operaciones principales de la aplicación.
 
-👉 Esta estrategia permite una arquitectura más limpia y preparada para futuras APIs REST y migración a frameworks como Spring Boot.
+**Responsabilidades:**
 
----
+-   Validaciones de negocio.
+-   Autenticación de usuarios.
+-   Gestión de usuarios y productos.
+-   Procesamiento de operaciones del carrito.
+-   Coordinación con los repositorios.
 
-## ⚙️ Capa de Servicios
-Capa central de lógica de negocio.
+Los servicios trabajan mediante abstracciones de persistencia, evitando depender directamente de las implementaciones JDBC o JPA.
 
-Responsable de:
+### 🗄️ Repository / DAO — Capa de persistencia
 
-- Validaciones del sistema
-- Autenticación de usuarios
-- Reglas de negocio
-- Orquestación entre DAO y controlador
+Encapsula las operaciones de acceso a datos y mantiene separada la persistencia de la lógica de negocio.
 
-👉 Permite mantener los Servlets ligeros y enfocados únicamente en el flujo HTTP.
+**Características:**
 
----
+-   Interfaces de repositorio para abstraer el acceso a datos.
+-   Implementación genérica `AbstractRepository<T>` para centralizar operaciones CRUD comunes.
+-   Reducción de duplicación de código.
 
-## 🗄️ Capa DAO / Repositorio
-Encargada de:
+### 🧠 Domain — Modelo de dominio
 
-- Acceso a datos
-- JDBC
-- SQL Server
-- Operaciones CRUD
-- Abstracción de persistencia
+Representa las entidades y conceptos principales del sistema.
 
----
+**Entidades principales:**
 
-## 🔐 Componentes transversales
+-   `Usuario`
+-   `Persona`
+-   `Rol`
+-   `Producto`
 
-### Filters
-- Control de acceso
-- Validación de sesiones
-- Seguridad de rutas
+## 🔌 Persistencia: JDBC y JPA/Hibernate
 
-### Listener
-- Monitoreo de sesiones activas
+El proyecto incorpora dos estrategias de persistencia sobre SQL Server, trabajando mediante interfaces de repositorio para desacoplar los servicios de las implementaciones concretas.
 
----
+### JDBC
 
-# 🔐 Módulo actual: Integracion de Context Dependenci Injection
-Se implemento CDI para gestionar automáticamente las dependencias entre los diferentes componentes de la aplicación.e
-- Características implementadas
-- Inyección de dependencias entre componentes.
-- Gestión del ciclo de vida de los objetos mediante CDI.
-- Desacoplamiento entre las diferentes capas de la aplicación.
-- Inyección de servicios y componentes en los Servlets.
-- Uso de anotaciones CDI para declarar componentes administrados por el contenedor.
-- Reducción de la creación manual de instancias mediante new.
-- Preparación de la arquitectura para una futura migración hacia frameworks como Spring y Spring Boot.
+Implementación de persistencia mediante SQL nativo.
+
+**Características:**
+
+-   Ejecución de consultas SQL.
+-   Operaciones CRUD.
+-   Gestión de conexiones mediante `DataSource`.
+-   Connection Pooling.
+
+### JPA / Hibernate
+
+Implementación de persistencia mediante ORM, utilizando Hibernate como proveedor JPA.
+
+**Características:**
+
+-   Mapeo de entidades mediante `@Entity`.
+-   Administración mediante `EntityManager`.
+-   Consultas JPQL con `createQuery()`.
+-   Búsqueda mediante `find()`.
+-   Sincronización de cambios mediante `merge()`.
+-   Transacciones manuales con `EntityTransaction` (`begin()`, `commit()` y `rollback()`).
+
+### Inyección de dependencias con CDI
+
+Se utilizan calificadores personalizados para identificar las implementaciones de persistencia:
+
+-   `@Jdbc`: implementación JDBC.
+-   `@Jpa`: implementación JPA.
+
+La selección se realiza mediante la configuración de inyección de dependencias, permitiendo cambiar la implementación utilizada sin modificar la lógica de negocio de los servicios.
+
+## 🔐 Seguridad
+
+La aplicación incorpora mecanismos para gestionar la autenticación y el acceso a los recursos.
+
+**Características:**
+
+-   Hashing y verificación de contraseñas mediante BCrypt.
+-   Validación de credenciales durante el inicio de sesión.
+-   Filtros para controlar el acceso a rutas protegidas.
+-   Gestión de sesiones HTTP.
+-   Redirección según el tipo de usuario y el flujo de acceso.
+-   Validaciones de datos en cliente y servidor.
+
+## 🧪 Testing
+
+**Tecnologías: JUnit 5 + Mockito**
+
+Actualmente se implementan pruebas unitarias para la capa de servicios.
+
+**Características:**
+
+-   Aislamiento de la lógica de negocio.
+-   Simulación de repositorios mediante Mockito.
+-   Utilización de datos estáticos para controlar escenarios.
+-   Verificación de resultados y comportamientos esperados.
+-   Organización bajo el patrón Arrange / Act / Assert (AAA).
+
+**Alcance actual:** las pruebas no requieren conexión real a SQL Server, ya que los repositorios se simulan mediante mocks.
+
+## ⚙️ Stack tecnológico
+
+Categoría
+
+Tecnologías
+
+Backend
+
+Java EE / Jakarta EE, Servlets, Filters, Listeners, CDI
+
+Presentación
+
+JSP, JSTL, EL, HTML5, CSS3, JavaScript
+
+Persistencia
+
+JDBC, JPA, Hibernate, EntityManager, JPQL
+
+Base de datos
+
+Microsoft SQL Server, Transact-SQL
 
 Testing
-- Implementación de Unit test utilizando Mockito para crear y configurar objetos simulados.
-- Utiliza la estructura de las pruebas:
-    - `Given:` se prepara el escenario de prueba, configurando los datos necesarios y los comportamientos de los mocks.
-    - `When:` se ejecuta el método o funcionalidad que se desea probar.
-    - `Then:` se verifican los resultados obtenidos y el comportamiento esperado de la aplicación.
 
----
+JUnit 5, Mockito
 
-# 🧩 Evolución del sistema
+Seguridad
 
-## 🟢 Fase 1 — Base en memoria
+BCrypt, filtros de autenticación
 
-- Uso de `List` como base de datos simulada
-- Implementación de arquitectura MVC básica
-- Lógica de autenticación inicial
-- Validaciones simples
+Servidor
 
-👉 Objetivo: comprender arquitectura sin complejidad de base de datos
+Apache Tomcat
 
----
+## 🗺️ Evolución y mejoras
 
-## 🔵 Fase 2 — Persistencia real (SQL Server)
+El proyecto se desarrolla incrementalmente, incorporando funcionalidades y mejoras arquitectónicas.
 
-- Migración a base de datos real
-- JDBC
-- DAO + Repository Pattern
-- Pool de conexiones
-- Transact SQL
-- Testing de integración
+### Implementado
 
-👉 Objetivo: simular un backend real de producción
+-   Arquitectura MVC y persistencia inicial en memoria.
+-   Integración de SQL Server mediante JDBC.
+-   Gestión de usuarios y roles.
+-   Gestión de productos.
+-   Carrito de compras mediante sesiones HTTP.
+-   Migración de Scriptlets a JSTL y Expression Language.
+-   Inyección de dependencias mediante CDI.
+-   Integración de JPA/Hibernate.
+-   Desacoplamiento de persistencia mediante `@Jdbc` y `@Jpa`.
+-   Seguridad mediante BCrypt y filtros de autenticación.
+-   Pruebas unitarias con JUnit y Mockito.
 
----
-## 🔵 Fase 3 — Módulo Usuarios
- 
-- Registro de usuarios
-- Listado de usuarios
-- Edición de usuarios
-- Eliminación de usuarios
-- Listado de roles
-- Asignación de roles
-- Persistencia en SQL Server
-- Validaciones de formularios
-  
-## 🔵 Fase 4 — Módulo Productos
-- Registro de Productos
-- Listado de Productos
-- Edición de Productos
-- Eliminación de productos
-- Asignación de cateoría al producto
-- Listado de Categoría
-- Suma de stock al producto
-- Persistencia en SQL Server
-- Validaciones de formularios
+### Oportunidad para mejoras
 
-## 🔵 Fase 5 - Carrito de Compras
+-   Ampliación de la cobertura de pruebas automatizadas.
+-   Pruebas de integración de JDBC y JPA contra SQL Server.
+-   Refactorización y estandarización del código.
+-   Incorporación de Java Streams donde aporten claridad.
+-   Nuevos módulos, como categorías y facturación.
 
-- Agregar productos al carrito.
-- Consultar productos almacenados.
-- Eliminar elementos del carrito.
-- Calcular subtotales y total general.
-- Validar datos ingresados mediante formularios.
-- Mantener control de cantidades y costos asociados.
+### 🔭 Evolución arquitectónica futura
 
-## 🔵 Fase 6 -  Migración de scriptles a JSTL
+Se contempla explorar una migración hacia Spring Boot, aprovechando los conocimientos adquiridos:
 
-Actualmente, el sistema ha sustituido el uso de Scriptlets por JSTL y Expression Language (EL) en las vistas JSP.
+-   CDI hacia Spring Dependency Injection.
+-   Servlets hacia controladores REST mediante `@RestController`.
+-   JPA/Hibernate mediante Spring Data JPA.
+-   Gestión de seguridad mediante Spring Security.
+-   Desarrollo de APIs REST.
 
-- Uso de etiquetas JSTL como:
-- `<c:forEach>`
-- `<c:if>`
-- `<c:out>`
-- Uso de Expression Language (`${}`) para acceder a los datos enviados desde los servlets.
+## 🎯 Objetivo
 
----
-
-# 🧪 Estrategia de testing
-
-## Unit Testing
-- Validaciones de login
-- Reglas de negocio
-- Lógica de servicios
-
-## Integration Testing
-- Conexión JDBC
-- Operaciones en SQL Server
-- Repositorios
-- Flujo completo CRUD
-
----
-
-# ⚙️ Tecnologías utilizadas
-
-## Backend
-- JavaEE
-- Servlets
-- JDBC
-- SQL Server
-- Apache Tomcat
-
-## Frontend
-- HTML5
-- CSS3
-- JavaScript
-
-## Arquitectura
-- MVC
-- Services Layer
-- DAO Pattern
-- Repository Pattern
-- DTO Pattern
-
-## Testing
-- JUnit
-- Unit Testing
-- Integration Testing
-
----
-
-# 🚀 Estado del proyecto
-
-🚧 Proyecto en desarrollo activo
-
-Este sistema está siendo construido de forma incremental como un `Carrito de compras`, agregando módulos progresivamente.
-
----
-
-# 🔜 Roadmap
-
-El sistema evolucionará hacia:
-
-- Módulo de productos (CRUD completo)
-- Carrito de compras
-- JSTL
-- Inyección de dependencias
-- JPA
-- Hibernate
-- API REST
-- Spring Framework
-- Spring Boot
-
----
-
-# 🎯 Propósito final
-
-Este proyecto es la construcción progresiva de un `sistema carrito de compras en Java`, diseñado para comprender cómo se desarrolla una aplicación backend real desde cero, aplicando arquitectura en capas, buenas prácticas y escalabilidad antes de utilizar frameworks empresariales.
+Construir una base sólida de desarrollo backend con Java, comprendiendo los mecanismos de una aplicación web antes de utilizar frameworks que abstraen gran parte de su funcionamiento.

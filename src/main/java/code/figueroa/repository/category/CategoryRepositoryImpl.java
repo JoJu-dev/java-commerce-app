@@ -9,11 +9,13 @@ import java.util.List;
 
 import javax.sql.DataSource;
 
+import code.figueroa.config.qualifier.RepositoryJdbc;
 import code.figueroa.models.producto.Categoria;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 
 @ApplicationScoped
+@RepositoryJdbc
 public class CategoryRepositoryImpl implements CategoryRepository{
 	
 	@Inject

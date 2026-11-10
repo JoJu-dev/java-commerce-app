@@ -15,6 +15,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
+import code.figueroa.config.qualifier.RepositoryJpa;
 import code.figueroa.dto.request.UsuarioDTO;
 import code.figueroa.models.usuario.Rol;
 import code.figueroa.models.usuario.Usuario;
@@ -31,6 +32,7 @@ public class UserServicesImpl implements UserServices {
 	RolServicesImpl rolServices;
 	
 	@Inject
+	@RepositoryJpa
 	UsuarioRepository repo;
 	
 	@Override
@@ -111,9 +113,7 @@ public class UserServicesImpl implements UserServices {
 		Rol rolObj = new Rol();
 		rolObj.updateIdRol(dto.getRol());
 		user.updateRol(rolObj);
-
-
-		user.updateNombre(StringUtils.letraInicialMayuscula(user.getNombre()).trim());
+     	user.updateNombre(StringUtils.letraInicialMayuscula(user.getNombre()).trim());
 		user.updateApellido(StringUtils.letraInicialMayuscula(user.getApellido()).trim());
 		user.updateNickName(StringUtils.letraInicialMayuscula(user.getNickName().trim()));
 		repo.update(user);

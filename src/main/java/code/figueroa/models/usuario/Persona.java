@@ -2,6 +2,9 @@ package code.figueroa.models.usuario;
 
 import java.time.LocalDate;
 
+import jakarta.persistence.MappedSuperclass;
+
+@MappedSuperclass
 public abstract class Persona {
 
 	private String nombre;

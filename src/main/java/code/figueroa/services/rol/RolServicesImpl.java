@@ -2,6 +2,9 @@ package code.figueroa.services.rol;
 
 import java.util.ArrayList;
 import java.util.List;
+
+
+import code.figueroa.config.qualifier.RepositoryJpa;
 import code.figueroa.models.usuario.Rol;
 import code.figueroa.repository.rol.RolRepository;
 
@@ -10,13 +13,14 @@ import jakarta.inject.Inject;
 
 @ApplicationScoped
 public class RolServicesImpl implements RolServices {
-
+	
 	@Inject
+	@RepositoryJpa
 	private RolRepository repo;
+	
 	
 	@Override
 	public List<Rol> listRol() {
-
 		List<Rol> rolList = new ArrayList<Rol>();
 		
 			rolList = repo.findAll();
@@ -26,6 +30,7 @@ public class RolServicesImpl implements RolServices {
 
 	
 	public List<Integer> listaIdRol() {
+		
 		List<Integer> idRolList = new ArrayList<Integer>();
 		for (Rol rol : listRol()) {
 			idRolList.add(rol.IdRol());
@@ -35,16 +40,19 @@ public class RolServicesImpl implements RolServices {
 	}
 
 	public boolean isExistRol(Integer id) {
-		for (var i = 0; i < listaIdRol().size(); i++) {
+		
+		List<Integer> idRolList = listaIdRol();
+		
+		for (Integer idRol : idRolList) {
 
-			if (listaIdRol().get(i) == id) {
-
+			if (idRol.equals(id)) {
 				return true;
 			}
 
 		}
-
+		
 		return false;
 	}
+	
 
 }

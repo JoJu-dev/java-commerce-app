@@ -8,7 +8,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-
+import code.figueroa.config.qualifier.RepositoryJdbc;
+import code.figueroa.config.qualifier.RepositoryJpa;
 import code.figueroa.dto.request.ProductoDTO;
 import code.figueroa.models.producto.Producto;
 import code.figueroa.repository.product.ProductRepository;
@@ -20,6 +21,7 @@ import jakarta.inject.Inject;
 public class ProductServicesImpl implements ProductServices {
 
 	@Inject
+	@RepositoryJpa
 	private ProductRepository repo;
 	
 	@Override
@@ -57,17 +59,17 @@ public class ProductServicesImpl implements ProductServices {
 
 	@Override
 	public void addProduct(ProductoDTO p) {
-		
+
 		Producto product = new Producto();
-		
+
 		product.setSku(StringUtils.letraInicialMayuscula(p.getSku().trim()));
 		product.setNombre(StringUtils.letraInicialMayuscula(p.getNombre().trim()));
 		product.setDescripcion(StringUtils.letraInicialMayuscula(p.getDescripcion().trim()));
 		product.setPrecio(p.getPrecio());
 		product.setStock(p.getStock());
 		product.setCategoria(p.getCategoria());
-		
-			repo.save(product);
+		product.setActivo(true);
+		repo.save(product);
 
 	}
 
@@ -119,7 +121,8 @@ public class ProductServicesImpl implements ProductServices {
 			errores.put("SKU", SKU);
 		}else {		 
 		Producto pSku = BusquedaPorSKU(p.getSku()); 
-		if ( p.getId() != pSku.getId() && (p.getSku().equals(pSku.getSku()))) {
+		System.out.println("psku " + pSku +" " + " p.getId "+p.getId());
+		if (  pSku != null ) {
 			errores.put("SKU", "SKU ya existe en la Base de datos");
 		}
 		

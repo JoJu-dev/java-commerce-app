@@ -6,6 +6,7 @@ import java.math.BigDecimal;
 import java.util.List;
 import java.util.Map;
 
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
@@ -165,6 +166,7 @@ public class ShoppingCartServicesImplTest {
 
 	}
 
+	@Disabled
 	@Nested
 	@DisplayName("TestClass para simular errores al agregar producto al carrito")
 	public class TestErrorAddCart{

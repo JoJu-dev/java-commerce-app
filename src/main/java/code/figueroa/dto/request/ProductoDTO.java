@@ -18,8 +18,6 @@ public class ProductoDTO {
 	
 	private Integer stock;
 	
-	private boolean activo;
-
 	private Categoria categoria;
 
 	
@@ -33,7 +31,6 @@ public class ProductoDTO {
 		this.descripcion = descripcion;
 		this.precio = precio;
 		this.stock = stock;
-		this.activo = true;
 		this.categoria = categoria;
 	}
 	
@@ -45,7 +42,6 @@ public class ProductoDTO {
 		this.descripcion = descripcion;
 		this.precio = precio;
 		this.stock = stock;
-		this.activo = true;
 		this.categoria = categoria;
 	}
 
@@ -95,14 +91,6 @@ public class ProductoDTO {
 
 	public void setStock(Integer stock) {
 		this.stock = stock;
-	}
-
-	public boolean isActivo() {
-		return activo;
-	}
-
-	public void setActivo(boolean activo) {
-		this.activo = activo;
 	}
 
 	public Categoria getCategoria() {
