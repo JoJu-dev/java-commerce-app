@@ -7,8 +7,8 @@ import java.math.BigDecimal;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 
-import code.figueroa.config.qualifier.RepositoryJdbc;
 import code.figueroa.config.qualifier.RepositoryJpa;
 import code.figueroa.dto.request.ProductoDTO;
 import code.figueroa.models.producto.Producto;
@@ -33,26 +33,20 @@ public class ProductServicesImpl implements ProductServices {
 	@Override
 	public Producto BusquedaPorId(Integer id) {
 
-		//Producto p = new Producto();
-
 		if (id < 0 && id > listar().size()) {
 			System.out.println("Producto no encontrado");
 		}
 
-			//p = repo.findId(id);
-
 		return repo.findId(id);
 	}
 	
-	
+	@Override
 	public Producto BusquedaPorSKU(String sku) {
-
 
 		if (sku == null || sku.isBlank()) {
 			System.out.println("Producto no encontrado");
 		}
-		
-
+	
 		return  repo.findSKU(sku);
 	}
 	
@@ -84,6 +78,7 @@ public class ProductServicesImpl implements ProductServices {
 	public void UpdeteProduct(ProductoDTO p) {
 			
 		Producto product = new Producto();
+		System.out.println("Sku recibido del dto en services " + p.getSku() + " " + p.getId());
 		product.setSku(StringUtils.letraInicialMayuscula(p.getSku().trim()));
 		product.setNombre(StringUtils.letraInicialMayuscula(p.getNombre().trim()));
 		product.setDescripcion(StringUtils.letraInicialMayuscula(p.getDescripcion().trim()));
@@ -148,9 +143,11 @@ public class ProductServicesImpl implements ProductServices {
 			errores.put("SKU", SKU);
 		}else {		 
 		Producto pSku = BusquedaPorId(p.getId()); //De esta forma se puede editar el sku
-		if ( p.getId() != pSku.getId() && !(p.getSku().equals(pSku.getSku()))) {
+			boolean skuExists = isExistsSku(p.getSku(), p.getId());
+			if(skuExists) {
 			errores.put("SKU", "SKU ya existe en la Base de datos");
-		}
+			}
+
 		
 		}
 		
@@ -159,6 +156,20 @@ public class ProductServicesImpl implements ProductServices {
 
 		return errores;
 	}
+	
+	private boolean isExistsSku(String sku, Integer id) {
+		
+		for (Producto p : listar()) {
+		
+			if(p.getSku().equals(sku) && !p.getId().equals(id)) {
+				return true;
+			}
+			
+		}
+		
+		return false;
+	}
+	
 
 	private void ValidacionesSimples(ProductoDTO p, Map<String, String> errores, StringUtils utils) {
 		var name = utils.stringValid("name", p.getNombre());

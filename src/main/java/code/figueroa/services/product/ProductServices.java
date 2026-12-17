@@ -17,6 +17,8 @@ public interface ProductServices {
 
 	void DeleteProduct(Integer id);
 	
+	Producto BusquedaPorSKU(String sku);
+	
 	void UpdeteProduct(ProductoDTO p);
 	
 	void AddStock(String sku,Integer nuevoStock);
