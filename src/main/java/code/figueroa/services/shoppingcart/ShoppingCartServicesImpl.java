@@ -19,7 +19,10 @@ public class ShoppingCartServicesImpl implements ShoppingCartServices {
 
 	@Inject
 	private Carrito carrito;
-
+	@Inject
+	ProductServices prodImpl;
+	
+	
 	public ShoppingCartServicesImpl() {
 	}
 	//Constructor para test
@@ -119,12 +122,11 @@ public class ShoppingCartServicesImpl implements ShoppingCartServices {
 	@Override
 	public Map<String, String> cartValidation(ItemCarrito item) {
 
-		ProductServicesImpl productImpl = new ProductServicesImpl();
-
 		Map<String, String> error = new HashMap<String, String>();
 
-		Producto prodSKU = productImpl.BusquedaPorSKU(item.getProducto().getSku());
-
+		
+		Producto prodSKU = prodImpl.BusquedaPorSKU(item.getProducto().getSku());
+		
 		if (prodSKU == null) {
 			error.put("SKU", "Este producto no esta en existencia");
 		} else {
@@ -160,8 +162,7 @@ public class ShoppingCartServicesImpl implements ShoppingCartServices {
 		if(id <= 0 || id == null) {
 			error.put("id", "Producto no existe en inventario");
 		}else {
-			
-			ProductServices prodImpl = new ProductServicesImpl();
+			// = new ProductServicesImpl();
 			Producto prod = prodImpl.BusquedaPorId(id);
 			
 			if (prod != null) {
