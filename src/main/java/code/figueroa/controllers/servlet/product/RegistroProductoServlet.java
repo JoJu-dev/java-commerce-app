@@ -37,6 +37,7 @@ public class RegistroProductoServlet extends HttpServlet {
 			throws ServletException, IOException {
 		
 		request.setAttribute("listCate", cate.findAll());
+		System.out.println("ListaCategoria " + cate.findAll());
 		getServletContext().getRequestDispatcher("/WEB-INF/views/productos/RegistroProducto.jsp").forward(request,response);
 	}
 
@@ -48,11 +49,11 @@ public class RegistroProductoServlet extends HttpServlet {
 		var precio = (request.getParameter("precio") == null || request.getParameter("precio").trim().isEmpty()) ? new BigDecimal(0) : new BigDecimal(request.getParameter("stock"));
 		var stock = (request.getParameter("stock") == null || request.getParameter("stock").trim().isEmpty()) ? 0 : Integer.parseInt(request.getParameter("stock"));
 		var idCategoria = (request.getParameter("categoria") == null ) ? 0 : Integer.parseInt(request.getParameter("categoria"));
-	    
-		Categoria cate = new Categoria();
-		cate.setId(idCategoria);
+	    System.out.println(idCategoria);
+		Categoria cateProd = new Categoria();
+		cateProd.setId(idCategoria);
 		
-		ProductoDTO pdto = new ProductoDTO(sku,name,descripcion,precio, stock, cate);
+		ProductoDTO pdto = new ProductoDTO(sku,name,descripcion,precio, stock, cateProd);
 		
 		Map<String, String> errores  = impl.productValidationSave(pdto);
          
@@ -63,6 +64,8 @@ public class RegistroProductoServlet extends HttpServlet {
         	response.sendRedirect(request.getContextPath() + "/Vista/Producto");
         	 
 		 }else {
+			 request.setAttribute("listCate", cate.findAll());
+				System.out.println("ListaCategoria else " + cate.findAll());
 			 request.setAttribute("erroresR", errores);
 			 request.getRequestDispatcher("/WEB-INF/views/productos/RegistroProducto.jsp").forward(request, response);
 		 }
