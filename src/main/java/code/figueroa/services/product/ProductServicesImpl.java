@@ -78,7 +78,6 @@ public class ProductServicesImpl implements ProductServices {
 	public void UpdeteProduct(ProductoDTO p) {
 			
 		Producto product = new Producto();
-		System.out.println("Sku recibido del dto en services " + p.getSku() + " " + p.getId());
 		product.setSku(StringUtils.letraInicialMayuscula(p.getSku().trim()));
 		product.setNombre(StringUtils.letraInicialMayuscula(p.getNombre().trim()));
 		product.setDescripcion(StringUtils.letraInicialMayuscula(p.getDescripcion().trim()));
