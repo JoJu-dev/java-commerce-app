@@ -37,7 +37,6 @@ public class RegistroProductoServlet extends HttpServlet {
 			throws ServletException, IOException {
 		
 		request.setAttribute("listCate", cate.findAll());
-		System.out.println("ListaCategoria " + cate.findAll());
 		getServletContext().getRequestDispatcher("/WEB-INF/views/productos/RegistroProducto.jsp").forward(request,response);
 	}
 
@@ -49,7 +48,7 @@ public class RegistroProductoServlet extends HttpServlet {
 		var precio = (request.getParameter("precio") == null || request.getParameter("precio").trim().isEmpty()) ? new BigDecimal(0) : new BigDecimal(request.getParameter("stock"));
 		var stock = (request.getParameter("stock") == null || request.getParameter("stock").trim().isEmpty()) ? 0 : Integer.parseInt(request.getParameter("stock"));
 		var idCategoria = (request.getParameter("categoria") == null ) ? 0 : Integer.parseInt(request.getParameter("categoria"));
-	    System.out.println(idCategoria);
+
 		Categoria cateProd = new Categoria();
 		cateProd.setId(idCategoria);
 		
@@ -65,11 +64,10 @@ public class RegistroProductoServlet extends HttpServlet {
         	 
 		 }else {
 			 request.setAttribute("listCate", cate.findAll());
-				System.out.println("ListaCategoria else " + cate.findAll());
 			 request.setAttribute("erroresR", errores);
 			 request.getRequestDispatcher("/WEB-INF/views/productos/RegistroProducto.jsp").forward(request, response);
 		 }
-	
+         
 		
 		
 	}
