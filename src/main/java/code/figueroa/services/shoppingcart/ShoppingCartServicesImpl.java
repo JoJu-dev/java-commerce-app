@@ -162,7 +162,7 @@ public class ShoppingCartServicesImpl implements ShoppingCartServices {
 		if(id <= 0 || id == null) {
 			error.put("id", "Producto no existe en inventario");
 		}else {
-			// = new ProductServicesImpl();
+		
 			Producto prod = prodImpl.BusquedaPorId(id);
 			
 			if (prod != null) {
