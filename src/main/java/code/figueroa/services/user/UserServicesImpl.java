@@ -158,15 +158,11 @@ public class UserServicesImpl implements UserServices {
 		}
 
 		Optional<Usuario> userExiste = buscarPorCorreo(dto.getCorreo());
-
-		if (userExiste.isPresent()) {
-			var usuarioExistente = userExiste.get();
-			// Permite actualizar el correo solo si es de ese usuario y ese correo no existe
-			// en la bd
-			if (emailIsValid.existEmail(dto.getCorreo()) != null && dto.getId() != usuarioExistente.getId()) {
-				errores.put("email", "Email ya existe");
-			}
+		
+		if(userExiste.isPresent() && dto.getId() != userExiste.get().getId()) {
+			errores.put("email", "Email ya existe");
 		}
+		
 		String password = stringUtil.stringValid("password", dto.getPassword());
 		String passwordValid = validatePSSW.validatePsw(dto.getPassword());
 		if (password != null) {
