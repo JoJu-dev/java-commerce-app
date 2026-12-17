@@ -28,6 +28,7 @@ public class ActualizarProductoServlet extends HttpServlet {
 	 @Inject
 	 CategoryServices cateImpl;
   
+	 private Producto p;
     public ActualizarProductoServlet() {
         super();
     }
@@ -35,8 +36,9 @@ public class ActualizarProductoServlet extends HttpServlet {
 			var id= Integer.parseInt(request.getParameter("id"));		
 		
 			if(id != 0) {
-				Producto p = impl.BusquedaPorId(id);
+			    p = impl.BusquedaPorId(id);
 				request.setAttribute("producto", p);
+				System.out.println("descripcion en actualizar "+ p.getDescripcion() + " SKU " + p.getSku());
 				request.setAttribute("cate", cateImpl.findAll());
 				request.getRequestDispatcher("/WEB-INF/views/productos/EditarProducto.jsp").forward(request, response);
 			}
@@ -47,7 +49,7 @@ public class ActualizarProductoServlet extends HttpServlet {
 		var id = Integer.parseInt(request.getParameter("id"));
 		var sku = request.getParameter("sku");
 		var name = request.getParameter("name");
-		var descripcion = (request.getParameter("descripcion") == null) ? " " : request.getParameter("descripcion");
+		var descripcion = (request.getParameter("descripcion"));
 		var precio = (request.getParameter("precio") == null || request.getParameter("precio").trim().isEmpty()) ? new BigDecimal(0) : new BigDecimal(request.getParameter("precio"));
 		var stock = (request.getParameter("stock") == null || request.getParameter("stock").trim().isEmpty()) ? 0 : Integer.parseInt(request.getParameter("stock"));
 		var idCategoria = (request.getParameter("categoria") == null ) ? 0 : Integer.parseInt(request.getParameter("categoria"));
@@ -64,8 +66,13 @@ public class ActualizarProductoServlet extends HttpServlet {
         	response.sendRedirect(request.getContextPath() + "/Vista/Producto");
         	 
 		 }else {
+			 var ID = Integer.parseInt(request.getParameter("id"));
 			 request.setAttribute("erroresR", errores);
-			 request.getRequestDispatcher("/WEB-INF/views/productos/RegistroProducto.jsp").forward(request, response);
+			 p = impl.BusquedaPorId(ID);
+			request.setAttribute("producto", p);
+			request.setAttribute("cate", cateImpl.findAll());
+			request.getRequestDispatcher("/WEB-INF/views/productos/EditarProducto.jsp").forward(request, response);
+		
 		 }
 	
 		
