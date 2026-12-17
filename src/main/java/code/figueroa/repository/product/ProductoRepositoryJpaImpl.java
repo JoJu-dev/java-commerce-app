@@ -94,7 +94,7 @@ public class ProductoRepositoryJpaImpl implements ProductRepository{
 				.createQuery(
 						"SELECT p FROM Producto p JOIN FETCH p.categoria WHERE p.activo=:activo AND p.sku=:sku",
 						Producto.class)
-				.setParameter("activo", true).setParameter("sku", sku).getSingleResultOrNull();
+				.setParameter("activo", true).setParameter("sku", sku).setMaxResults(1).getSingleResultOrNull();
 
 		return p;
 	}
