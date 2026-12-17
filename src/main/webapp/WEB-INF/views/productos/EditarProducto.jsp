@@ -42,7 +42,7 @@
               <input type="text" class="form-control" id="sku" name="sku" value="${producto.getSku()}" required>
               <div class="invalid-feedback">Ingresa SKU.</div>
               	<c:if test="${erroresR != null && erroresR.containsKey('SKU')}">	
-                  out.println("<small id='alertError' class='alert alert-danger py-1 px-2 mt-1 mb-0'>"+${erroresR.get('SKU')}+"</small>");
+                 <small id='alertError' class='alert alert-danger py-1 px-2 mt-1 mb-0'>${erroresR.get('SKU')}</small>
               	</c:if>
             </div>
 
@@ -52,14 +52,14 @@
               <input type="text" class="form-control" id="name" name="name" value="${producto.getNombre()}" required>
               <div class="invalid-feedback">Ingresa nombre de producto.</div>
              	  <c:if test="${erroresR != null && erroresR.containsKey('name')}">
-            	  out.println("<small id='alertError' class='alert alert-danger py-1 px-2 mt-1 mb-0'>"+${erroresR.get('name')}+"</small>");
+            	 <small id='alertError' class='alert alert-danger py-1 px-2 mt-1 mb-0'>${erroresR.get('name')}</small>
             	  </c:if> 
             </div>
 
             <!-- Descripción -->
             <div class="mb-3">
               <label for="descripcion" class="form-label">Descripción del producto</label>
-              <input type="text" class="form-control" id="descripcion" name="descripcion"  value="${prodcuto.getDescripcion()}">
+              <input type="text" class="form-control" id="descripcion" name="descripcion"  value="${producto.getDescripcion()}" required>
             </div>
 
             <!-- precio -->
@@ -68,7 +68,7 @@
               <input type="number" class="form-control" id="precio" name="precio" value="${producto.getPrecio()}" required>
               <div class="invalid-feedback">Ingresa Precio por producto</div>
             	 <c:if test="${erroresR != null && erroresR.containsKey('precio')}"> 
-            	  out.println("<small id='alertError' class='alert alert-danger py-1 px-2 mt-1 mb-0'>"+${erroresR.get('precio')}+"</small>");
+            	  <small id='alertError' class='alert alert-danger py-1 px-2 mt-1 mb-0'>${erroresR.get('precio')}</small>;
             	  </c:if>  
               </div>
 
@@ -78,7 +78,7 @@
               <input type="number" class="form-control" id="stock" name="stock" value="${producto.getStock()}" min="1" max="500" required>
               <div class="invalid-feedback">Ingresa una cantidad de existencia.</div>
               <c:if test ="${erroresR != null && erroresR.containsKey('stock')}">
-            	  out.println("<small class='alert alert-danger py-1 px-2 mt-2 mb-0'>"+${erroresR.get('stock')}+"</small>");
+            	  <small class='alert alert-danger py-1 px-2 mt-2 mb-0'>${erroresR.get('stock')}</small>
               </c:if>
             </div>
 
@@ -93,7 +93,7 @@
               </select>
               <div class="invalid-feedback">Selecciona categoría.</div>
               <c:if test="${erroresR != null && erroresR.containsKey('categoria')}">
-            	  out.println("<small class='alert alert-danger py-1 px-2 mt-2 mb-0'>"+${erroresR.get('categoria')}+"</small>");
+            	  <small class='alert alert-danger py-1 px-2 mt-2 mb-0'>${erroresR.get('categoria')}+"</small>
               </c:if>
             </div>
             
@@ -113,6 +113,6 @@
   </div>
 
 </div>
- <script src="${pageContext.request.contextPath}/assets/js/producto/validacionBootstrapFormActualizar.js"></script> 
+ <script src="${pageContext.request.contextPath}/assets/js/producto/validacionBootstrapFormActualizar.js"></script>
 </body>
 </html>
