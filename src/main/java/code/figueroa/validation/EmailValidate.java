@@ -4,11 +4,7 @@ import java.util.Optional;
 
 import org.apache.commons.validator.routines.EmailValidator;
 
-import code.figueroa.models.usuario.Usuario;
-import code.figueroa.services.user.UserServices;
 import jakarta.enterprise.context.ApplicationScoped;
-import jakarta.inject.Inject;
-
 @ApplicationScoped
 public class EmailValidate {
 	
@@ -18,15 +14,15 @@ public class EmailValidate {
 	EmailValidator emailValidate = EmailValidator.getInstance();
 
 	
-	public String validationEmail(String email) {
+	public boolean validationEmail(String email) {
 		
 		if (emailValidate.isValid(email) && dominioIsValid(email)) {
 
-			return null;
+			return true;
 		}
 
 		
-		return "Correo no válido intente con un correo diferente";
+		return false;
 	}
 	
 	
