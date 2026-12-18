@@ -156,6 +156,11 @@ public class UserServicesImpl implements UserServices {
 		if (email != null) {
 			errores.put("email", email);
 		}
+		
+		var mailPermitido = emailIsValid.validationEmail(dto.getCorreo());
+		if (!mailPermitido) {
+			errores.put("email", "Dominio de correo no permitido");
+		}
 
 		Optional<Usuario> userExiste = buscarPorCorreo(dto.getCorreo());
 		
