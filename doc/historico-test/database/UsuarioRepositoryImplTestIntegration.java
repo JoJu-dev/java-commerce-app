@@ -39,7 +39,7 @@ public class UsuarioRepositoryImplTestIntegration {
 		connection.close();
 	}
 
-/*	
+
 	@Test
 	@DisplayName("Testeando el método Listar Usuario")
 	void TestFindAll() {
@@ -136,6 +136,6 @@ public class UsuarioRepositoryImplTestIntegration {
 		
 		
 		
-	}*/
+	}
 
 }

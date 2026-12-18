@@ -27,7 +27,7 @@ public class CategoryRepositoryImplTestIntegration {
 		conn = TestDataBaseConfig.getConnectionTest();
 		conn.setAutoCommit(false);
 	}
-/*
+
 	@AfterEach
 	@DisplayName("realiza rollback para guardar a la base de datos y cierra Conexión")
 	void close() throws SQLException {
@@ -47,5 +47,5 @@ public class CategoryRepositoryImplTestIntegration {
 		
 	}
 	
-*/
+
 }

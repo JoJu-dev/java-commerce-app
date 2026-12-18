@@ -33,7 +33,7 @@ public class RolRepositoryImplTestIntegration {
 		conTest.rollback();
 		conTest.commit();
 	}
-/*	
+	
 	@Test
 	@DisplayName("Probando Método rolFindAll")
 	 void testFindAll() {
@@ -45,5 +45,5 @@ public class RolRepositoryImplTestIntegration {
 		
 	
 	}
-	*/
+	
 }

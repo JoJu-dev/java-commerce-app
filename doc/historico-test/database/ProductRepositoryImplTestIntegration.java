@@ -40,7 +40,7 @@ public class ProductRepositoryImplTestIntegration {
 		conn.rollback();
 		conn.close();
 	}
-/*
+
 	@Test
 	@DisplayName("Test para Función findAll de Products")
 	void TestFindAll() {
@@ -190,5 +190,4 @@ public class ProductRepositoryImplTestIntegration {
 		
 		
 	}
-*/
 }
