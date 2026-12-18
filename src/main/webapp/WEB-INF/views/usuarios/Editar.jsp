@@ -98,10 +98,10 @@
 
 							<!-- Contraseña -->
 							<div class="mb-3">
-								<label for="password" class="form-label">Contraseña</label> <input
+								<label for="password" class="form-label">Contraseña Antigua</label> <input
 									type="password" class="form-control" id="password"
 									name="password" required minlength="6"
-									value="${ Usuario.getPassword()}">
+									value="">
 								<div class="invalid-feedback">La contraseña debe tener al
 									menos 6 caracteres.</div>
 									<c:if test="${ErroresUp != null && ErroresUp.containsKey('password')}">
@@ -111,9 +111,8 @@
 
 							<!-- Confirmar Contraseña -->
 							<div class="mb-3">
-								<label for="confirmPassword" class="form-label">Confirmar
-									Contraseña</label> <input type="password" class="form-control"
-									id="confirmPassword"  value="${Usuario.getPassword()}" name="confirmPassword" required autocomplete="new-password">
+								<label for="confirmPassword" class="form-label">Contraseña Nueva</label> <input type="password" class="form-control"
+									id="confirmPassword"  value="" name="confirmPassword" required autocomplete="new-password">
 								<div class="invalid-feedback" id="confirmPasswordFeedback">
 									Las contraseñas no coinciden.</div>
 									<c:if test="${ErroresUp != null && ErroresUp.containsKey('confirmPassword')}">
